@@ -1,3 +1,20 @@
+# 3.4.0
+
+### SF:appletv.fill Now on Apple TV
+Worship together on the big screen. Christ In Song is now available on Apple TV with ambient sacred themes, full-screen lyrics presentation, and Siri Remote navigation.
+
+### SF:books.vertical Advent Lofliedere
+We've added the Afrikaans hymnal, Advent Lofliedere (482 hymns), along with lyrics proofreading updates for Shona and English hymns.
+
+### SF:pin.fill Swipe to Pin
+Easily pin and unpin your favorite hymnals from the books list using a quick swipe gesture.
+
+### SF:music.note Tune Player on iPad
+Sing along with melody audio playback now fully optimized on iPad with an accessory mini player bar.
+
+### SF:magnifyingglass Search Enhancements
+Search faster across your active and pinned hymnals with improved search filter pills.
+
 # 3.1.0
 
 ### SF:music.note Audio Tunes
