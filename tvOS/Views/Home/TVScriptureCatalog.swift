@@ -254,15 +254,16 @@ enum TVScriptureCatalog {
         return (weekday == 6 && hour >= 17) || (weekday == 7 && hour < 17)
     }
     
-    /// Returns the scripture for today, rotating daily and aware of the time of day (morning vs. afternoon vs. evening)
+    /// Returns the scripture for today, rotating across hours and aware of the time of day (morning vs. afternoon vs. evening)
     static func todayScripture(date: Date = Date(), calendar: Calendar = .current) -> TVScripture {
         let dayOfYear = calendar.ordinality(of: .day, in: .year, for: date) ?? 1
         let hour = calendar.component(.hour, from: date)
         let isMorning = (hour >= 4 && hour < 12)
         let isEvening = (hour >= 17 || hour < 4)
+        let slot = (dayOfYear * 24 + hour)
         
         if isSabbathHours(date: date, calendar: calendar) {
-            let index = dayOfYear % sabbathScriptures.count
+            let index = slot % sabbathScriptures.count
             return sabbathScriptures[index]
         } else {
             // Filter out time-inappropriate verses:
@@ -279,7 +280,7 @@ enum TVScriptureCatalog {
             }
             
             let list = eligible.isEmpty ? dailyScriptures : eligible
-            let index = dayOfYear % list.count
+            let index = slot % list.count
             return list[index]
         }
     }

@@ -7,6 +7,7 @@
 import SwiftUI
 
 struct TVHomeView: View {
+    @Environment(\.scenePhase) private var scenePhase
     @EnvironmentObject private var vm: CISAppViewModel
     @ObservedObject private var recentsManager = TVRecentsManager.shared
     @ObservedObject private var pinnedManager = TVPinnedHymnalsManager.shared
@@ -17,6 +18,25 @@ struct TVHomeView: View {
     
     @State private var activeLyricsHymn: StoreHymn?
     @State private var activeLyricsBook: StoreBook?
+    
+    @State private var currentScripture: TVScripture = TVScriptureCatalog.todayScripture()
+    @State private var isSabbath: Bool = TVScriptureCatalog.isSabbathHours()
+    @State private var currentGreeting: String = TVGreetingHelper.greeting()
+    
+    private func refreshHomeContent() {
+        let now = Date()
+        let newGreeting = TVGreetingHelper.greeting(date: now)
+        let newIsSabbath = TVScriptureCatalog.isSabbathHours(date: now)
+        let newScripture = TVScriptureCatalog.todayScripture(date: now)
+        
+        withAnimation(.easeInOut(duration: 0.35)) {
+            currentGreeting = newGreeting
+            isSabbath = newIsSabbath
+            currentScripture = newScripture
+        }
+        recentsManager.reload()
+        pinnedManager.reload()
+    }
     
     private var activeBook: StoreBook? {
         vm.selectedBook ?? vm.allBooks.first(where: { $0.key == "sdah" }) ?? vm.allBooks.first
@@ -73,7 +93,7 @@ struct TVHomeView: View {
                                 )
                                 .shadow(color: Color.black.opacity(0.35), radius: 8, y: 3)
                             
-                            Text(TVGreetingHelper.greeting())
+                            Text(currentGreeting)
                                 .font(TVStyle.uiFont(size: 40, weight: .bold))
                                 .tracking(1.5)
                                 .foregroundStyle(Color.white.opacity(0.9))
@@ -87,7 +107,8 @@ struct TVHomeView: View {
                     
                     Spacer(minLength: 24)
                     
-                    TVDailyScriptureCard()
+                    TVDailyScriptureCard(scripture: currentScripture, isSabbath: isSabbath)
+                        .id(currentScripture.id)
                 }
                 .padding(.horizontal, TVStyle.horizontalPadding)
                 .padding(.top, 36)
@@ -253,6 +274,17 @@ struct TVHomeView: View {
         .fullScreenCover(item: $activeLyricsHymn) { hymn in
             let book = vm.allBooks.first(where: { $0.key == hymn.book }) ?? activeLyricsBook ?? vm.selectedBook
             TVLyricsView(hymn: hymn, book: book)
+        }
+        .onAppear {
+            refreshHomeContent()
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                refreshHomeContent()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            refreshHomeContent()
         }
     }
 }

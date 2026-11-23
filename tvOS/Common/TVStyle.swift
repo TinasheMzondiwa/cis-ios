@@ -269,6 +269,10 @@ final class TVRecentsManager: ObservableObject {
         load()
     }
     
+    func reload() {
+        load()
+    }
+    
     func record(hymn: StoreHymn, bookKey: String) {
         var items = recents.filter { $0.hymnId != hymn.id }
         let newItem = TVRecentItem(
@@ -308,6 +312,10 @@ final class TVPinnedHymnalsManager: ObservableObject {
     private let userDefaultsKey = "cis.tv.pinned_hymnals"
     
     init() {
+        load()
+    }
+    
+    func reload() {
         load()
     }
     
