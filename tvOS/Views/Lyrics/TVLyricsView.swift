@@ -26,8 +26,8 @@ struct TVLyricsView: View {
     @State private var currentVerseIndex: Int = 0
     @State private var showingAddToCollection = false
     
-    private var isSDAH: Bool {
-        hymn.book == "sdah"
+    private var hasTune: Bool {
+        tunePlayer.hasTrack || TunePlayer.canPlayTune(bookKey: hymn.book, hymnNumber: hymn.number)
     }
     
     private var isInAnyCollection: Bool {
@@ -79,7 +79,12 @@ struct TVLyricsView: View {
     }
     
     private func loadTune() {
-        tunePlayer.load(bookKey: hymn.book, hymnNumber: hymn.number, title: hymn.title)
+        tunePlayer.load(
+            bookKey: hymn.book,
+            hymnNumber: hymn.number,
+            title: hymn.title,
+            bookTitle: vm.allBooks.first(where: { $0.key == hymn.book })?.title
+        )
     }
     
     // MARK: - HUD Controls Management
@@ -185,7 +190,7 @@ struct TVLyricsView: View {
                             }
                             .focused($focusedArea, equals: .addToCollection)
                             
-                            if isSDAH {
+                            if hasTune {
                                 TVHUDTuneButton(
                                     tunePlayer: tunePlayer,
                                     isFocused: focusedArea == .playTune
@@ -393,7 +398,7 @@ struct TVLyricsView: View {
         }
         // Physical Play/Pause button on Siri Remote always works
         .onPlayPauseCommand {
-            if isSDAH {
+            if hasTune {
                 if tunePlayer.isPlaying {
                     tunePlayer.pause()
                 } else {

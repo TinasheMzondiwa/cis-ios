@@ -12,8 +12,8 @@ struct TVHymnGridCard: View {
     
     @FocusState private var isFocused: Bool
     
-    private var isSDAH: Bool {
-        hymn.book == "sdah"
+    private var hasTune: Bool {
+        TunePlayer.canPlayTune(bookKey: hymn.book, hymnNumber: hymn.number)
     }
     
     private var previewLine: String? {
@@ -40,7 +40,7 @@ struct TVHymnGridCard: View {
                     
                     Spacer()
                     
-                    if isSDAH {
+                    if hasTune {
                         HStack(spacing: 5) {
                             Image(systemName: "music.note")
                                 .font(.system(size: 13, weight: .bold))

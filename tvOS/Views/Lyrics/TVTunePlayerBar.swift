@@ -9,8 +9,8 @@ struct TVTunePlayerBar: View {
     let hymn: StoreHymn
     @EnvironmentObject private var tunePlayer: TunePlayer
     
-    private var isSDAH: Bool {
-        hymn.book == "sdah"
+    private var hasTune: Bool {
+        tunePlayer.hasTrack || TunePlayer.canPlayTune(bookKey: hymn.book, hymnNumber: hymn.number)
     }
     
     private func formatTime(_ time: Double) -> String {
@@ -22,7 +22,7 @@ struct TVTunePlayerBar: View {
     
     var body: some View {
         Group {
-            if isSDAH {
+            if hasTune {
                 HStack(spacing: 24) {
                     // Play / Pause Button
                     Button {

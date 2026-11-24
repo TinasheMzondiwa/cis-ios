@@ -14,8 +14,8 @@ struct TVBookCard: View {
     
     @FocusState private var isFocused: Bool
     
-    private var isSDAH: Bool {
-        book.key == "sdah"
+    private var supportsTunes: Bool {
+        TunePlayer.supportsTunes(bookKey: book.key)
     }
     
     // Distinct sacred cover color per hymnal
@@ -116,7 +116,7 @@ struct TVBookCard: View {
                                     .foregroundStyle(Color.white.opacity(0.95))
                             }
                             
-                            if isSDAH {
+                            if supportsTunes {
                                 Image(systemName: "music.note")
                                     .font(.system(size: 14, weight: .bold))
                                     .foregroundStyle(Color.white.opacity(0.85))
@@ -126,7 +126,7 @@ struct TVBookCard: View {
                         Spacer(minLength: 6)
                         
                         // Sacred Emblem
-                        Image(systemName: isSDAH ? "music.quarternote.3" : "books.vertical.fill")
+                        Image(systemName: supportsTunes ? "music.quarternote.3" : "books.vertical.fill")
                             .font(.system(size: 28))
                             .foregroundStyle(Color.white.opacity(0.85))
                         

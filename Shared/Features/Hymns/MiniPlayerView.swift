@@ -39,8 +39,8 @@ struct MiniPlayerView: View {
                         isPlaying: tunePlayer.isPlaying
                     )
                 }
-                if let number = tunePlayer.activeHymnNumber {
-                    Text("SDAH \(number)")
+                if let subtitle = tunePlayer.activeSubtitle {
+                    Text(subtitle)
                         .font(.caption2)
                         .foregroundColor(.primary)
                 }

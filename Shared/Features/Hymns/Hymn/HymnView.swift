@@ -79,7 +79,8 @@ struct HymnView: View {
                             hymnNumber: displayedHymn.number,
                             titleEnglish: displayedHymn.titleEnglish,
                             hymnalReferences: displayedHymn.hymnalReferences,
-                            bookKey: displayedHymn.book
+                            bookKey: displayedHymn.book,
+                            bookTitle: vm.allBooks.first(where: { $0.key == displayedHymn.book })?.title ?? vm.selectedBook?.title
                         )
                         
                         VStack(alignment: .center, spacing: 20) {

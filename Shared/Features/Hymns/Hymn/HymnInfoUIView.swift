@@ -17,6 +17,7 @@ struct HymnInfoUIView: View {
     let titleEnglish: String?
     let hymnalReferences: String?
     let bookKey: String
+    var bookTitle: String? = nil
     
     @EnvironmentObject private var tunePlayer: TunePlayer
     
@@ -47,10 +48,10 @@ struct HymnInfoUIView: View {
         .padding(.bottom, 8)
         .padding(.horizontal, 16)
         .onAppear {
-            tunePlayer.load(bookKey: bookKey, hymnNumber: hymnNumber, title: title)
+            tunePlayer.load(bookKey: bookKey, hymnNumber: hymnNumber, title: title, bookTitle: bookTitle)
         }
         .onChange(of: hymnNumber) { _, _ in
-            tunePlayer.load(bookKey: bookKey, hymnNumber: hymnNumber, title: title)
+            tunePlayer.load(bookKey: bookKey, hymnNumber: hymnNumber, title: title, bookTitle: bookTitle)
         }
     }
 }

@@ -103,7 +103,7 @@
 "Tune.Pause" = "Pause Tune";
 "Tune.Play" = "Play Tune";
 "Tune.PreparingSoundbank" = "Preparing soundbank...";
-"Tune.Ready" = "SDAH Tune Ready";
+"Tune.Ready" = "Tune Ready";
 "Tune.RemoteHint" = "Press remote Play/Pause";
 
 /* Collections */

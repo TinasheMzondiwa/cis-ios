@@ -10,6 +10,40 @@ import UIKit
 @MainActor
 final class TunePlayer: ObservableObject {
 
+    // MARK: - Supported Hymnals
+
+    public nonisolated static let supportedCISBooks: Set<String> = [
+        "english",
+        "shona",
+        "ndebele",
+        "tswana",
+        "sotho",
+        "chichewa",
+        "tonga",
+        "venda",
+        "xitsonga",
+        "sepedi"
+    ]
+
+    public nonisolated static func supportsTunes(bookKey: String) -> Bool {
+        bookKey == "sdah" || supportedCISBooks.contains(bookKey)
+    }
+
+    public nonisolated static func tuneURL(bookKey: String, hymnNumber: Int, bundle: Bundle = .main) -> URL? {
+        if bookKey == "sdah" {
+            let filename = String(format: "%03d", hymnNumber)
+            return bundle.url(forResource: filename, withExtension: "mid")
+        } else if supportedCISBooks.contains(bookKey) {
+            let filename = "\(hymnNumber)"
+            return bundle.url(forResource: filename, withExtension: "mid", subdirectory: "CIS")
+        }
+        return nil
+    }
+
+    public nonisolated static func canPlayTune(bookKey: String, hymnNumber: Int, bundle: Bundle = .main) -> Bool {
+        tuneURL(bookKey: bookKey, hymnNumber: hymnNumber, bundle: bundle) != nil
+    }
+
     // MARK: - Published State
 
     @Published var isPlaying = false
@@ -18,9 +52,21 @@ final class TunePlayer: ObservableObject {
     @Published var currentTime: Double = 0
 
     @Published var activeBookKey: String?
+    @Published var activeBookTitle: String?
     @Published var activeHymnNumber: Int?
     @Published var activeTitle: String?
     @Published var hasTrack = false
+
+    public var activeSubtitle: String? {
+        guard let number = activeHymnNumber else { return nil }
+        if activeBookKey == "sdah" {
+            return "SDAH \(number)"
+        }
+        if let bookTitle = activeBookTitle, !bookTitle.isEmpty {
+            return "\(bookTitle) \(number)"
+        }
+        return "Christ In Song \(number)"
+    }
 
     // MARK: - Audio Engine
 
@@ -83,8 +129,8 @@ final class TunePlayer: ObservableObject {
         
         nowPlayingInfo[MPMediaItemPropertyTitle] = activeTitle ?? "Christ In Song"
         
-        if let number = activeHymnNumber {
-            nowPlayingInfo[MPMediaItemPropertyArtist] = "SDAH \(number)"
+        if let subtitle = activeSubtitle {
+            nowPlayingInfo[MPMediaItemPropertyArtist] = subtitle
         }
         
         nowPlayingInfo[MPMediaItemPropertyPlaybackDuration] = duration
@@ -103,21 +149,14 @@ final class TunePlayer: ObservableObject {
 
     // MARK: - Load
 
-    func load(bookKey: String, hymnNumber: Int, title: String) {
+    func load(bookKey: String, hymnNumber: Int, title: String, bookTitle: String? = nil) {
 
         activeBookKey = bookKey
+        activeBookTitle = bookTitle
         activeHymnNumber = hymnNumber
         activeTitle = title
 
-        guard bookKey == "sdah" else {
-            hasTrack = false
-            stop()
-            return
-        }
-
-        let filename = String(format: "%03d", hymnNumber)
-
-        guard let url = Bundle.main.url(forResource: filename, withExtension: "mid") else {
+        guard let url = Self.tuneURL(bookKey: bookKey, hymnNumber: hymnNumber) else {
             hasTrack = false
             stop()
             return
