@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		08F081F130B6C8C60003AA4B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 08F081F030B6C8C60003AA4B /* LaunchScreen.storyboard */; };
 		080518A429F48ABF00D9C95A /* EditModeContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080518A329F48ABF00D9C95A /* EditModeContext.swift */; };
 		080C11D82FD121D2008EB3DA /* SwiftUi+HymnalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080C11D72FD121D2008EB3DA /* SwiftUi+HymnalView.swift */; };
 		080C11D92FD121D2008EB3DA /* SwiftUi+HymnalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080C11D72FD121D2008EB3DA /* SwiftUi+HymnalView.swift */; };
@@ -2536,6 +2537,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		08F081F030B6C8C60003AA4B /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		05AD7D74283A539C405435A9 /* SnapshotHelper.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SnapshotHelper.swift; sourceTree = "<group>"; };
 		0794D9D3F709C0BBB8F2AFBD /* tvOSUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = tvOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		080518A329F48ABF00D9C95A /* EditModeContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditModeContext.swift; sourceTree = "<group>"; };
@@ -4291,6 +4293,7 @@
 		086C940424BE93BD008AFBE5 /* iOS */ = {
 			isa = PBXGroup;
 			children = (
+				08F081F030B6C8C60003AA4B /* LaunchScreen.storyboard */,
 				087473752986BD0B00167974 /* GoogleService-Info.plist */,
 				0846450025E773F7003AE75A /* ChristInSong.entitlements */,
 				086C940524BE93BD008AFBE5 /* Info.plist */,
@@ -4967,6 +4970,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				08F081F130B6C8C60003AA4B /* LaunchScreen.storyboard in Resources */,
 				087689372B4B308F00D630BA /* v2/portuguese/pt.json in Resources */,
 				08C0927625F7440A00845BA1 /* Localizable.strings in Resources */,
 				0874735D2986BC3F00167974 /* v2/tswana/tswana.json in Resources */,
