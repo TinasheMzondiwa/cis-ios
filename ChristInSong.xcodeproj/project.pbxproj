@@ -21,10 +21,10 @@
 		081801D825EA43D10053D295 /* CheckBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081801D725EA43D10053D295 /* CheckBoxView.swift */; };
 		081801D925EA43D10053D295 /* CheckBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081801D725EA43D10053D295 /* CheckBoxView.swift */; };
 		081BE5FC2EF47C5300EDC921 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 081BE5FA2EF47C5300EDC921 /* GoogleService-Info.plist */; };
-		081BE5FE2EF47E4F00EDC921 /* icibemba.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE5FD2EF47E4F00EDC921 /* icibemba.json */; };
-		081BE5FF2EF47E4F00EDC921 /* icibemba.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE5FD2EF47E4F00EDC921 /* icibemba.json */; };
-		081BE6012EF48C0900EDC921 /* twi.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE6002EF48C0900EDC921 /* twi.json */; };
-		081BE6022EF48C0900EDC921 /* twi.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE6002EF48C0900EDC921 /* twi.json */; };
+		081BE5FE2EF47E4F00EDC921 /* v2/icibemba/icibemba.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE5FD2EF47E4F00EDC921 /* v2/icibemba/icibemba.json */; };
+		081BE5FF2EF47E4F00EDC921 /* v2/icibemba/icibemba.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE5FD2EF47E4F00EDC921 /* v2/icibemba/icibemba.json */; };
+		081BE6012EF48C0900EDC921 /* v2/twi/twi.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE6002EF48C0900EDC921 /* v2/twi/twi.json */; };
+		081BE6022EF48C0900EDC921 /* v2/twi/twi.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE6002EF48C0900EDC921 /* v2/twi/twi.json */; };
 		082E002525FDCFE100E163A8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 082E002425FDCFE100E163A8 /* AppDelegate.swift */; };
 		082E002625FDCFE100E163A8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 082E002425FDCFE100E163A8 /* AppDelegate.swift */; };
 		082ED4352FB9D7AA001694FF /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 082ED4342FB9D7AA001694FF /* FirebaseAnalytics */; };
@@ -44,8 +44,8 @@
 		0846454F25E79490003AE75A /* FocusTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0846454E25E79490003AE75A /* FocusTextField.swift */; };
 		084BDAA725FD9CF8002090CD /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 084BDAA625FD9CF8002090CD /* StoreKit.framework */; };
 		084BDAA925FD9DAA002090CD /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 084BDAA825FD9DAA002090CD /* StoreManager.swift */; };
-		085675462EF49C4800C1DC2A /* dg.json in Resources */ = {isa = PBXBuildFile; fileRef = 085675452EF49C4800C1DC2A /* dg.json */; };
-		085675472EF49C4800C1DC2A /* dg.json in Resources */ = {isa = PBXBuildFile; fileRef = 085675452EF49C4800C1DC2A /* dg.json */; };
+		085675462EF49C4800C1DC2A /* v2/français/dg.json in Resources */ = {isa = PBXBuildFile; fileRef = 085675452EF49C4800C1DC2A /* v2/français/dg.json */; };
+		085675472EF49C4800C1DC2A /* v2/français/dg.json in Resources */ = {isa = PBXBuildFile; fileRef = 085675452EF49C4800C1DC2A /* v2/français/dg.json */; };
 		08624FA124DBA67E00AF2904 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08624FA024DBA67E00AF2904 /* StringExtensions.swift */; };
 		08624FA224DBA67E00AF2904 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08624FA024DBA67E00AF2904 /* StringExtensions.swift */; };
 		086463782FBA103F003C2B35 /* 369.mid in Resources */ = {isa = PBXBuildFile; fileRef = 086462312FBA103F003C2B35 /* 369.mid */; };
@@ -1444,55 +1444,55 @@
 		086468EB2FBA3E75003C2B35 /* MarqueeText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086468E92FBA3E75003C2B35 /* MarqueeText.swift */; };
 		086468F02FBA51FE003C2B35 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086468EF2FBA51FE003C2B35 /* SearchView.swift */; };
 		086468F12FBA51FE003C2B35 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086468EF2FBA51FE003C2B35 /* SearchView.swift */; };
-		086ACA5A29DA6C3B00F9AF45 /* kinyarwanda.json in Resources */ = {isa = PBXBuildFile; fileRef = 086ACA5929DA6C3B00F9AF45 /* kinyarwanda.json */; };
-		086ACA5B29DA6C3B00F9AF45 /* kinyarwanda.json in Resources */ = {isa = PBXBuildFile; fileRef = 086ACA5929DA6C3B00F9AF45 /* kinyarwanda.json */; };
+		086ACA5A29DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json in Resources */ = {isa = PBXBuildFile; fileRef = 086ACA5929DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json */; };
+		086ACA5B29DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json in Resources */ = {isa = PBXBuildFile; fileRef = 086ACA5929DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json */; };
 		086C942424BE93BD008AFBE5 /* ChristInSongApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086C93FB24BE93BC008AFBE5 /* ChristInSongApp.swift */; };
 		086C942524BE93BD008AFBE5 /* ChristInSongApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086C93FB24BE93BC008AFBE5 /* ChristInSongApp.swift */; };
 		086C942624BE93BD008AFBE5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086C93FC24BE93BC008AFBE5 /* ContentView.swift */; };
 		086C942724BE93BD008AFBE5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086C93FC24BE93BC008AFBE5 /* ContentView.swift */; };
 		086C942824BE93BD008AFBE5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 086C93FD24BE93BD008AFBE5 /* Assets.xcassets */; };
 		086C942924BE93BD008AFBE5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 086C93FD24BE93BD008AFBE5 /* Assets.xcassets */; };
-		087473512986BC3F00167974 /* sotho.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473422986BC3E00167974 /* sotho.json */; };
-		087473522986BC3F00167974 /* sotho.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473422986BC3E00167974 /* sotho.json */; };
-		087473532986BC3F00167974 /* venda.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473432986BC3F00167974 /* venda.json */; };
-		087473542986BC3F00167974 /* venda.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473432986BC3F00167974 /* venda.json */; };
-		087473552986BC3F00167974 /* shona.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473442986BC3F00167974 /* shona.json */; };
-		087473562986BC3F00167974 /* shona.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473442986BC3F00167974 /* shona.json */; };
-		087473572986BC3F00167974 /* xitsonga.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473452986BC3F00167974 /* xitsonga.json */; };
-		087473582986BC3F00167974 /* xitsonga.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473452986BC3F00167974 /* xitsonga.json */; };
-		087473592986BC3F00167974 /* sdah.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473462986BC3F00167974 /* sdah.json */; };
-		0874735A2986BC3F00167974 /* sdah.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473462986BC3F00167974 /* sdah.json */; };
-		0874735B2986BC3F00167974 /* abagusii.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473472986BC3F00167974 /* abagusii.json */; };
-		0874735C2986BC3F00167974 /* abagusii.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473472986BC3F00167974 /* abagusii.json */; };
-		0874735D2986BC3F00167974 /* tswana.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473482986BC3F00167974 /* tswana.json */; };
-		0874735E2986BC3F00167974 /* tswana.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473482986BC3F00167974 /* tswana.json */; };
-		0874735F2986BC3F00167974 /* swahili.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473492986BC3F00167974 /* swahili.json */; };
-		087473602986BC3F00167974 /* swahili.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473492986BC3F00167974 /* swahili.json */; };
-		087473612986BC3F00167974 /* chichewa.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734A2986BC3F00167974 /* chichewa.json */; };
-		087473622986BC3F00167974 /* chichewa.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734A2986BC3F00167974 /* chichewa.json */; };
-		087473632986BC3F00167974 /* xhosa.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734B2986BC3F00167974 /* xhosa.json */; };
-		087473642986BC3F00167974 /* xhosa.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734B2986BC3F00167974 /* xhosa.json */; };
-		087473652986BC3F00167974 /* ndebele.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734C2986BC3F00167974 /* ndebele.json */; };
-		087473662986BC3F00167974 /* ndebele.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734C2986BC3F00167974 /* ndebele.json */; };
-		087473672986BC3F00167974 /* gikuyu.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734D2986BC3F00167974 /* gikuyu.json */; };
-		087473682986BC3F00167974 /* gikuyu.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734D2986BC3F00167974 /* gikuyu.json */; };
-		087473692986BC3F00167974 /* english.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734E2986BC3F00167974 /* english.json */; };
-		0874736A2986BC3F00167974 /* english.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734E2986BC3F00167974 /* english.json */; };
-		0874736B2986BC3F00167974 /* tonga.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734F2986BC3F00167974 /* tonga.json */; };
-		0874736C2986BC3F00167974 /* tonga.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734F2986BC3F00167974 /* tonga.json */; };
-		0874736D2986BC3F00167974 /* dholuo.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473502986BC3F00167974 /* dholuo.json */; };
-		0874736E2986BC3F00167974 /* dholuo.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473502986BC3F00167974 /* dholuo.json */; };
+		087473512986BC3F00167974 /* v2/sotho/sotho.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473422986BC3E00167974 /* v2/sotho/sotho.json */; };
+		087473522986BC3F00167974 /* v2/sotho/sotho.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473422986BC3E00167974 /* v2/sotho/sotho.json */; };
+		087473532986BC3F00167974 /* v2/venda/venda.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473432986BC3F00167974 /* v2/venda/venda.json */; };
+		087473542986BC3F00167974 /* v2/venda/venda.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473432986BC3F00167974 /* v2/venda/venda.json */; };
+		087473552986BC3F00167974 /* v2/shona/shona.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473442986BC3F00167974 /* v2/shona/shona.json */; };
+		087473562986BC3F00167974 /* v2/shona/shona.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473442986BC3F00167974 /* v2/shona/shona.json */; };
+		087473572986BC3F00167974 /* v2/xitsonga/xitsonga.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473452986BC3F00167974 /* v2/xitsonga/xitsonga.json */; };
+		087473582986BC3F00167974 /* v2/xitsonga/xitsonga.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473452986BC3F00167974 /* v2/xitsonga/xitsonga.json */; };
+		087473592986BC3F00167974 /* v2/english/sdah.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473462986BC3F00167974 /* v2/english/sdah.json */; };
+		0874735A2986BC3F00167974 /* v2/english/sdah.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473462986BC3F00167974 /* v2/english/sdah.json */; };
+		0874735B2986BC3F00167974 /* v2/abagusii/abagusii.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473472986BC3F00167974 /* v2/abagusii/abagusii.json */; };
+		0874735C2986BC3F00167974 /* v2/abagusii/abagusii.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473472986BC3F00167974 /* v2/abagusii/abagusii.json */; };
+		0874735D2986BC3F00167974 /* v2/tswana/tswana.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473482986BC3F00167974 /* v2/tswana/tswana.json */; };
+		0874735E2986BC3F00167974 /* v2/tswana/tswana.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473482986BC3F00167974 /* v2/tswana/tswana.json */; };
+		0874735F2986BC3F00167974 /* v2/swahili/swahili.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473492986BC3F00167974 /* v2/swahili/swahili.json */; };
+		087473602986BC3F00167974 /* v2/swahili/swahili.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473492986BC3F00167974 /* v2/swahili/swahili.json */; };
+		087473612986BC3F00167974 /* v2/chichewa/chichewa.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734A2986BC3F00167974 /* v2/chichewa/chichewa.json */; };
+		087473622986BC3F00167974 /* v2/chichewa/chichewa.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734A2986BC3F00167974 /* v2/chichewa/chichewa.json */; };
+		087473632986BC3F00167974 /* v2/isiXhosa/xhosa.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734B2986BC3F00167974 /* v2/isiXhosa/xhosa.json */; };
+		087473642986BC3F00167974 /* v2/isiXhosa/xhosa.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734B2986BC3F00167974 /* v2/isiXhosa/xhosa.json */; };
+		087473652986BC3F00167974 /* v2/ndebele/ndebele.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734C2986BC3F00167974 /* v2/ndebele/ndebele.json */; };
+		087473662986BC3F00167974 /* v2/ndebele/ndebele.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734C2986BC3F00167974 /* v2/ndebele/ndebele.json */; };
+		087473672986BC3F00167974 /* v2/kikuyu/gikuyu.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734D2986BC3F00167974 /* v2/kikuyu/gikuyu.json */; };
+		087473682986BC3F00167974 /* v2/kikuyu/gikuyu.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734D2986BC3F00167974 /* v2/kikuyu/gikuyu.json */; };
+		087473692986BC3F00167974 /* v2/english/english.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734E2986BC3F00167974 /* v2/english/english.json */; };
+		0874736A2986BC3F00167974 /* v2/english/english.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734E2986BC3F00167974 /* v2/english/english.json */; };
+		0874736B2986BC3F00167974 /* v2/tonga/tonga.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734F2986BC3F00167974 /* v2/tonga/tonga.json */; };
+		0874736C2986BC3F00167974 /* v2/tonga/tonga.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734F2986BC3F00167974 /* v2/tonga/tonga.json */; };
+		0874736D2986BC3F00167974 /* v2/dholuo/dholuo.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473502986BC3F00167974 /* v2/dholuo/dholuo.json */; };
+		0874736E2986BC3F00167974 /* v2/dholuo/dholuo.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473502986BC3F00167974 /* v2/dholuo/dholuo.json */; };
 		0874737B298749D200167974 /* AlertState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0874737A298749D200167974 /* AlertState.swift */; };
-		087689332B4B308F00D630BA /* tumbuka.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892D2B4B308F00D630BA /* tumbuka.json */; };
-		087689342B4B308F00D630BA /* tumbuka.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892D2B4B308F00D630BA /* tumbuka.json */; };
-		087689352B4B308F00D630BA /* es.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892E2B4B308F00D630BA /* es.json */; };
-		087689362B4B308F00D630BA /* es.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892E2B4B308F00D630BA /* es.json */; };
-		087689372B4B308F00D630BA /* pt.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892F2B4B308F00D630BA /* pt.json */; };
-		087689382B4B308F00D630BA /* pt.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892F2B4B308F00D630BA /* pt.json */; };
-		087689392B4B308F00D630BA /* sepedi.json in Resources */ = {isa = PBXBuildFile; fileRef = 087689302B4B308F00D630BA /* sepedi.json */; };
-		0876893A2B4B308F00D630BA /* sepedi.json in Resources */ = {isa = PBXBuildFile; fileRef = 087689302B4B308F00D630BA /* sepedi.json */; };
-		0876893D2B4B308F00D630BA /* ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 087689322B4B308F00D630BA /* ru.json */; };
-		0876893E2B4B308F00D630BA /* ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 087689322B4B308F00D630BA /* ru.json */; };
+		087689332B4B308F00D630BA /* v2/tumbuka/tumbuka.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892D2B4B308F00D630BA /* v2/tumbuka/tumbuka.json */; };
+		087689342B4B308F00D630BA /* v2/tumbuka/tumbuka.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892D2B4B308F00D630BA /* v2/tumbuka/tumbuka.json */; };
+		087689352B4B308F00D630BA /* v2/español/es.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892E2B4B308F00D630BA /* v2/español/es.json */; };
+		087689362B4B308F00D630BA /* v2/español/es.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892E2B4B308F00D630BA /* v2/español/es.json */; };
+		087689372B4B308F00D630BA /* v2/portuguese/pt.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892F2B4B308F00D630BA /* v2/portuguese/pt.json */; };
+		087689382B4B308F00D630BA /* v2/portuguese/pt.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892F2B4B308F00D630BA /* v2/portuguese/pt.json */; };
+		087689392B4B308F00D630BA /* v2/sepedi/sepedi.json in Resources */ = {isa = PBXBuildFile; fileRef = 087689302B4B308F00D630BA /* v2/sepedi/sepedi.json */; };
+		0876893A2B4B308F00D630BA /* v2/sepedi/sepedi.json in Resources */ = {isa = PBXBuildFile; fileRef = 087689302B4B308F00D630BA /* v2/sepedi/sepedi.json */; };
+		0876893D2B4B308F00D630BA /* v2/russian/ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 087689322B4B308F00D630BA /* v2/russian/ru.json */; };
+		0876893E2B4B308F00D630BA /* v2/russian/ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 087689322B4B308F00D630BA /* v2/russian/ru.json */; };
 		088909192F9F913300FF8B09 /* HymnInfoUIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 088909182F9F913300FF8B09 /* HymnInfoUIView.swift */; };
 		0889091A2F9F913300FF8B09 /* HymnInfoUIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 088909182F9F913300FF8B09 /* HymnInfoUIView.swift */; };
 		0889E7222F8C295800FF8B09 /* HymnColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0889E7212F8C295800FF8B09 /* HymnColors.swift */; };
@@ -1646,6 +1646,7 @@
 		08CB341025E2FD2E00609D65 /* Hymn+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08CB340E25E2FD2E00609D65 /* Hymn+CoreDataProperties.swift */; };
 		08CB346625E4C5DE00609D65 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08CB346525E4C5DE00609D65 /* Constants.swift */; };
 		08CB346725E4C5DE00609D65 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08CB346525E4C5DE00609D65 /* Constants.swift */; };
+		08F081EF30B6C8C60003AA4B /* CISiPhone.icon in Resources */ = {isa = PBXBuildFile; fileRef = 08F081EE30B6C8C60003AA4B /* CISiPhone.icon */; };
 		08TV00000000000000000201 /* ChristInSongTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08TV00000000000000000103 /* ChristInSongTVApp.swift */; };
 		08TV00000000000000000202 /* TVStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08TV00000000000000000104 /* TVStyle.swift */; };
 		08TV00000000000000000203 /* TVRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08TV00000000000000000105 /* TVRootView.swift */; };
@@ -1695,32 +1696,32 @@
 		08TV0000000000000000031D /* View+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67A174BE285F1459006A5BC1 /* View+Extensions.swift */; };
 		08TV0000000000000000031E /* ViewModifier+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67A174C1285F1478006A5BC1 /* ViewModifier+Extensions.swift */; };
 		08TV00000000000000000400 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 08TV00000000000000000102 /* Assets.xcassets */; };
-		08TV00000000000000000500 /* pt.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892F2B4B308F00D630BA /* pt.json */; };
+		08TV00000000000000000500 /* v2/portuguese/pt.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892F2B4B308F00D630BA /* v2/portuguese/pt.json */; };
 		08TV00000000000000000501 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 08C0927925F7440A00845BA1 /* Localizable.strings */; };
-		08TV00000000000000000502 /* tswana.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473482986BC3F00167974 /* tswana.json */; };
-		08TV00000000000000000503 /* dholuo.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473502986BC3F00167974 /* dholuo.json */; };
-		08TV00000000000000000504 /* sdah.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473462986BC3F00167974 /* sdah.json */; };
-		08TV00000000000000000505 /* swahili.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473492986BC3F00167974 /* swahili.json */; };
-		08TV00000000000000000506 /* xhosa.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734B2986BC3F00167974 /* xhosa.json */; };
-		08TV00000000000000000507 /* twi.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE6002EF48C0900EDC921 /* twi.json */; };
-		08TV00000000000000000508 /* shona.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473442986BC3F00167974 /* shona.json */; };
+		08TV00000000000000000502 /* v2/tswana/tswana.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473482986BC3F00167974 /* v2/tswana/tswana.json */; };
+		08TV00000000000000000503 /* v2/dholuo/dholuo.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473502986BC3F00167974 /* v2/dholuo/dholuo.json */; };
+		08TV00000000000000000504 /* v2/english/sdah.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473462986BC3F00167974 /* v2/english/sdah.json */; };
+		08TV00000000000000000505 /* v2/swahili/swahili.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473492986BC3F00167974 /* v2/swahili/swahili.json */; };
+		08TV00000000000000000506 /* v2/isiXhosa/xhosa.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734B2986BC3F00167974 /* v2/isiXhosa/xhosa.json */; };
+		08TV00000000000000000507 /* v2/twi/twi.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE6002EF48C0900EDC921 /* v2/twi/twi.json */; };
+		08TV00000000000000000508 /* v2/shona/shona.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473442986BC3F00167974 /* v2/shona/shona.json */; };
 		08TV00000000000000000509 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 086C93FD24BE93BD008AFBE5 /* Assets.xcassets */; };
-		08TV0000000000000000050A /* tonga.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734F2986BC3F00167974 /* tonga.json */; };
-		08TV0000000000000000050B /* tumbuka.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892D2B4B308F00D630BA /* tumbuka.json */; };
-		08TV0000000000000000050C /* config.json in Resources */ = {isa = PBXBuildFile; fileRef = 1D1A914A29BFCA60003C3260 /* config.json */; };
-		08TV0000000000000000050D /* abagusii.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473472986BC3F00167974 /* abagusii.json */; };
-		08TV0000000000000000050E /* ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 087689322B4B308F00D630BA /* ru.json */; };
-		08TV0000000000000000050F /* gikuyu.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734D2986BC3F00167974 /* gikuyu.json */; };
-		08TV00000000000000000510 /* dg.json in Resources */ = {isa = PBXBuildFile; fileRef = 085675452EF49C4800C1DC2A /* dg.json */; };
-		08TV00000000000000000511 /* kinyarwanda.json in Resources */ = {isa = PBXBuildFile; fileRef = 086ACA5929DA6C3B00F9AF45 /* kinyarwanda.json */; };
-		08TV00000000000000000512 /* icibemba.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE5FD2EF47E4F00EDC921 /* icibemba.json */; };
-		08TV00000000000000000513 /* xitsonga.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473452986BC3F00167974 /* xitsonga.json */; };
-		08TV00000000000000000514 /* chichewa.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734A2986BC3F00167974 /* chichewa.json */; };
-		08TV00000000000000000515 /* ndebele.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734C2986BC3F00167974 /* ndebele.json */; };
-		08TV00000000000000000516 /* venda.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473432986BC3F00167974 /* venda.json */; };
-		08TV00000000000000000517 /* english.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734E2986BC3F00167974 /* english.json */; };
-		08TV00000000000000000518 /* sepedi.json in Resources */ = {isa = PBXBuildFile; fileRef = 087689302B4B308F00D630BA /* sepedi.json */; };
-		08TV00000000000000000519 /* sotho.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473422986BC3E00167974 /* sotho.json */; };
+		08TV0000000000000000050A /* v2/tonga/tonga.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734F2986BC3F00167974 /* v2/tonga/tonga.json */; };
+		08TV0000000000000000050B /* v2/tumbuka/tumbuka.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892D2B4B308F00D630BA /* v2/tumbuka/tumbuka.json */; };
+		08TV0000000000000000050C /* v2/config.json in Resources */ = {isa = PBXBuildFile; fileRef = 1D1A914A29BFCA60003C3260 /* v2/config.json */; };
+		08TV0000000000000000050D /* v2/abagusii/abagusii.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473472986BC3F00167974 /* v2/abagusii/abagusii.json */; };
+		08TV0000000000000000050E /* v2/russian/ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 087689322B4B308F00D630BA /* v2/russian/ru.json */; };
+		08TV0000000000000000050F /* v2/kikuyu/gikuyu.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734D2986BC3F00167974 /* v2/kikuyu/gikuyu.json */; };
+		08TV00000000000000000510 /* v2/français/dg.json in Resources */ = {isa = PBXBuildFile; fileRef = 085675452EF49C4800C1DC2A /* v2/français/dg.json */; };
+		08TV00000000000000000511 /* v2/kinyarwanda/kinyarwanda.json in Resources */ = {isa = PBXBuildFile; fileRef = 086ACA5929DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json */; };
+		08TV00000000000000000512 /* v2/icibemba/icibemba.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE5FD2EF47E4F00EDC921 /* v2/icibemba/icibemba.json */; };
+		08TV00000000000000000513 /* v2/xitsonga/xitsonga.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473452986BC3F00167974 /* v2/xitsonga/xitsonga.json */; };
+		08TV00000000000000000514 /* v2/chichewa/chichewa.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734A2986BC3F00167974 /* v2/chichewa/chichewa.json */; };
+		08TV00000000000000000515 /* v2/ndebele/ndebele.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734C2986BC3F00167974 /* v2/ndebele/ndebele.json */; };
+		08TV00000000000000000516 /* v2/venda/venda.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473432986BC3F00167974 /* v2/venda/venda.json */; };
+		08TV00000000000000000517 /* v2/english/english.json in Resources */ = {isa = PBXBuildFile; fileRef = 0874734E2986BC3F00167974 /* v2/english/english.json */; };
+		08TV00000000000000000518 /* v2/sepedi/sepedi.json in Resources */ = {isa = PBXBuildFile; fileRef = 087689302B4B308F00D630BA /* v2/sepedi/sepedi.json */; };
+		08TV00000000000000000519 /* v2/sotho/sotho.json in Resources */ = {isa = PBXBuildFile; fileRef = 087473422986BC3E00167974 /* v2/sotho/sotho.json */; };
 		08TV0000000000000000051A /* LibreBaskerville-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0889FD512F93FF6400FF8B09 /* LibreBaskerville-SemiBold.ttf */; };
 		08TV0000000000000000051B /* LibreBaskerville-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0889FD502F93FF6400FF8B09 /* LibreBaskerville-Regular.ttf */; };
 		08TV0000000000000000051C /* Lato-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0889FD482F93FF6400FF8B09 /* Lato-Medium.ttf */; };
@@ -2460,14 +2461,14 @@
 		08TV000000000000000007FA /* EBGaramond-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0889FD312F93FF6400FF8B09 /* EBGaramond-ExtraBold.ttf */; };
 		08TV000000000000000007FB /* Lato-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0889FD472F93FF6400FF8B09 /* Lato-Light.ttf */; };
 		08TV000000000000000007FC /* GoogleSans-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0889FD3D2F93FF6400FF8B09 /* GoogleSans-BoldItalic.ttf */; };
-		08TV000000000000000007FD /* es.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892E2B4B308F00D630BA /* es.json */; };
+		08TV000000000000000007FD /* v2/español/es.json in Resources */ = {isa = PBXBuildFile; fileRef = 0876892E2B4B308F00D630BA /* v2/español/es.json */; };
 		08TV000000000000000007FE /* changelog.md in Resources */ = {isa = PBXBuildFile; fileRef = 13A350B58CDD38960B9AA55D /* changelog.md */; };
 		0A712AF759F01C88F5594936 /* NumberPickerPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA5C3956AD3B4BF2F7BF138E /* NumberPickerPresentation.swift */; };
 		0C8C0451C07DC45399BD3F4D /* ChangelogParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 661DCC9A009FFF3B3EE31F2E /* ChangelogParser.swift */; };
 		18B4199B63A170F47F78E777 /* TunePlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1885A22888C9BBEFD3F33AF /* TunePlayer.swift */; };
 		1D1A914229BFAC7E003C3260 /* FileLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1A914129BFAC7E003C3260 /* FileLoader.swift */; };
-		1D1A914B29BFCA60003C3260 /* config.json in Resources */ = {isa = PBXBuildFile; fileRef = 1D1A914A29BFCA60003C3260 /* config.json */; };
-		1D1A914C29BFCA60003C3260 /* config.json in Resources */ = {isa = PBXBuildFile; fileRef = 1D1A914A29BFCA60003C3260 /* config.json */; };
+		1D1A914B29BFCA60003C3260 /* v2/config.json in Resources */ = {isa = PBXBuildFile; fileRef = 1D1A914A29BFCA60003C3260 /* v2/config.json */; };
+		1D1A914C29BFCA60003C3260 /* v2/config.json in Resources */ = {isa = PBXBuildFile; fileRef = 1D1A914A29BFCA60003C3260 /* v2/config.json */; };
 		1D45301C29BB790B00C95AC1 /* ChristInSongTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D45301B29BB790B00C95AC1 /* ChristInSongTests.swift */; };
 		1D45302729BB80F000C95AC1 /* StoreHymn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D45302629BB80F000C95AC1 /* StoreHymn.swift */; };
 		1D45302929BB80FD00C95AC1 /* StoreCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D45302829BB80FD00C95AC1 /* StoreCollection.swift */; };
@@ -2545,8 +2546,8 @@
 		080C1CE02FD2F628008EB3DA /* AnalyticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsManager.swift; sourceTree = "<group>"; };
 		081801D725EA43D10053D295 /* CheckBoxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckBoxView.swift; sourceTree = "<group>"; };
 		081BE5FA2EF47C5300EDC921 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
-		081BE5FD2EF47E4F00EDC921 /* icibemba.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = v2/icibemba/icibemba.json; sourceTree = "<group>"; };
-		081BE6002EF48C0900EDC921 /* twi.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = v2/twi/twi.json; sourceTree = "<group>"; };
+		081BE5FD2EF47E4F00EDC921 /* v2/icibemba/icibemba.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = v2/icibemba/icibemba.json; sourceTree = "<group>"; };
+		081BE6002EF48C0900EDC921 /* v2/twi/twi.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = v2/twi/twi.json; sourceTree = "<group>"; };
 		082E002425FDCFE100E163A8 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		082ED43C2FB9D7E5001694FF /* ChristInSongAppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristInSongAppDelegate.swift; sourceTree = "<group>"; };
 		082ED43F2FB9D8F0001694FF /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
@@ -2559,7 +2560,7 @@
 		0846454E25E79490003AE75A /* FocusTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTextField.swift; sourceTree = "<group>"; };
 		084BDAA625FD9CF8002090CD /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.4.sdk/System/Library/Frameworks/StoreKit.framework; sourceTree = DEVELOPER_DIR; };
 		084BDAA825FD9DAA002090CD /* StoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
-		085675452EF49C4800C1DC2A /* dg.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "v2/français/dg.json"; sourceTree = "<group>"; };
+		085675452EF49C4800C1DC2A /* v2/français/dg.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "v2/français/dg.json"; sourceTree = "<group>"; };
 		08624FA024DBA67E00AF2904 /* StringExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringExtensions.swift; sourceTree = "<group>"; };
 		086460C12FBA103F003C2B35 /* 001.mid */ = {isa = PBXFileReference; lastKnownFileType = audio.midi; path = 001.mid; sourceTree = "<group>"; };
 		086460C22FBA103F003C2B35 /* 002.mid */ = {isa = PBXFileReference; lastKnownFileType = audio.midi; path = 002.mid; sourceTree = "<group>"; };
@@ -3259,7 +3260,7 @@
 		086468E62FBA204A003C2B35 /* MiniPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayerView.swift; sourceTree = "<group>"; };
 		086468E92FBA3E75003C2B35 /* MarqueeText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarqueeText.swift; sourceTree = "<group>"; };
 		086468EF2FBA51FE003C2B35 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
-		086ACA5929DA6C3B00F9AF45 /* kinyarwanda.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/kinyarwanda/kinyarwanda.json; sourceTree = "<group>"; };
+		086ACA5929DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/kinyarwanda/kinyarwanda.json; sourceTree = "<group>"; };
 		086C93FB24BE93BC008AFBE5 /* ChristInSongApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristInSongApp.swift; sourceTree = "<group>"; };
 		086C93FC24BE93BC008AFBE5 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		086C93FD24BE93BD008AFBE5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -3268,28 +3269,28 @@
 		086C940A24BE93BD008AFBE5 /* ChristInSong.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChristInSong.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		086C940C24BE93BD008AFBE5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		086C940D24BE93BD008AFBE5 /* macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = macOS.entitlements; sourceTree = "<group>"; };
-		087473422986BC3E00167974 /* sotho.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/sotho/sotho.json; sourceTree = "<group>"; };
-		087473432986BC3F00167974 /* venda.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/venda/venda.json; sourceTree = "<group>"; };
-		087473442986BC3F00167974 /* shona.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/shona/shona.json; sourceTree = "<group>"; };
-		087473452986BC3F00167974 /* xitsonga.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/xitsonga/xitsonga.json; sourceTree = "<group>"; };
-		087473462986BC3F00167974 /* sdah.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/english/sdah.json; sourceTree = "<group>"; };
-		087473472986BC3F00167974 /* abagusii.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/abagusii/abagusii.json; sourceTree = "<group>"; };
-		087473482986BC3F00167974 /* tswana.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/tswana/tswana.json; sourceTree = "<group>"; };
-		087473492986BC3F00167974 /* swahili.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/swahili/swahili.json; sourceTree = "<group>"; };
-		0874734A2986BC3F00167974 /* chichewa.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/chichewa/chichewa.json; sourceTree = "<group>"; };
-		0874734B2986BC3F00167974 /* xhosa.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/isiXhosa/xhosa.json; sourceTree = "<group>"; };
-		0874734C2986BC3F00167974 /* ndebele.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/ndebele/ndebele.json; sourceTree = "<group>"; };
-		0874734D2986BC3F00167974 /* gikuyu.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/kikuyu/gikuyu.json; sourceTree = "<group>"; };
-		0874734E2986BC3F00167974 /* english.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/english/english.json; sourceTree = "<group>"; };
-		0874734F2986BC3F00167974 /* tonga.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/tonga/tonga.json; sourceTree = "<group>"; };
-		087473502986BC3F00167974 /* dholuo.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/dholuo/dholuo.json; sourceTree = "<group>"; };
+		087473422986BC3E00167974 /* v2/sotho/sotho.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/sotho/sotho.json; sourceTree = "<group>"; };
+		087473432986BC3F00167974 /* v2/venda/venda.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/venda/venda.json; sourceTree = "<group>"; };
+		087473442986BC3F00167974 /* v2/shona/shona.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/shona/shona.json; sourceTree = "<group>"; };
+		087473452986BC3F00167974 /* v2/xitsonga/xitsonga.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/xitsonga/xitsonga.json; sourceTree = "<group>"; };
+		087473462986BC3F00167974 /* v2/english/sdah.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/english/sdah.json; sourceTree = "<group>"; };
+		087473472986BC3F00167974 /* v2/abagusii/abagusii.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/abagusii/abagusii.json; sourceTree = "<group>"; };
+		087473482986BC3F00167974 /* v2/tswana/tswana.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/tswana/tswana.json; sourceTree = "<group>"; };
+		087473492986BC3F00167974 /* v2/swahili/swahili.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/swahili/swahili.json; sourceTree = "<group>"; };
+		0874734A2986BC3F00167974 /* v2/chichewa/chichewa.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/chichewa/chichewa.json; sourceTree = "<group>"; };
+		0874734B2986BC3F00167974 /* v2/isiXhosa/xhosa.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/isiXhosa/xhosa.json; sourceTree = "<group>"; };
+		0874734C2986BC3F00167974 /* v2/ndebele/ndebele.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/ndebele/ndebele.json; sourceTree = "<group>"; };
+		0874734D2986BC3F00167974 /* v2/kikuyu/gikuyu.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/kikuyu/gikuyu.json; sourceTree = "<group>"; };
+		0874734E2986BC3F00167974 /* v2/english/english.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/english/english.json; sourceTree = "<group>"; };
+		0874734F2986BC3F00167974 /* v2/tonga/tonga.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/tonga/tonga.json; sourceTree = "<group>"; };
+		087473502986BC3F00167974 /* v2/dholuo/dholuo.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/dholuo/dholuo.json; sourceTree = "<group>"; };
 		087473752986BD0B00167974 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		0874737A298749D200167974 /* AlertState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertState.swift; sourceTree = "<group>"; };
-		0876892D2B4B308F00D630BA /* tumbuka.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/tumbuka/tumbuka.json; sourceTree = "<group>"; };
-		0876892E2B4B308F00D630BA /* es.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "v2/español/es.json"; sourceTree = "<group>"; };
-		0876892F2B4B308F00D630BA /* pt.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/portuguese/pt.json; sourceTree = "<group>"; };
-		087689302B4B308F00D630BA /* sepedi.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/sepedi/sepedi.json; sourceTree = "<group>"; };
-		087689322B4B308F00D630BA /* ru.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/russian/ru.json; sourceTree = "<group>"; };
+		0876892D2B4B308F00D630BA /* v2/tumbuka/tumbuka.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/tumbuka/tumbuka.json; sourceTree = "<group>"; };
+		0876892E2B4B308F00D630BA /* v2/español/es.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "v2/español/es.json"; sourceTree = "<group>"; };
+		0876892F2B4B308F00D630BA /* v2/portuguese/pt.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/portuguese/pt.json; sourceTree = "<group>"; };
+		087689302B4B308F00D630BA /* v2/sepedi/sepedi.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/sepedi/sepedi.json; sourceTree = "<group>"; };
+		087689322B4B308F00D630BA /* v2/russian/ru.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/russian/ru.json; sourceTree = "<group>"; };
 		088909182F9F913300FF8B09 /* HymnInfoUIView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HymnInfoUIView.swift; sourceTree = "<group>"; };
 		0889E7212F8C295800FF8B09 /* HymnColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HymnColors.swift; sourceTree = "<group>"; };
 		0889E7242F8C299D00FF8B09 /* ChorusUiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChorusUiView.swift; sourceTree = "<group>"; };
@@ -3375,6 +3376,7 @@
 		08CB340D25E2FD2E00609D65 /* Hymn+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Hymn+CoreDataClass.swift"; sourceTree = "<group>"; };
 		08CB340E25E2FD2E00609D65 /* Hymn+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Hymn+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		08CB346525E4C5DE00609D65 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		08F081EE30B6C8C60003AA4B /* CISiPhone.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = CISiPhone.icon; sourceTree = "<group>"; };
 		08TV00000000000000000002 /* ChristInSong.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChristInSong.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		08TV00000000000000000101 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		08TV00000000000000000102 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -3400,7 +3402,7 @@
 		13A350B58CDD38960B9AA55D /* changelog.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; path = changelog.md; sourceTree = "<group>"; };
 		18412AEF9D7D003FF64B695B /* Pods_macOS.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_macOS.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		1D1A914129BFAC7E003C3260 /* FileLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileLoader.swift; sourceTree = "<group>"; };
-		1D1A914A29BFCA60003C3260 /* config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/config.json; sourceTree = "<group>"; };
+		1D1A914A29BFCA60003C3260 /* v2/config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/config.json; sourceTree = "<group>"; };
 		1D45301929BB790B00C95AC1 /* ChristInSongTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ChristInSongTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1D45301B29BB790B00C95AC1 /* ChristInSongTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristInSongTests.swift; sourceTree = "<group>"; };
 		1D45302629BB80F000C95AC1 /* StoreHymn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreHymn.swift; sourceTree = "<group>"; };
@@ -3436,17 +3438,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		089E6D3830AFE4AE00E3F500 /* ChristInSongUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			path = ChristInSongUITests;
-			sourceTree = "<group>";
-		};
+		089E6D3830AFE4AE00E3F500 /* ChristInSongUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = ChristInSongUITests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -4303,6 +4295,7 @@
 				0846450025E773F7003AE75A /* ChristInSong.entitlements */,
 				086C940524BE93BD008AFBE5 /* Info.plist */,
 				081BE5FA2EF47C5300EDC921 /* GoogleService-Info.plist */,
+				08F081EE30B6C8C60003AA4B /* CISiPhone.icon */,
 			);
 			path = iOS;
 			sourceTree = "<group>";
@@ -4319,31 +4312,31 @@
 		087473412986BC0100167974 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				085675452EF49C4800C1DC2A /* dg.json */,
-				081BE6002EF48C0900EDC921 /* twi.json */,
-				081BE5FD2EF47E4F00EDC921 /* icibemba.json */,
-				0876892E2B4B308F00D630BA /* es.json */,
-				0876892F2B4B308F00D630BA /* pt.json */,
-				087689322B4B308F00D630BA /* ru.json */,
-				087689302B4B308F00D630BA /* sepedi.json */,
-				0876892D2B4B308F00D630BA /* tumbuka.json */,
-				086ACA5929DA6C3B00F9AF45 /* kinyarwanda.json */,
-				1D1A914A29BFCA60003C3260 /* config.json */,
-				087473472986BC3F00167974 /* abagusii.json */,
-				0874734A2986BC3F00167974 /* chichewa.json */,
-				087473502986BC3F00167974 /* dholuo.json */,
-				0874734E2986BC3F00167974 /* english.json */,
-				0874734D2986BC3F00167974 /* gikuyu.json */,
-				0874734C2986BC3F00167974 /* ndebele.json */,
-				087473462986BC3F00167974 /* sdah.json */,
-				087473442986BC3F00167974 /* shona.json */,
-				087473422986BC3E00167974 /* sotho.json */,
-				087473492986BC3F00167974 /* swahili.json */,
-				0874734F2986BC3F00167974 /* tonga.json */,
-				087473482986BC3F00167974 /* tswana.json */,
-				087473432986BC3F00167974 /* venda.json */,
-				0874734B2986BC3F00167974 /* xhosa.json */,
-				087473452986BC3F00167974 /* xitsonga.json */,
+				085675452EF49C4800C1DC2A /* v2/français/dg.json */,
+				081BE6002EF48C0900EDC921 /* v2/twi/twi.json */,
+				081BE5FD2EF47E4F00EDC921 /* v2/icibemba/icibemba.json */,
+				0876892E2B4B308F00D630BA /* v2/español/es.json */,
+				0876892F2B4B308F00D630BA /* v2/portuguese/pt.json */,
+				087689322B4B308F00D630BA /* v2/russian/ru.json */,
+				087689302B4B308F00D630BA /* v2/sepedi/sepedi.json */,
+				0876892D2B4B308F00D630BA /* v2/tumbuka/tumbuka.json */,
+				086ACA5929DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json */,
+				1D1A914A29BFCA60003C3260 /* v2/config.json */,
+				087473472986BC3F00167974 /* v2/abagusii/abagusii.json */,
+				0874734A2986BC3F00167974 /* v2/chichewa/chichewa.json */,
+				087473502986BC3F00167974 /* v2/dholuo/dholuo.json */,
+				0874734E2986BC3F00167974 /* v2/english/english.json */,
+				0874734D2986BC3F00167974 /* v2/kikuyu/gikuyu.json */,
+				0874734C2986BC3F00167974 /* v2/ndebele/ndebele.json */,
+				087473462986BC3F00167974 /* v2/english/sdah.json */,
+				087473442986BC3F00167974 /* v2/shona/shona.json */,
+				087473422986BC3E00167974 /* v2/sotho/sotho.json */,
+				087473492986BC3F00167974 /* v2/swahili/swahili.json */,
+				0874734F2986BC3F00167974 /* v2/tonga/tonga.json */,
+				087473482986BC3F00167974 /* v2/tswana/tswana.json */,
+				087473432986BC3F00167974 /* v2/venda/venda.json */,
+				0874734B2986BC3F00167974 /* v2/isiXhosa/xhosa.json */,
+				087473452986BC3F00167974 /* v2/xitsonga/xitsonga.json */,
 				9D673636BE7235F91036BDDF /* afrikaans.json */,
 			);
 			path = Resources;
@@ -4974,32 +4967,32 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				087689372B4B308F00D630BA /* pt.json in Resources */,
+				087689372B4B308F00D630BA /* v2/portuguese/pt.json in Resources */,
 				08C0927625F7440A00845BA1 /* Localizable.strings in Resources */,
-				0874735D2986BC3F00167974 /* tswana.json in Resources */,
-				0874736D2986BC3F00167974 /* dholuo.json in Resources */,
-				087473592986BC3F00167974 /* sdah.json in Resources */,
-				0874735F2986BC3F00167974 /* swahili.json in Resources */,
-				087473632986BC3F00167974 /* xhosa.json in Resources */,
-				081BE6022EF48C0900EDC921 /* twi.json in Resources */,
-				087473552986BC3F00167974 /* shona.json in Resources */,
+				0874735D2986BC3F00167974 /* v2/tswana/tswana.json in Resources */,
+				0874736D2986BC3F00167974 /* v2/dholuo/dholuo.json in Resources */,
+				087473592986BC3F00167974 /* v2/english/sdah.json in Resources */,
+				0874735F2986BC3F00167974 /* v2/swahili/swahili.json in Resources */,
+				087473632986BC3F00167974 /* v2/isiXhosa/xhosa.json in Resources */,
+				081BE6022EF48C0900EDC921 /* v2/twi/twi.json in Resources */,
+				087473552986BC3F00167974 /* v2/shona/shona.json in Resources */,
 				086C942824BE93BD008AFBE5 /* Assets.xcassets in Resources */,
-				0874736B2986BC3F00167974 /* tonga.json in Resources */,
-				087689332B4B308F00D630BA /* tumbuka.json in Resources */,
-				1D1A914B29BFCA60003C3260 /* config.json in Resources */,
-				0874735B2986BC3F00167974 /* abagusii.json in Resources */,
-				0876893D2B4B308F00D630BA /* ru.json in Resources */,
-				087473672986BC3F00167974 /* gikuyu.json in Resources */,
-				085675462EF49C4800C1DC2A /* dg.json in Resources */,
-				086ACA5A29DA6C3B00F9AF45 /* kinyarwanda.json in Resources */,
-				081BE5FE2EF47E4F00EDC921 /* icibemba.json in Resources */,
-				087473572986BC3F00167974 /* xitsonga.json in Resources */,
-				087473612986BC3F00167974 /* chichewa.json in Resources */,
-				087473652986BC3F00167974 /* ndebele.json in Resources */,
-				087473532986BC3F00167974 /* venda.json in Resources */,
-				087473692986BC3F00167974 /* english.json in Resources */,
-				087689392B4B308F00D630BA /* sepedi.json in Resources */,
-				087473512986BC3F00167974 /* sotho.json in Resources */,
+				0874736B2986BC3F00167974 /* v2/tonga/tonga.json in Resources */,
+				087689332B4B308F00D630BA /* v2/tumbuka/tumbuka.json in Resources */,
+				1D1A914B29BFCA60003C3260 /* v2/config.json in Resources */,
+				0874735B2986BC3F00167974 /* v2/abagusii/abagusii.json in Resources */,
+				0876893D2B4B308F00D630BA /* v2/russian/ru.json in Resources */,
+				087473672986BC3F00167974 /* v2/kikuyu/gikuyu.json in Resources */,
+				085675462EF49C4800C1DC2A /* v2/français/dg.json in Resources */,
+				086ACA5A29DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json in Resources */,
+				081BE5FE2EF47E4F00EDC921 /* v2/icibemba/icibemba.json in Resources */,
+				087473572986BC3F00167974 /* v2/xitsonga/xitsonga.json in Resources */,
+				087473612986BC3F00167974 /* v2/chichewa/chichewa.json in Resources */,
+				087473652986BC3F00167974 /* v2/ndebele/ndebele.json in Resources */,
+				087473532986BC3F00167974 /* v2/venda/venda.json in Resources */,
+				087473692986BC3F00167974 /* v2/english/english.json in Resources */,
+				087689392B4B308F00D630BA /* v2/sepedi/sepedi.json in Resources */,
+				087473512986BC3F00167974 /* v2/sotho/sotho.json in Resources */,
 				0889FD8F2F93FF6400FF8B09 /* LibreBaskerville-SemiBold.ttf in Resources */,
 				0889FD922F93FF6400FF8B09 /* LibreBaskerville-Regular.ttf in Resources */,
 				0889FD932F93FF6400FF8B09 /* Lato-Medium.ttf in Resources */,
@@ -5236,6 +5229,7 @@
 				086466F52FBA103F003C2B35 /* 421.mid in Resources */,
 				086466F62FBA103F003C2B35 /* 532.mid in Resources */,
 				086466F72FBA103F003C2B35 /* 021.mid in Resources */,
+				08F081EF30B6C8C60003AA4B /* CISiPhone.icon in Resources */,
 				086466F82FBA103F003C2B35 /* 460.mid in Resources */,
 				086466F92FBA103F003C2B35 /* 589.mid in Resources */,
 				086466FA2FBA103F003C2B35 /* 693.mid in Resources */,
@@ -5740,7 +5734,7 @@
 				0889FDC12F93FF6400FF8B09 /* EBGaramond-ExtraBold.ttf in Resources */,
 				0889FDC22F93FF6400FF8B09 /* Lato-Light.ttf in Resources */,
 				0889FDC32F93FF6400FF8B09 /* GoogleSans-BoldItalic.ttf in Resources */,
-				087689352B4B308F00D630BA /* es.json in Resources */,
+				087689352B4B308F00D630BA /* v2/español/es.json in Resources */,
 				811E014721BED2F512A94732 /* changelog.md in Resources */,
 				219A6FDB74B977B654CF8384 /* afrikaans.json in Resources */,
 				63984BC58CDEACAC7C553D41 /* CIS in Resources */,
@@ -5751,21 +5745,21 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				087689382B4B308F00D630BA /* pt.json in Resources */,
-				081BE5FF2EF47E4F00EDC921 /* icibemba.json in Resources */,
+				087689382B4B308F00D630BA /* v2/portuguese/pt.json in Resources */,
+				081BE5FF2EF47E4F00EDC921 /* v2/icibemba/icibemba.json in Resources */,
 				08C0927725F7440A00845BA1 /* Localizable.strings in Resources */,
-				0874735E2986BC3F00167974 /* tswana.json in Resources */,
-				0874736E2986BC3F00167974 /* dholuo.json in Resources */,
-				0874735A2986BC3F00167974 /* sdah.json in Resources */,
-				087473602986BC3F00167974 /* swahili.json in Resources */,
-				087473642986BC3F00167974 /* xhosa.json in Resources */,
-				087473562986BC3F00167974 /* shona.json in Resources */,
+				0874735E2986BC3F00167974 /* v2/tswana/tswana.json in Resources */,
+				0874736E2986BC3F00167974 /* v2/dholuo/dholuo.json in Resources */,
+				0874735A2986BC3F00167974 /* v2/english/sdah.json in Resources */,
+				087473602986BC3F00167974 /* v2/swahili/swahili.json in Resources */,
+				087473642986BC3F00167974 /* v2/isiXhosa/xhosa.json in Resources */,
+				087473562986BC3F00167974 /* v2/shona/shona.json in Resources */,
 				086C942924BE93BD008AFBE5 /* Assets.xcassets in Resources */,
-				0874736C2986BC3F00167974 /* tonga.json in Resources */,
+				0874736C2986BC3F00167974 /* v2/tonga/tonga.json in Resources */,
 				081BE5FC2EF47C5300EDC921 /* GoogleService-Info.plist in Resources */,
-				081BE6012EF48C0900EDC921 /* twi.json in Resources */,
-				087689342B4B308F00D630BA /* tumbuka.json in Resources */,
-				1D1A914C29BFCA60003C3260 /* config.json in Resources */,
+				081BE6012EF48C0900EDC921 /* v2/twi/twi.json in Resources */,
+				087689342B4B308F00D630BA /* v2/tumbuka/tumbuka.json in Resources */,
+				1D1A914C29BFCA60003C3260 /* v2/config.json in Resources */,
 				0889FD5A2F93FF6400FF8B09 /* LibreBaskerville-SemiBold.ttf in Resources */,
 				0889FD5D2F93FF6400FF8B09 /* LibreBaskerville-Regular.ttf in Resources */,
 				0889FD5E2F93FF6400FF8B09 /* Lato-Medium.ttf in Resources */,
@@ -5807,11 +5801,11 @@
 				0889FD8C2F93FF6400FF8B09 /* EBGaramond-ExtraBold.ttf in Resources */,
 				0889FD8D2F93FF6400FF8B09 /* Lato-Light.ttf in Resources */,
 				0889FD8E2F93FF6400FF8B09 /* GoogleSans-BoldItalic.ttf in Resources */,
-				0874735C2986BC3F00167974 /* abagusii.json in Resources */,
-				0876893E2B4B308F00D630BA /* ru.json in Resources */,
-				085675472EF49C4800C1DC2A /* dg.json in Resources */,
-				087473682986BC3F00167974 /* gikuyu.json in Resources */,
-				086ACA5B29DA6C3B00F9AF45 /* kinyarwanda.json in Resources */,
+				0874735C2986BC3F00167974 /* v2/abagusii/abagusii.json in Resources */,
+				0876893E2B4B308F00D630BA /* v2/russian/ru.json in Resources */,
+				085675472EF49C4800C1DC2A /* v2/français/dg.json in Resources */,
+				087473682986BC3F00167974 /* v2/kikuyu/gikuyu.json in Resources */,
+				086ACA5B29DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json in Resources */,
 				086463782FBA103F003C2B35 /* 369.mid in Resources */,
 				086463792FBA103F003C2B35 /* 317.mid in Resources */,
 				0864637A2FBA103F003C2B35 /* 378.mid in Resources */,
@@ -6507,18 +6501,18 @@
 				0864662C2FBA103F003C2B35 /* 457.mid in Resources */,
 				0864662D2FBA103F003C2B35 /* 441.mid in Resources */,
 				0864662E2FBA103F003C2B35 /* 047.mid in Resources */,
-				087473582986BC3F00167974 /* xitsonga.json in Resources */,
-				087473622986BC3F00167974 /* chichewa.json in Resources */,
-				087473662986BC3F00167974 /* ndebele.json in Resources */,
-				087473542986BC3F00167974 /* venda.json in Resources */,
-				0874736A2986BC3F00167974 /* english.json in Resources */,
-				0876893A2B4B308F00D630BA /* sepedi.json in Resources */,
+				087473582986BC3F00167974 /* v2/xitsonga/xitsonga.json in Resources */,
+				087473622986BC3F00167974 /* v2/chichewa/chichewa.json in Resources */,
+				087473662986BC3F00167974 /* v2/ndebele/ndebele.json in Resources */,
+				087473542986BC3F00167974 /* v2/venda/venda.json in Resources */,
+				0874736A2986BC3F00167974 /* v2/english/english.json in Resources */,
+				0876893A2B4B308F00D630BA /* v2/sepedi/sepedi.json in Resources */,
 				0889FDCD2F9404F400FF8B09 /* EBGaramond-Medium.ttf in Resources */,
 				0889FDCE2F9404F400FF8B09 /* EBGaramond-Regular.ttf in Resources */,
 				0889FDD22F9404F400FF8B09 /* EBGaramond-MediumItalic.ttf in Resources */,
 				0889FDD42F9404F400FF8B09 /* EBGaramond-SemiBold.ttf in Resources */,
-				087473522986BC3F00167974 /* sotho.json in Resources */,
-				087689362B4B308F00D630BA /* es.json in Resources */,
+				087473522986BC3F00167974 /* v2/sotho/sotho.json in Resources */,
+				087689362B4B308F00D630BA /* v2/español/es.json in Resources */,
 				C035C967077E3D62743E81F4 /* afrikaans.json in Resources */,
 				44923EDF75E27154A273A642 /* CIS in Resources */,
 			);
@@ -6536,32 +6530,32 @@
 			buildActionMask = 2147483647;
 			files = (
 				08TV00000000000000000400 /* Assets.xcassets in Resources */,
-				08TV00000000000000000500 /* pt.json in Resources */,
+				08TV00000000000000000500 /* v2/portuguese/pt.json in Resources */,
 				08TV00000000000000000501 /* Localizable.strings in Resources */,
-				08TV00000000000000000502 /* tswana.json in Resources */,
-				08TV00000000000000000503 /* dholuo.json in Resources */,
-				08TV00000000000000000504 /* sdah.json in Resources */,
-				08TV00000000000000000505 /* swahili.json in Resources */,
-				08TV00000000000000000506 /* xhosa.json in Resources */,
-				08TV00000000000000000507 /* twi.json in Resources */,
-				08TV00000000000000000508 /* shona.json in Resources */,
+				08TV00000000000000000502 /* v2/tswana/tswana.json in Resources */,
+				08TV00000000000000000503 /* v2/dholuo/dholuo.json in Resources */,
+				08TV00000000000000000504 /* v2/english/sdah.json in Resources */,
+				08TV00000000000000000505 /* v2/swahili/swahili.json in Resources */,
+				08TV00000000000000000506 /* v2/isiXhosa/xhosa.json in Resources */,
+				08TV00000000000000000507 /* v2/twi/twi.json in Resources */,
+				08TV00000000000000000508 /* v2/shona/shona.json in Resources */,
 				08TV00000000000000000509 /* Assets.xcassets in Resources */,
-				08TV0000000000000000050A /* tonga.json in Resources */,
-				08TV0000000000000000050B /* tumbuka.json in Resources */,
-				08TV0000000000000000050C /* config.json in Resources */,
-				08TV0000000000000000050D /* abagusii.json in Resources */,
-				08TV0000000000000000050E /* ru.json in Resources */,
-				08TV0000000000000000050F /* gikuyu.json in Resources */,
-				08TV00000000000000000510 /* dg.json in Resources */,
-				08TV00000000000000000511 /* kinyarwanda.json in Resources */,
-				08TV00000000000000000512 /* icibemba.json in Resources */,
-				08TV00000000000000000513 /* xitsonga.json in Resources */,
-				08TV00000000000000000514 /* chichewa.json in Resources */,
-				08TV00000000000000000515 /* ndebele.json in Resources */,
-				08TV00000000000000000516 /* venda.json in Resources */,
-				08TV00000000000000000517 /* english.json in Resources */,
-				08TV00000000000000000518 /* sepedi.json in Resources */,
-				08TV00000000000000000519 /* sotho.json in Resources */,
+				08TV0000000000000000050A /* v2/tonga/tonga.json in Resources */,
+				08TV0000000000000000050B /* v2/tumbuka/tumbuka.json in Resources */,
+				08TV0000000000000000050C /* v2/config.json in Resources */,
+				08TV0000000000000000050D /* v2/abagusii/abagusii.json in Resources */,
+				08TV0000000000000000050E /* v2/russian/ru.json in Resources */,
+				08TV0000000000000000050F /* v2/kikuyu/gikuyu.json in Resources */,
+				08TV00000000000000000510 /* v2/français/dg.json in Resources */,
+				08TV00000000000000000511 /* v2/kinyarwanda/kinyarwanda.json in Resources */,
+				08TV00000000000000000512 /* v2/icibemba/icibemba.json in Resources */,
+				08TV00000000000000000513 /* v2/xitsonga/xitsonga.json in Resources */,
+				08TV00000000000000000514 /* v2/chichewa/chichewa.json in Resources */,
+				08TV00000000000000000515 /* v2/ndebele/ndebele.json in Resources */,
+				08TV00000000000000000516 /* v2/venda/venda.json in Resources */,
+				08TV00000000000000000517 /* v2/english/english.json in Resources */,
+				08TV00000000000000000518 /* v2/sepedi/sepedi.json in Resources */,
+				08TV00000000000000000519 /* v2/sotho/sotho.json in Resources */,
 				08TV0000000000000000051A /* LibreBaskerville-SemiBold.ttf in Resources */,
 				08TV0000000000000000051B /* LibreBaskerville-Regular.ttf in Resources */,
 				08TV0000000000000000051C /* Lato-Medium.ttf in Resources */,
@@ -7301,7 +7295,7 @@
 				08TV000000000000000007FA /* EBGaramond-ExtraBold.ttf in Resources */,
 				08TV000000000000000007FB /* Lato-Light.ttf in Resources */,
 				08TV000000000000000007FC /* GoogleSans-BoldItalic.ttf in Resources */,
-				08TV000000000000000007FD /* es.json in Resources */,
+				08TV000000000000000007FD /* v2/español/es.json in Resources */,
 				08TV000000000000000007FE /* changelog.md in Resources */,
 				933272FD44AFC60A30DDF560 /* afrikaans.json in Resources */,
 				C43BB68914E32A28A1D1A952 /* CIS in Resources */,
@@ -7753,7 +7747,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 949D2313131E8C41E56BCA10 /* Pods-iOS.debug.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = CISiPhone;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = iOS/ChristInSong.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -7782,7 +7776,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = B1F48F3EE68CB913F921E0A8 /* Pods-iOS.release.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = CISiPhone;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = iOS/ChristInSong.entitlements;
 				CODE_SIGN_STYLE = Automatic;

@@ -1,0 +1,4 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="03-base-bookmark"><path id="ribbon" d="M179.201 -27.307H341.334V257.707L260.267 211.627L179.201 257.707V-27.307Z" fill="#0A5039"/><path id="ribbon-shading" d="M179.201 -27.307H341.334V257.707L260.267 211.627L179.201 257.707V-27.307Z" fill="url(#grad-ribbon-shading)"/></g>
+<defs><linearGradient id="grad-ribbon-shading" x1="179.201" y1="-27.307" x2="179.201" y2="257.707" gradientUnits="userSpaceOnUse"><stop stop-opacity="0.38"/><stop offset="0.1" stop-opacity="0"/><stop offset="0.7" stop-opacity="0"/><stop offset="1" stop-opacity="0.22"/></linearGradient></defs>
+</svg>
