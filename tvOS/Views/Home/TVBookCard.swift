@@ -20,81 +20,57 @@ struct TVBookCard: View {
     
     // Distinct sacred cover color per hymnal
     private var coverColor: Color {
-        switch book.key {
-        case "sdah":
-            return Color(red: 0.36, green: 0.10, blue: 0.14) // Deep Royal Maroon
-        case "cis":
-            return Color(red: 0.10, green: 0.18, blue: 0.32) // Deep Navy
-        case "tswana", "sotho":
-            return Color(red: 0.10, green: 0.28, blue: 0.20) // Deep Forest Green
-        case "chichewa", "tonga":
-            return Color(red: 0.32, green: 0.16, blue: 0.08) // Warm Leather Amber
-        case "ndebele", "shona":
-            return Color(red: 0.22, green: 0.12, blue: 0.30) // Regal Purple
-        default:
-            return Color(red: 0.14, green: 0.16, blue: 0.22) // Classic Midnight Obsidian
-        }
+        Color(hex: HymnalColors.hex(for: book.key))
     }
     
     var body: some View {
         Button(action: action) {
             ZStack {
-                // Book Base with Spine & Page Edges
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(coverColor)
-                
-                // Gilded Page Edges on Right Side
-                HStack {
-                    Spacer()
-                    Rectangle()
-                        .fill(
-                            LinearGradient(
-                                colors: [
-                                    Color(red: 0.85, green: 0.78, blue: 0.60),
-                                    Color(red: 0.95, green: 0.90, blue: 0.75),
-                                    Color(red: 0.75, green: 0.68, blue: 0.50)
-                                ],
-                                startPoint: .leading,
-                                endPoint: .trailing
+                // Book Background with Spine & Page Edges
+                ZStack {
+                    coverColor
+                    
+                    // Gilded Page Edges on Right Side
+                    HStack(spacing: 0) {
+                        Spacer()
+                        Rectangle()
+                            .fill(Color.black.opacity(0.18))
+                            .frame(width: 1)
+                        Rectangle()
+                            .fill(
+                                LinearGradient(
+                                    colors: [
+                                        Color(red: 0.85, green: 0.78, blue: 0.60),
+                                        Color(red: 0.95, green: 0.90, blue: 0.75),
+                                        Color(red: 0.75, green: 0.68, blue: 0.50)
+                                    ],
+                                    startPoint: .leading,
+                                    endPoint: .trailing
+                                )
                             )
-                        )
-                        .frame(width: 8)
-                        .clipShape(
-                            UnevenRoundedRectangle(
-                                topLeadingRadius: 0,
-                                bottomLeadingRadius: 0,
-                                bottomTrailingRadius: 12,
-                                topTrailingRadius: 12
+                            .frame(width: 8)
+                    }
+                    
+                    // Spine Crease & Shadow on Left Edge
+                    HStack {
+                        Rectangle()
+                            .fill(
+                                LinearGradient(
+                                    colors: [
+                                        Color.black.opacity(0.45),
+                                        Color.black.opacity(0.15),
+                                        Color.white.opacity(0.08),
+                                        Color.black.opacity(0.25)
+                                    ],
+                                    startPoint: .leading,
+                                    endPoint: .trailing
+                                )
                             )
-                        )
+                            .frame(width: 18)
+                        Spacer()
+                    }
                 }
-                
-                // Spine Crease & Shadow on Left Edge
-                HStack {
-                    Rectangle()
-                        .fill(
-                            LinearGradient(
-                                colors: [
-                                    Color.black.opacity(0.45),
-                                    Color.black.opacity(0.15),
-                                    Color.white.opacity(0.08),
-                                    Color.black.opacity(0.25)
-                                ],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
-                        .frame(width: 18)
-                        .clipShape(
-                            UnevenRoundedRectangle(
-                                topLeadingRadius: 12,
-                                bottomLeadingRadius: 12,
-                                bottomTrailingRadius: 0,
-                                topTrailingRadius: 0
-                            )
-                        )
-                    Spacer()
-                }
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 
                 // Silver Foil Embossed Frame & Cover Content with generous interior padding
                 VStack(spacing: 12) {

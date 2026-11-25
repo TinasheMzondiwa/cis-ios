@@ -20,7 +20,9 @@ struct HymnalBookCardView: View {
         Color(hex: HymnalColors.hex(for: book.key))
     }
     
-    private let foilColor: Color = Color(red: 0.96, green: 0.91, blue: 0.80)
+    private var supportsTunes: Bool {
+        TunePlayer.supportsTunes(bookKey: book.key)
+    }
     
     var body: some View {
         switch style {
@@ -34,7 +36,7 @@ struct HymnalBookCardView: View {
     // MARK: - Horizontal Card View
     private var horizontalCardView: some View {
         VStack(alignment: .leading, spacing: 8) {
-            bookCover(width: 124, height: 170, isMini: false)
+            horizontalCoverView
             
             VStack(alignment: .leading, spacing: 2) {
                 Text(book.title)
@@ -53,17 +55,11 @@ struct HymnalBookCardView: View {
         .contentShape(Rectangle())
     }
     
-    // MARK: - List Thumbnail View
+    // MARK: - List Thumbnail View (Miniature Book matching Mock)
     private var listThumbnailView: some View {
-        bookCover(width: 40, height: 54, isMini: true)
-    }
-    
-    // MARK: - Reusable Book Cover
-    @ViewBuilder
-    private func bookCover(width: CGFloat, height: CGFloat, isMini: Bool) -> some View {
         ZStack {
-            // Main Cover Color with Leather Texture Gradient
-            RoundedRectangle(cornerRadius: isMini ? 4 : 6, style: .continuous)
+            // Leather book cover with gradient
+            RoundedRectangle(cornerRadius: 5, style: .continuous)
                 .fill(baseColor)
                 .overlay(
                     LinearGradient(
@@ -77,97 +73,186 @@ struct HymnalBookCardView: View {
                     )
                 )
             
-            // Left Spine Band
+            // Left Spine Crease
             HStack(spacing: 0) {
                 Rectangle()
                     .fill(Color.black.opacity(0.32))
-                    .frame(width: isMini ? 4.5 : 12)
+                    .frame(width: 4.5)
                 
-                // Crease Highlight / Divider
                 Rectangle()
-                    .fill(Color.black.opacity(0.22))
-                    .frame(width: isMini ? 0.8 : 1.2)
+                    .fill(Color.black.opacity(0.20))
+                    .frame(width: 0.8)
                 
                 Spacer()
             }
-            .clipShape(RoundedRectangle(cornerRadius: isMini ? 4 : 6, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+            
             
             // Debossed Cover Details
-            if isMini {
-                // Mini Cover Details: subtle accent lines & miniature debossed bars
-                VStack(spacing: 3) {
-                    // Top Accent Rule
+            VStack(spacing: 0) {
+                
+                Spacer()
+                
+                // Top double accent rules
+                VStack(spacing: 1.5) {
                     Rectangle()
-                        .fill(foilColor.opacity(0.45))
-                        .frame(width: 18, height: 0.8)
-                    
-                    Spacer()
-                    
-                    // Center Mini Title Bars
-                    VStack(spacing: 2) {
-                        Rectangle()
-                            .fill(foilColor.opacity(0.6))
-                            .frame(width: 20, height: 1)
-                        Rectangle()
-                            .fill(foilColor.opacity(0.4))
-                            .frame(width: 14, height: 1)
-                    }
-                    
-                    Spacer()
-                    
-                    // Bottom Accent Rule
+                        .fill(Color.white.opacity(0.45))
+                        .frame(width: 20, height: 0.8)
                     Rectangle()
-                        .fill(foilColor.opacity(0.45))
-                        .frame(width: 18, height: 0.8)
+                        .fill(Color.white.opacity(0.20))
+                        .frame(width: 14, height: 0.8)
                 }
-                .padding(.vertical, 7)
-                .padding(.leading, 4.5)
-            } else {
-                // Full Cover Details (matching mock)
-                VStack(spacing: 0) {
-                    // Top Accent Double Rules
-                    VStack(spacing: 2.5) {
-                        Rectangle()
-                            .fill(foilColor.opacity(0.65))
-                            .frame(width: 62, height: 1)
-                        Rectangle()
-                            .fill(foilColor.opacity(0.45))
-                            .frame(width: 46, height: 1)
-                    }
-                    .padding(.top, 16)
-                    
-                    Spacer()
-                    
-                    // Centered Debossed Title
-                    Text(book.title.uppercased())
-                        .font(.system(size: 10.5, weight: .bold, design: .serif))
-                        .foregroundColor(foilColor)
-                        .multilineTextAlignment(.center)
-                        .lineSpacing(2)
-                        .tracking(0.7)
-                        .lineLimit(3)
-                        .padding(.horizontal, 10)
-                        .shadow(color: Color.black.opacity(0.45), radius: 0.5, x: 0, y: 0.5)
-                    
-                    Spacer()
-                    
-                    // Bottom Accent Double Rules
-                    VStack(spacing: 2.5) {
-                        Rectangle()
-                            .fill(foilColor.opacity(0.45))
-                            .frame(width: 46, height: 1)
-                        Rectangle()
-                            .fill(foilColor.opacity(0.65))
-                            .frame(width: 62, height: 1)
-                    }
-                    .padding(.bottom, 16)
+                .padding(.top, 5)
+                
+                Spacer(minLength: 2)
+                
+                
+                Spacer(minLength: 2)
+                
+                // Bottom double accent rules
+                VStack(spacing: 1.5) {
+                    Rectangle()
+                        .fill(Color.white.opacity(0.20))
+                        .frame(width: 14, height: 0.8)
+                    Rectangle()
+                        .fill(Color.white.opacity(0.25))
+                        .frame(width: 20, height: 0.8)
                 }
-                .padding(.leading, 7)
+                .padding(.bottom, 5)
+                
+                Spacer()
             }
+            .padding(.leading, 4.5)
             
             // Subtle Inner Border
-            RoundedRectangle(cornerRadius: isMini ? 4 : 6, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.10), lineWidth: 0.8)
+            RoundedRectangle(cornerRadius: 5, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.12), lineWidth: 0.8)
+            
+            // Selection Badge
+            if book.isSelected {
+                VStack {
+                    Spacer()
+                    HStack {
+                        Spacer()
+                        ZStack {
+                            Circle()
+                                .fill(Color(red: 0.98, green: 0.84, blue: 0.45))
+                                .frame(width: 12, height: 12)
+                                .shadow(color: Color.black.opacity(0.35), radius: 1, x: 0, y: 0.5)
+                            
+                            Image(systemName: "checkmark")
+                                .font(.system(size: 6, weight: .bold))
+                                .foregroundColor(Color(red: 0.25, green: 0.16, blue: 0.05))
+                        }
+                        .padding(.trailing, 2.5)
+                        .padding(.bottom, 2.5)
+                    }
+                }
+            }
+        }
+        .frame(width: 40, height: 54)
+        .shadow(color: Color.black.opacity(0.28), radius: 2, x: 0, y: 1.5)
+    }
+    
+    // MARK: - Horizontal Cover View
+    private var horizontalCoverView: some View {
+        ZStack {
+            // Book Background with Spine & Page Edges
+            ZStack {
+                baseColor
+                
+                // Gilded Page Edges on Right Side
+                HStack(spacing: 0) {
+                    Spacer()
+                    Rectangle()
+                        .fill(Color.black.opacity(0.18))
+                        .frame(width: 0.5)
+                    Rectangle()
+                        .fill(
+                            LinearGradient(
+                                colors: [
+                                    Color(red: 0.85, green: 0.78, blue: 0.60),
+                                    Color(red: 0.95, green: 0.90, blue: 0.75),
+                                    Color(red: 0.75, green: 0.68, blue: 0.50)
+                                ],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
+                        .frame(width: 5)
+                }
+                
+                // Spine Crease & Shadow on Left Edge
+                HStack {
+                    Rectangle()
+                        .fill(
+                            LinearGradient(
+                                colors: [
+                                    Color.black.opacity(0.45),
+                                    Color.black.opacity(0.15),
+                                    Color.white.opacity(0.08),
+                                    Color.black.opacity(0.25)
+                                ],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
+                        .frame(width: 12)
+                    Spacer()
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            
+            // TV Card Content Layout (without hymn count)
+            VStack(spacing: 6) {
+                VStack(spacing: 6) {
+                    // Top Header: Language Tag & Tune Icon
+                    HStack(alignment: .top, spacing: 4) {
+                        Text(book.language.uppercased())
+                            .font(.system(size: 8, weight: .bold))
+                            .tracking(1.2)
+                            .foregroundStyle(Color.white.opacity(0.85))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                        
+                        Spacer(minLength: 2)
+                        
+                        if supportsTunes {
+                            Image(systemName: "music.note")
+                                .font(.system(size: 9, weight: .bold))
+                                .foregroundStyle(Color.white.opacity(0.85))
+                        }
+                    }
+                    
+                    Spacer(minLength: 4)
+                    
+                    // Sacred Emblem
+                    Image(systemName: supportsTunes ? "music.quarternote.3" : "books.vertical.fill")
+                        .font(.system(size: 18))
+                        .foregroundStyle(Color.white.opacity(0.85))
+                    
+                    // Book Title
+                    Text(book.title)
+                        .font(.system(size: 12, weight: .bold, design: .serif))
+                        .foregroundStyle(Color.white)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(3)
+                        .minimumScaleFactor(0.75)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .shadow(color: Color.black.opacity(0.6), radius: 2, x: 0, y: 1)
+                    
+                    Spacer(minLength: 4)
+                }
+                .padding(.horizontal, 6)
+                .padding(.vertical, 10)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 7)
+                        .stroke(Color.white.opacity(0.25), lineWidth: 0.8)
+                )
+            }
+            .padding(.leading, 15)
+            .padding(.trailing, 9)
+            .padding(.vertical, 9)
             
             // Active Selection Indicator Badge
             if book.isSelected {
@@ -178,21 +263,21 @@ struct HymnalBookCardView: View {
                         ZStack {
                             Circle()
                                 .fill(Color(red: 0.98, green: 0.84, blue: 0.45))
-                                .frame(width: isMini ? 12 : 18, height: isMini ? 12 : 18)
+                                .frame(width: 18, height: 18)
                                 .shadow(color: Color.black.opacity(0.35), radius: 1.5, x: 0, y: 1)
                             
                             Image(systemName: "checkmark")
-                                .font(.system(size: isMini ? 6 : 9, weight: .bold))
+                                .font(.system(size: 9, weight: .bold))
                                 .foregroundColor(Color(red: 0.25, green: 0.16, blue: 0.05))
                         }
-                        .padding(.trailing, isMini ? 3 : 6)
-                        .padding(.bottom, isMini ? 3 : 6)
+                        .padding(.trailing, 6)
+                        .padding(.bottom, 6)
                     }
                 }
             }
         }
-        .frame(width: width, height: height)
-        .shadow(color: Color.black.opacity(0.28), radius: isMini ? 2 : 4, x: 0, y: isMini ? 1.5 : 2.5)
+        .frame(width: 124, height: 170)
+        .shadow(color: Color.black.opacity(0.28), radius: 4, x: 0, y: 2.5)
     }
 }
 
