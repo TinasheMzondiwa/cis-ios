@@ -14,7 +14,7 @@ final class CISCoreDataStore: Store {
     private let container: NSPersistentContainer
     private let defaults = UserDefaults.standard
     
-    private static let contentVersionKey = "CISCoreDataStore_ContentVersion"
+    private static let contentVersionKey = "CISCoreDataStore_ContentVersion_v3"
     
     /// Computes a lightweight content signature from bundled hymnal resources.
     /// Changes automatically whenever submodules are pulled or hymnal files are updated/added.
@@ -68,7 +68,7 @@ final class CISCoreDataStore: Store {
             }
             
             self.container.performBackgroundTask { context in
-                // Perform Migration / Ingestion
+                // Ingest bundled hymnal content
                 do {
                     try self.initializeStore(context: context)
                     self.defaults.set(activeSignature, forKey: Self.contentVersionKey)
@@ -102,22 +102,6 @@ final class CISCoreDataStore: Store {
         
         return books
     }
-    
-    private func isStoreValid(context: NSManagedObjectContext) -> Bool {
-        let request = NSFetchRequest<Hymn>(entityName: .Hymn)
-        request.fetchLimit = 1
-        if let res = try? context.fetch(request), let first = res.first {
-            // Verify if the content string is structured JSON from v2 instead of raw v1 HTML payload
-            if let data = first.content?.data(using: .utf8),
-               let _ = try? JSONDecoder().decode([StoreLyric].self, from: data) {
-                 return true // Successfully mapped as v2
-             } else {
-                 return false // Is mapped as old v1 string logic, or corrupted.
-             }
-        }
-        return false // Empty, not valid
-    }
-    
     
     /// Retrieve Hymns from a book
     /// - Parameter book: key of the book
@@ -299,7 +283,7 @@ extension CISCoreDataStore {
         
         guard !allBooksFromFile.isEmpty else {
             //TODO: - Better handle the error
-            print("Error: Migration failed")
+            print("Error: Ingesting books failed")
             return
         }
         
@@ -317,19 +301,6 @@ extension CISCoreDataStore {
         }
         
         for bookFromFile in prioritizedBooks {
-            let request = NSFetchRequest<Hymn>(entityName: .Hymn)
-            request.predicate = NSPredicate(format: "book == %@", bookFromFile.key)
-            request.fetchLimit = 1
-            
-            if let first = try? context.fetch(request).first {
-                // Book exists. Validate if it's already using the V2 stringified JSON format
-                if let data = first.content?.data(using: .utf8),
-                   let _ = try? JSONDecoder().decode([StoreLyric].self, from: data) {
-                    continue // Successfully mapped V2, skip loading this book
-                }
-            }
-            
-            // If we reach here, the book is either completely missing, or runs legacy V1 HTML structures. Upsert it safely.
             do {
                 try upsertBook(with: bookFromFile.key, context: context)
             } catch {
@@ -352,7 +323,7 @@ extension CISCoreDataStore {
         }
         
         guard !hymnsFromfile.isEmpty else {
-            throw "No hymns found during migration"
+            throw "No hymns found for book: \(key)"
         }
         
         // Grab pre-existing hymns to update without discarding their unique IDs and breaking user collections
