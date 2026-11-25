@@ -303,13 +303,15 @@ final class TVRecentsManager: ObservableObject {
     }
 }
 
-// MARK: - Pinned Hymnals Manager
+// MARK: - Recent Hymnals Manager
 @MainActor
-final class TVPinnedHymnalsManager: ObservableObject {
-    static let shared = TVPinnedHymnalsManager()
+final class TVRecentHymnalsManager: ObservableObject {
+    static let shared = TVRecentHymnalsManager()
     
-    @Published private(set) var pinnedKeys: [String] = []
-    private let userDefaultsKey = "cis.tv.pinned_hymnals"
+    @Published private(set) var recentKeys: [String] = []
+    private let userDefaultsKey = "cis.tv.recent_hymnals"
+    private let legacyPinnedKey = "cis.tv.pinned_hymnals"
+    private let maxItems = 10
     
     init() {
         load()
@@ -319,37 +321,37 @@ final class TVPinnedHymnalsManager: ObservableObject {
         load()
     }
     
-    func isPinned(_ bookKey: String) -> Bool {
-        pinnedKeys.contains(bookKey)
-    }
-    
-    func togglePin(_ bookKey: String) {
-        if let index = pinnedKeys.firstIndex(of: bookKey) {
-            pinnedKeys.remove(at: index)
-        } else {
-            pinnedKeys.append(bookKey)
-        }
+    func record(bookKey: String) {
+        var current = recentKeys.filter { $0 != bookKey }
+        current.insert(bookKey, at: 0)
+        recentKeys = Array(current.prefix(maxItems))
         save()
     }
     
-    /// Returns books with pinned hymnals floated to the front (in pin order), followed by remaining books
-    func sortedBooks(_ books: [StoreBook]) -> [StoreBook] {
-        let pinned = pinnedKeys.compactMap { key in books.first(where: { $0.key == key }) }
-        let unpinned = books.filter { !pinnedKeys.contains($0.key) }
-        return pinned + unpinned
+    func recentBooks(from books: [StoreBook]) -> [StoreBook] {
+        recentKeys.compactMap { key in books.first(where: { $0.key == key }) }
     }
     
-    /// Returns only the pinned books
-    func pinnedBooks(from books: [StoreBook]) -> [StoreBook] {
-        pinnedKeys.compactMap { key in books.first(where: { $0.key == key }) }
+    func sortedBooks(_ books: [StoreBook]) -> [StoreBook] {
+        let recents = recentBooks(from: books)
+        let remaining = books.filter { !recentKeys.contains($0.key) }
+        return recents + remaining
     }
     
     private func load() {
-        pinnedKeys = UserDefaults.standard.stringArray(forKey: userDefaultsKey) ?? []
+        var loaded = UserDefaults.standard.stringArray(forKey: userDefaultsKey) ?? []
+        if loaded.isEmpty {
+            let legacy = UserDefaults.standard.stringArray(forKey: legacyPinnedKey) ?? []
+            if !legacy.isEmpty {
+                loaded = legacy
+                UserDefaults.standard.set(loaded, forKey: userDefaultsKey)
+            }
+        }
+        recentKeys = Array(loaded.prefix(maxItems))
     }
     
     private func save() {
-        UserDefaults.standard.set(pinnedKeys, forKey: userDefaultsKey)
+        UserDefaults.standard.set(recentKeys, forKey: userDefaultsKey)
     }
 }
 

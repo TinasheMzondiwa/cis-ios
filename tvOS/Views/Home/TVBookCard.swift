@@ -8,8 +8,7 @@ import SwiftUI
 struct TVBookCard: View {
     let book: StoreBook
     let hymnCount: Int
-    var isPinned: Bool = false
-    var onTogglePin: (() -> Void)? = nil
+    var isSelected: Bool = false
     let action: () -> Void
     
     @FocusState private var isFocused: Bool
@@ -75,7 +74,7 @@ struct TVBookCard: View {
                 // Silver Foil Embossed Frame & Cover Content with generous interior padding
                 VStack(spacing: 12) {
                     VStack(spacing: 12) {
-                        // Top Header: Language Tag, Pin Icon & Tune Icon
+                        // Top Header: Language Tag & Tune Icon
                         HStack(alignment: .top, spacing: 6) {
                             Text(book.language.uppercased())
                                 .font(TVStyle.uiFont(size: 12, weight: .bold))
@@ -85,12 +84,6 @@ struct TVBookCard: View {
                                 .minimumScaleFactor(0.8)
                             
                             Spacer(minLength: 4)
-                            
-                            if isPinned {
-                                Image(systemName: "pin.fill")
-                                    .font(.system(size: 13, weight: .bold))
-                                    .foregroundStyle(Color.white.opacity(0.95))
-                            }
                             
                             if supportsTunes {
                                 Image(systemName: "music.note")
@@ -135,26 +128,33 @@ struct TVBookCard: View {
                 .padding(.leading, 22)
                 .padding(.trailing, 14)
                 .padding(.vertical, 14)
+                
+                // Active Selection Indicator Badge
+                if isSelected {
+                    VStack {
+                        Spacer()
+                        HStack {
+                            Spacer()
+                            ZStack {
+                                Circle()
+                                    .fill(Color(red: 0.98, green: 0.84, blue: 0.45))
+                                    .frame(width: 32, height: 32)
+                                    .shadow(color: Color.black.opacity(0.45), radius: 3, x: 0, y: 1.5)
+                                
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 16, weight: .bold))
+                                    .foregroundColor(Color(red: 0.25, green: 0.16, blue: 0.05))
+                            }
+                            .padding(.trailing, 10)
+                            .padding(.bottom, 10)
+                        }
+                    }
+                }
             }
             .frame(width: 220, height: 310)
         }
         .buttonStyle(.card)
         .focused($isFocused)
-        .contextMenu {
-            if let onTogglePin {
-                Button(action: onTogglePin) {
-                    Label(
-                        LocalizedStringKey(isPinned ? "Home.UnpinHymnal" : "Home.PinHymnal"),
-                        systemImage: isPinned ? "pin.slash.fill" : "pin.fill"
-                    )
-                }
-            }
-        }
-        .onPlayPauseCommand {
-            if isFocused {
-                onTogglePin?()
-            }
-        }
     }
 }
 

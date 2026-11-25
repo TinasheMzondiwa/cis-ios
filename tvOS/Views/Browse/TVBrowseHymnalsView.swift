@@ -7,13 +7,13 @@ import SwiftUI
 
 struct TVBrowseHymnalsView: View {
     @EnvironmentObject private var vm: CISAppViewModel
-    @ObservedObject private var pinnedManager = TVPinnedHymnalsManager.shared
+    @ObservedObject private var recentHymnalsManager = TVRecentHymnalsManager.shared
     @State var selectedBook: StoreBook?
     
     @State private var activeLyricsHymn: StoreHymn?
     
     private var orderedBooks: [StoreBook] {
-        pinnedManager.sortedBooks(vm.allBooks)
+        recentHymnalsManager.sortedBooks(vm.allBooks)
     }
     
     private var currentBook: StoreBook? {
@@ -31,19 +31,13 @@ struct TVBrowseHymnalsView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 16) {
                     ForEach(orderedBooks, id: \.key) { book in
-                        let pinned = pinnedManager.isPinned(book.key)
                         TVBrowseHymnalChip(
                             book: book,
-                            isSelected: currentBook?.key == book.key,
-                            isPinned: pinned,
-                            onTogglePin: {
-                                withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
-                                    pinnedManager.togglePin(book.key)
-                                }
-                            }
+                            isSelected: currentBook?.key == book.key
                         ) {
                             selectedBook = book
                             vm.setSelectedBook(to: book)
+                            recentHymnalsManager.record(bookKey: book.key)
                         }
                     }
                 }
@@ -101,8 +95,6 @@ struct TVBrowseHymnalsView: View {
 private struct TVBrowseHymnalChip: View {
     let book: StoreBook
     let isSelected: Bool
-    var isPinned: Bool = false
-    var onTogglePin: (() -> Void)? = nil
     let action: () -> Void
     
     var body: some View {
@@ -112,10 +104,6 @@ private struct TVBrowseHymnalChip: View {
                     HStack(spacing: 8) {
                         Image(systemName: "checkmark")
                             .font(.system(size: 13, weight: .bold))
-                        if isPinned {
-                            Image(systemName: "pin.fill")
-                                .font(.system(size: 13, weight: .bold))
-                        }
                         if book.key == "sdah" {
                             Image(systemName: "music.note")
                                 .font(.system(size: 15, weight: .bold))
@@ -133,10 +121,6 @@ private struct TVBrowseHymnalChip: View {
             } else {
                 Button(action: action) {
                     HStack(spacing: 8) {
-                        if isPinned {
-                            Image(systemName: "pin.fill")
-                                .font(.system(size: 13, weight: .bold))
-                        }
                         if book.key == "sdah" {
                             Image(systemName: "music.note")
                                 .font(.system(size: 16, weight: .bold))
@@ -149,16 +133,6 @@ private struct TVBrowseHymnalChip: View {
                     }
                 }
                 .buttonStyle(.bordered)
-            }
-        }
-        .contextMenu {
-            if let onTogglePin {
-                Button(action: onTogglePin) {
-                    Label(
-                        LocalizedStringKey(isPinned ? "Home.UnpinHymnal" : "Home.PinHymnal"),
-                        systemImage: isPinned ? "pin.slash.fill" : "pin.fill"
-                    )
-                }
             }
         }
     }

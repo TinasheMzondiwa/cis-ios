@@ -10,8 +10,7 @@ struct TVHomeView: View {
     @Environment(\.scenePhase) private var scenePhase
     @EnvironmentObject private var vm: CISAppViewModel
     @ObservedObject private var recentsManager = TVRecentsManager.shared
-    @ObservedObject private var pinnedManager = TVPinnedHymnalsManager.shared
-    @AppStorage("tv_hymnals_show_pinned_only") private var showPinnedOnly: Bool = false
+    @ObservedObject private var recentHymnalsManager = TVRecentHymnalsManager.shared
     
     let onNavigateToSearch: () -> Void
     let onNavigateToBrowse: (StoreBook) -> Void
@@ -35,7 +34,7 @@ struct TVHomeView: View {
             currentScripture = newScripture
         }
         recentsManager.reload()
-        pinnedManager.reload()
+        recentHymnalsManager.reload()
     }
     
     private var activeBook: StoreBook? {
@@ -47,15 +46,18 @@ struct TVHomeView: View {
         return vm.fetchHymns(from: bookKey) ?? []
     }
     
-    private var isShowingPinnedOnly: Bool {
-        showPinnedOnly && !pinnedManager.pinnedKeys.isEmpty
+    private var selectedBookKey: String {
+        activeBook?.key ?? "sdah"
     }
     
-    private var displayedBooks: [StoreBook] {
-        if isShowingPinnedOnly {
-            return pinnedManager.pinnedBooks(from: vm.allBooks)
-        }
-        return pinnedManager.sortedBooks(vm.allBooks)
+    private var recentBooks: [StoreBook] {
+        recentHymnalsManager.recentBooks(from: vm.allBooks)
+    }
+    
+    private func openBook(_ book: StoreBook) {
+        recentHymnalsManager.record(bookKey: book.key)
+        vm.setSelectedBook(to: book)
+        onNavigateToBrowse(book)
     }
     
     private var resolvedRecents: [(book: StoreBook, hymn: StoreHymn)] {
@@ -193,67 +195,52 @@ struct TVHomeView: View {
                     }
                 }
                 
-                // Hymnals Bookshelf: Designed as sacred hymn books with Pin & Filter support
-                VStack(alignment: .leading, spacing: 14) {
-                    HStack(alignment: .bottom, spacing: 24) {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(LocalizedStringKey(isShowingPinnedOnly ? "Home.PinnedHymnals" : "Home.AllHymnals"))
-                                .font(TVStyle.titleFont(size: 36))
-                                .foregroundStyle(Color.white)
-                            
-                            Text(LocalizedStringKey("Home.PinHint"))
-                                .font(TVStyle.uiFont(size: 18))
-                                .foregroundStyle(Color.white.opacity(0.55))
-                        }
+                // Recent Hymnals Row (Only shown when there is more than 1 recent hymnal)
+                if recentBooks.count > 1 {
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text(LocalizedStringKey("Home.RecentHymnals"))
+                            .font(TVStyle.titleFont(size: 36))
+                            .foregroundStyle(Color.white)
+                            .padding(.horizontal, TVStyle.horizontalPadding)
                         
-                        if !pinnedManager.pinnedKeys.isEmpty {
-                            HStack(spacing: 12) {
-                                TVBookshelfFilterChip(
-                                    title: NSLocalizedString("Home.Filter.All", comment: ""),
-                                    icon: nil,
-                                    isSelected: !isShowingPinnedOnly
-                                ) {
-                                    withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
-                                        showPinnedOnly = false
-                                    }
-                                }
-                                
-                                TVBookshelfFilterChip(
-                                    title: String(format: NSLocalizedString("Home.Filter.Pinned", comment: ""), pinnedManager.pinnedKeys.count),
-                                    icon: "pin.fill",
-                                    isSelected: isShowingPinnedOnly
-                                ) {
-                                    withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
-                                        showPinnedOnly = true
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 36) {
+                                ForEach(recentBooks, id: \.key) { book in
+                                    let count = vm.countOfHymns(in: book.key)
+                                    let isSelected = (book.key == selectedBookKey)
+                                    TVBookCard(
+                                        book: book,
+                                        hymnCount: count,
+                                        isSelected: isSelected
+                                    ) {
+                                        openBook(book)
                                     }
                                 }
                             }
-                            .padding(.bottom, 4)
+                            .padding(.horizontal, TVStyle.horizontalPadding)
+                            .padding(.vertical, 40)
                         }
-                        
-                        Spacer()
                     }
-                    .padding(.horizontal, TVStyle.horizontalPadding)
+                }
+                
+                // All Hymnals Row
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(LocalizedStringKey("Home.AllHymnals"))
+                        .font(TVStyle.titleFont(size: 36))
+                        .foregroundStyle(Color.white)
+                        .padding(.horizontal, TVStyle.horizontalPadding)
                     
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 36) {
-                            ForEach(displayedBooks, id: \.key) { book in
+                            ForEach(vm.allBooks, id: \.key) { book in
                                 let count = vm.countOfHymns(in: book.key)
-                                let pinned = pinnedManager.isPinned(book.key)
+                                let isSelected = (book.key == selectedBookKey)
                                 TVBookCard(
                                     book: book,
                                     hymnCount: count,
-                                    isPinned: pinned,
-                                    onTogglePin: {
-                                        withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) {
-                                            pinnedManager.togglePin(book.key)
-                                            if pinnedManager.pinnedKeys.isEmpty {
-                                                showPinnedOnly = false
-                                            }
-                                        }
-                                    }
+                                    isSelected: isSelected
                                 ) {
-                                    onNavigateToBrowse(book)
+                                    openBook(book)
                                 }
                             }
                         }
@@ -279,48 +266,6 @@ struct TVHomeView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             refreshHomeContent()
-        }
-    }
-}
-
-// MARK: - Bookshelf Filter Chip
-private struct TVBookshelfFilterChip: View {
-    let title: String
-    let icon: String?
-    let isSelected: Bool
-    let action: () -> Void
-    
-    var body: some View {
-        if isSelected {
-            Button(action: action) {
-                HStack(spacing: 8) {
-                    if let icon {
-                        Image(systemName: icon)
-                            .font(.system(size: 14, weight: .bold))
-                    }
-                    Text(title)
-                        .font(TVStyle.uiFont(size: 18, weight: .bold))
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 6)
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(Color.white)
-            .foregroundStyle(Color.black)
-        } else {
-            Button(action: action) {
-                HStack(spacing: 8) {
-                    if let icon {
-                        Image(systemName: icon)
-                            .font(.system(size: 14, weight: .semibold))
-                    }
-                    Text(title)
-                        .font(TVStyle.uiFont(size: 18, weight: .medium))
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 6)
-            }
-            .buttonStyle(.bordered)
         }
     }
 }
