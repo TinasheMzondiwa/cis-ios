@@ -193,17 +193,24 @@ final class CISAppViewModel: ObservableObject {
         let trimmedQuery = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedQuery.isEmpty else { return [:] }
         
-        let pinnedHymnalsString = UserDefaults.standard.string(forKey: "pinnedHymnals") ?? ""
-        let pinnedKeys = pinnedHymnalsString.isEmpty
+        var recentHymnalsString = UserDefaults.standard.string(forKey: "recentHymnals") ?? ""
+        if recentHymnalsString.isEmpty {
+            let legacyPinned = UserDefaults.standard.string(forKey: "pinnedHymnals") ?? ""
+            if !legacyPinned.isEmpty {
+                recentHymnalsString = legacyPinned
+                UserDefaults.standard.set(legacyPinned, forKey: "recentHymnals")
+            }
+        }
+        let recentKeys = recentHymnalsString.isEmpty
             ? []
-            : pinnedHymnalsString.split(separator: ",").map(String.init)
+            : recentHymnalsString.split(separator: ",").map(String.init)
         
         var booksToSearch: [StoreBook] = []
         if let selected = selectedBook {
             booksToSearch.append(selected)
         }
         for book in allBooks {
-            if pinnedKeys.contains(book.key) && !booksToSearch.contains(where: { $0.key == book.key }) {
+            if recentKeys.contains(book.key) && !booksToSearch.contains(where: { $0.key == book.key }) {
                 booksToSearch.append(book)
             }
         }

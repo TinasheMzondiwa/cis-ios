@@ -7,18 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		08F081F130B6C8C60003AA4B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 08F081F030B6C8C60003AA4B /* LaunchScreen.storyboard */; };
 		080518A429F48ABF00D9C95A /* EditModeContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080518A329F48ABF00D9C95A /* EditModeContext.swift */; };
-		080C11D82FD121D2008EB3DA /* SwiftUi+HymnalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080C11D72FD121D2008EB3DA /* SwiftUi+HymnalView.swift */; };
-		080C11D92FD121D2008EB3DA /* SwiftUi+HymnalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080C11D72FD121D2008EB3DA /* SwiftUi+HymnalView.swift */; };
-		080C11DB2FD13406008EB3DA /* SwipeEducationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080C11DA2FD13406008EB3DA /* SwipeEducationCard.swift */; };
-		080C11DC2FD13406008EB3DA /* SwipeEducationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080C11DA2FD13406008EB3DA /* SwipeEducationCard.swift */; };
 		080C11DF2FD14A12008EB3DA /* BannerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080C11DE2FD14A12008EB3DA /* BannerManager.swift */; };
 		080C11E02FD14A12008EB3DA /* BannerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080C11DE2FD14A12008EB3DA /* BannerManager.swift */; };
 		080C11E22FD14BFD008EB3DA /* SupportBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080C11E12FD14BFD008EB3DA /* SupportBannerView.swift */; };
 		080C11E32FD14BFD008EB3DA /* SupportBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080C11E12FD14BFD008EB3DA /* SupportBannerView.swift */; };
 		080C1CE12FD2F628008EB3DA /* AnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080C1CE02FD2F628008EB3DA /* AnalyticsManager.swift */; };
 		080C1CE22FD2F628008EB3DA /* AnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080C1CE02FD2F628008EB3DA /* AnalyticsManager.swift */; };
+		080CB0082FD15001008EB3DA /* HymnalBookCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080CB0072FD15001008EB3DA /* HymnalBookCardView.swift */; };
+		080CB0092FD15001008EB3DA /* HymnalBookCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080CB0072FD15001008EB3DA /* HymnalBookCardView.swift */; };
 		081801D825EA43D10053D295 /* CheckBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081801D725EA43D10053D295 /* CheckBoxView.swift */; };
 		081801D925EA43D10053D295 /* CheckBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081801D725EA43D10053D295 /* CheckBoxView.swift */; };
 		081BE5FC2EF47C5300EDC921 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 081BE5FA2EF47C5300EDC921 /* GoogleService-Info.plist */; };
@@ -1648,6 +1645,10 @@
 		08CB346625E4C5DE00609D65 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08CB346525E4C5DE00609D65 /* Constants.swift */; };
 		08CB346725E4C5DE00609D65 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08CB346525E4C5DE00609D65 /* Constants.swift */; };
 		08F081EF30B6C8C60003AA4B /* CISiPhone.icon in Resources */ = {isa = PBXBuildFile; fileRef = 08F081EE30B6C8C60003AA4B /* CISiPhone.icon */; };
+		08F081F130B6C8C60003AA4B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 08F081F030B6C8C60003AA4B /* LaunchScreen.storyboard */; };
+		08F0826330B792050003AA4B /* HymnalColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08F0826230B792050003AA4B /* HymnalColors.swift */; };
+		08F0826430B792050003AA4B /* HymnalColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08F0826230B792050003AA4B /* HymnalColors.swift */; };
+		08F0826530B792050003AA4B /* HymnalColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08F0826230B792050003AA4B /* HymnalColors.swift */; };
 		08TV00000000000000000201 /* ChristInSongTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08TV00000000000000000103 /* ChristInSongTVApp.swift */; };
 		08TV00000000000000000202 /* TVStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08TV00000000000000000104 /* TVStyle.swift */; };
 		08TV00000000000000000203 /* TVRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08TV00000000000000000105 /* TVRootView.swift */; };
@@ -2537,15 +2538,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		08F081F030B6C8C60003AA4B /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		05AD7D74283A539C405435A9 /* SnapshotHelper.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SnapshotHelper.swift; sourceTree = "<group>"; };
 		0794D9D3F709C0BBB8F2AFBD /* tvOSUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = tvOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		080518A329F48ABF00D9C95A /* EditModeContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditModeContext.swift; sourceTree = "<group>"; };
-		080C11D72FD121D2008EB3DA /* SwiftUi+HymnalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUi+HymnalView.swift"; sourceTree = "<group>"; };
-		080C11DA2FD13406008EB3DA /* SwipeEducationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeEducationCard.swift; sourceTree = "<group>"; };
 		080C11DE2FD14A12008EB3DA /* BannerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerManager.swift; sourceTree = "<group>"; };
 		080C11E12FD14BFD008EB3DA /* SupportBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportBannerView.swift; sourceTree = "<group>"; };
 		080C1CE02FD2F628008EB3DA /* AnalyticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsManager.swift; sourceTree = "<group>"; };
+		080CB0072FD15001008EB3DA /* HymnalBookCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HymnalBookCardView.swift; sourceTree = "<group>"; };
 		081801D725EA43D10053D295 /* CheckBoxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckBoxView.swift; sourceTree = "<group>"; };
 		081BE5FA2EF47C5300EDC921 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		081BE5FD2EF47E4F00EDC921 /* v2/icibemba/icibemba.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = v2/icibemba/icibemba.json; sourceTree = "<group>"; };
@@ -3379,6 +3378,8 @@
 		08CB340E25E2FD2E00609D65 /* Hymn+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Hymn+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		08CB346525E4C5DE00609D65 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		08F081EE30B6C8C60003AA4B /* CISiPhone.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = CISiPhone.icon; sourceTree = "<group>"; };
+		08F081F030B6C8C60003AA4B /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		08F0826230B792050003AA4B /* HymnalColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HymnalColors.swift; sourceTree = "<group>"; };
 		08TV00000000000000000002 /* ChristInSong.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChristInSong.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		08TV00000000000000000101 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		08TV00000000000000000102 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -4547,10 +4548,9 @@
 		08CB33A225E2112F00609D65 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				080CB0072FD15001008EB3DA /* HymnalBookCardView.swift */,
 				08927DA224BEAC240035972C /* HymnalsView.swift */,
 				08927E4424C402BF0035972C /* HymnalView.swift */,
-				080C11D72FD121D2008EB3DA /* SwiftUi+HymnalView.swift */,
-				080C11DA2FD13406008EB3DA /* SwipeEducationCard.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -4566,6 +4566,7 @@
 				08CB33B925E21AB600609D65 /* SFSymbol.swift */,
 				08CB346525E4C5DE00609D65 /* Constants.swift */,
 				08C0927E25F7479000845BA1 /* WebLink.swift */,
+				08F0826230B792050003AA4B /* HymnalColors.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -7382,7 +7383,7 @@
 				08CB346625E4C5DE00609D65 /* Constants.swift in Sources */,
 				67A174BF285F1459006A5BC1 /* View+Extensions.swift in Sources */,
 				1D45302929BB80FD00C95AC1 /* StoreCollection.swift in Sources */,
-				080C11DC2FD13406008EB3DA /* SwipeEducationCard.swift in Sources */,
+				080CB0082FD15001008EB3DA /* HymnalBookCardView.swift in Sources */,
 				082ED43E2FB9D7E5001694FF /* ChristInSongAppDelegate.swift in Sources */,
 				08927D9324BEA5B60035972C /* HymnsView.swift in Sources */,
 				0889FDED2F94704C00FF8B09 /* TextSettingsView.swift in Sources */,
@@ -7391,7 +7392,6 @@
 				081801D825EA43D10053D295 /* CheckBoxView.swift in Sources */,
 				08C3C0A225F08E81004194B2 /* FontExtensions.swift in Sources */,
 				67A174BC285F1402006A5BC1 /* UIApplication+Extensions.swift in Sources */,
-				080C11D92FD121D2008EB3DA /* SwiftUi+HymnalView.swift in Sources */,
 				08CB340F25E2FD2E00609D65 /* Hymn+CoreDataClass.swift in Sources */,
 				0889091A2F9F913300FF8B09 /* HymnInfoUIView.swift in Sources */,
 				67A174C2285F1478006A5BC1 /* ViewModifier+Extensions.swift in Sources */,
@@ -7451,6 +7451,7 @@
 				086C942424BE93BD008AFBE5 /* ChristInSongApp.swift in Sources */,
 				7E4164197D401D670F56DFBF /* WhatsNewItem.swift in Sources */,
 				0C8C0451C07DC45399BD3F4D /* ChangelogParser.swift in Sources */,
+				08F0826430B792050003AA4B /* HymnalColors.swift in Sources */,
 				5ADBD1B19FF0A5A738CFDA69 /* WhatsNewView.swift in Sources */,
 				EDAF0FBEB653D514D4EC1585 /* NumberPickerView.swift in Sources */,
 				2712EA2DCFA3489EC36809D5 /* NumberPickerPresentation.swift in Sources */,
@@ -7477,7 +7478,7 @@
 				08927D9424BEA5B60035972C /* HymnsView.swift in Sources */,
 				080C11E32FD14BFD008EB3DA /* SupportBannerView.swift in Sources */,
 				08C0929E25F74FE500845BA1 /* NavItem.swift in Sources */,
-				080C11DB2FD13406008EB3DA /* SwipeEducationCard.swift in Sources */,
+				080CB0092FD15001008EB3DA /* HymnalBookCardView.swift in Sources */,
 				08927E4624C402BF0035972C /* HymnalView.swift in Sources */,
 				088909192F9F913300FF8B09 /* HymnInfoUIView.swift in Sources */,
 				082ED43D2FB9D7E5001694FF /* ChristInSongAppDelegate.swift in Sources */,
@@ -7485,7 +7486,6 @@
 				08927E4124C3F8230035972C /* HymnView.swift in Sources */,
 				0889E7282F8C2A3D00FF8B09 /* VerseUIView.swift in Sources */,
 				08927EB424C6A98C0035972C /* MailView.swift in Sources */,
-				080C11D82FD121D2008EB3DA /* SwiftUi+HymnalView.swift in Sources */,
 				0889FDE82F946FE800FF8B09 /* TextSettingsPresentation.swift in Sources */,
 				080C11E02FD14A12008EB3DA /* BannerManager.swift in Sources */,
 				67A174C3285F1478006A5BC1 /* ViewModifier+Extensions.swift in Sources */,
@@ -7503,6 +7503,7 @@
 				08927EAF24C6A43E0035972C /* ActivityViewController.swift in Sources */,
 				086468EB2FBA3E75003C2B35 /* MarqueeText.swift in Sources */,
 				086468F12FBA51FE003C2B35 /* SearchView.swift in Sources */,
+				08F0826330B792050003AA4B /* HymnalColors.swift in Sources */,
 				086C942524BE93BD008AFBE5 /* ChristInSongApp.swift in Sources */,
 				082E002625FDCFE100E163A8 /* AppDelegate.swift in Sources */,
 				A3638FE18400BE568780ED59 /* NumberPickerView.swift in Sources */,
@@ -7533,6 +7534,7 @@
 				08TV00000000000000000205 /* TVBrowseHymnalsView.swift in Sources */,
 				08TV00000000000000000206 /* TVHymnGridCard.swift in Sources */,
 				08TV00000000000000000207 /* TVSearchView.swift in Sources */,
+				08F0826530B792050003AA4B /* HymnalColors.swift in Sources */,
 				08TV00000000000000000208 /* TVNumberPadView.swift in Sources */,
 				08TV00000000000000000209 /* TVSearchResultCard.swift in Sources */,
 				08TV0000000000000000020A /* TVLyricsView.swift in Sources */,

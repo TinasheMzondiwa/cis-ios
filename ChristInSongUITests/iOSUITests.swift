@@ -56,16 +56,43 @@ final class iOSUITests: XCTestCase {
         }
         
         // 4. Open Hymnal list (shows all available hymnals)
-        let bookButton = app.buttons["hymnal_picker_button"]
-        if bookButton.waitForExistence(timeout: 3) {
-            bookButton.tap()
-        } else {
-            let navTitleButton = app.navigationBars.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Christ In Song'")).firstMatch
-            if navTitleButton.waitForExistence(timeout: 3) {
-                navTitleButton.tap()
+        let openPicker: () -> Void = {
+            let bookButton = app.buttons["hymnal_picker_button"]
+            if bookButton.waitForExistence(timeout: 3) {
+                bookButton.tap()
+            } else {
+                let navTitleButton = app.navigationBars.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Christ In Song'")).firstMatch
+                if navTitleButton.waitForExistence(timeout: 3) {
+                    navTitleButton.tap()
+                }
             }
         }
+        
+        openPicker()
         sleep(2)
+        
+        // Tap a hymnal from the list to add it to recents
+        let shonaRow = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Kristu MuNzwiyo'")).firstMatch
+        if shonaRow.waitForExistence(timeout: 3) {
+            shonaRow.tap()
+            sleep(1)
+            openPicker()
+            sleep(1)
+        }
+        
+        // Tap another hymnal to add to recents
+        let tswanaRow = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'Keresete Mo Kopelong'")).firstMatch
+        if tswanaRow.waitForExistence(timeout: 3) {
+            tswanaRow.tap()
+            sleep(1)
+            openPicker()
+            sleep(2)
+        }
+        
         snapshot("04_HymnalPicker")
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = "HymnalPicker"
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 }
