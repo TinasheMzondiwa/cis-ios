@@ -14,6 +14,34 @@ final class CISCoreDataStore: Store {
     private let container: NSPersistentContainer
     private let defaults = UserDefaults.standard
     
+    private static let contentVersionKey = "CISCoreDataStore_ContentVersion"
+    
+    /// Computes a lightweight content signature from bundled hymnal resources.
+    /// Changes automatically whenever submodules are pulled or hymnal files are updated/added.
+    private static func currentContentSignature() -> String {
+        let bundleVersion = (Bundle.main.infoDictionary?["CFBundleVersion"] as? String) ?? "1"
+        let shortVersion = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "1.0"
+        
+        var totalBytes = 0
+        var totalModDate: Double = 0
+        var jsonCount = 0
+        
+        let bundleUrl = Bundle.main.bundleURL
+        let fm = FileManager.default
+        if let enumerator = fm.enumerator(at: bundleUrl, includingPropertiesForKeys: [.fileSizeKey, .contentModificationDateKey], options: [.skipsHiddenFiles]) {
+            for case let fileUrl as URL in enumerator {
+                if fileUrl.pathExtension == "json" {
+                    jsonCount += 1
+                    if let values = try? fileUrl.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey]) {
+                        totalBytes += values.fileSize ?? 0
+                        totalModDate += values.contentModificationDate?.timeIntervalSince1970 ?? 0
+                    }
+                }
+            }
+        }
+        
+        return "\(shortVersion)_(\(bundleVersion))_\(jsonCount)_\(totalBytes)_\(Int64(totalModDate))"
+    }
     
     init() {
         container = NSPersistentContainer(name: .CISStore)
@@ -29,12 +57,22 @@ final class CISCoreDataStore: Store {
             
             guard let self = self else { return }
             
+            // Fast-path: If store was already initialized with current content signature, notify immediately
+            let activeSignature = Self.currentContentSignature()
+            let storedVersion = self.defaults.string(forKey: Self.contentVersionKey)
+            if storedVersion == activeSignature {
+                DispatchQueue.main.async {
+                    self.onStoreLoaded?()
+                }
+                return
+            }
+            
             self.container.performBackgroundTask { context in
-                // Perform Migration
+                // Perform Migration / Ingestion
                 do {
                     try self.initializeStore(context: context)
+                    self.defaults.set(activeSignature, forKey: Self.contentVersionKey)
                 } catch {
-                    //TODO: - Better handle the error
                     print("Error: Initialization \(error.localizedDescription)")
                 }
                 
@@ -101,6 +139,19 @@ final class CISCoreDataStore: Store {
         }
         
         return foundHymns
+    }
+    
+    /// Retrieve count of hymns for a book directly from SQLite without loading entity objects
+    /// - Parameter book: key of the book
+    /// - Returns: count of hymns
+    func countOfHymns(in book: String) -> Int {
+        let request = NSFetchRequest<Hymn>(entityName: .Hymn)
+        request.predicate = NSPredicate(format: "book == %@", book)
+        do {
+            return try container.viewContext.count(for: request)
+        } catch {
+            return 0
+        }
     }
     
     
@@ -252,7 +303,20 @@ extension CISCoreDataStore {
             return
         }
         
-        for bookFromFile in allBooksFromFile {
+        // Prioritize active book so it is ready first
+        #if os(tvOS)
+        let primaryKey = "sdah"
+        #else
+        let primaryKey = defaults.string(forKey: .selectedBook) ?? .defaultBook
+        #endif
+        
+        let prioritizedBooks = allBooksFromFile.sorted { book1, book2 in
+            if book1.key == primaryKey { return true }
+            if book2.key == primaryKey { return false }
+            return false
+        }
+        
+        for bookFromFile in prioritizedBooks {
             let request = NSFetchRequest<Hymn>(entityName: .Hymn)
             request.predicate = NSPredicate(format: "book == %@", bookFromFile.key)
             request.fetchLimit = 1
@@ -298,6 +362,7 @@ extension CISCoreDataStore {
         let existingHymnsDict = Dictionary(grouping: existingHymns, by: { $0.number })
         
         // Upsert
+        let encoder = JSONEncoder()
         for hymnFromFile in hymnsFromfile {
             let number = Int16(hymnFromFile.number)
             let hymn: Hymn
@@ -316,7 +381,7 @@ extension CISCoreDataStore {
             hymn.titleEnglish = hymnFromFile.title_english
             hymn.hymnalReferences = hymnFromFile.hymnal_references
         
-            if let lyricsData = try? JSONEncoder().encode(hymnFromFile.lyrics),
+            if let lyricsData = try? encoder.encode(hymnFromFile.lyrics),
                let lyricsString = String(data: lyricsData, encoding: .utf8) {
                 hymn.content = lyricsString
             }

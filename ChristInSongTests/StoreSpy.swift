@@ -25,6 +25,10 @@ final class StoreSpy: Store {
         return self.hymnsFromSelectedBook
     }
     
+    func countOfHymns(in book: String) -> Int {
+        return allHymns?.filter { $0.book == book }.count ?? 0
+    }
+    
     func setSelectedBook(to bookName: String) {
         messages.append(.setSelectedBook(bookName))
         self.selectedBook = bookName

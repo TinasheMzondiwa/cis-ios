@@ -21,6 +21,9 @@ public protocol Store {
     /// - Parameter book: the `key` for the book
     /// - Returns: a list of store hymns when found and nil when no book is available
     func retrieveHymns(from book: String) -> [StoreHymn]?
+    /// Returns the count of hymns for a given book directly from the store
+    /// - Parameter book: the `key` for the book
+    func countOfHymns(in book: String) -> Int
     /// Sets a book as the selected book, by default during app launch hymns are fetched from this book
     /// - Parameter bookName: `key` to the book
     func setSelectedBook(to bookName: String)
@@ -44,6 +47,12 @@ public protocol Store {
     ///   - hymn: hymn
     ///   - collection: collection
     func toggle(hymn: StoreHymn,in collection: StoreCollection)
+}
+
+public extension Store {
+    func countOfHymns(in book: String) -> Int {
+        retrieveHymns(from: book)?.count ?? 0
+    }
 }
 
 extension Hymn {

@@ -11,6 +11,7 @@ final class CISAppViewModel: ObservableObject {
     // MARK: - Properties
     private var store: Store
     private var hymnsCache: [String: [StoreHymn]] = [:]
+    private var hymnCountsCache: [String: Int] = [:]
     
     // MARK: - Published properties
     @Published var isLoadingStore: Bool = true
@@ -37,6 +38,8 @@ final class CISAppViewModel: ObservableObject {
     // MARK: - Functions
     
     func refreshAppContent() {
+        hymnsCache.removeAll()
+        hymnCountsCache.removeAll()
         fetchAllBooks()
         allCollections = fetchAllCollections()
     }
@@ -75,7 +78,28 @@ final class CISAppViewModel: ObservableObject {
     }
     
     func fetchHymns(from bookKey: String) -> [StoreHymn]? {
-        return store.retrieveHymns(from: bookKey)
+        if let cached = hymnsCache[bookKey] {
+            return cached
+        }
+        guard let fetched = store.retrieveHymns(from: bookKey) else { return nil }
+        hymnsCache[bookKey] = fetched
+        hymnCountsCache[bookKey] = fetched.count
+        return fetched
+    }
+    
+    func countOfHymns(in bookKey: String) -> Int {
+        if let cached = hymnCountsCache[bookKey] {
+            return cached
+        }
+        if let cachedHymns = hymnsCache[bookKey] {
+            hymnCountsCache[bookKey] = cachedHymns.count
+            return cachedHymns.count
+        }
+        let count = store.countOfHymns(in: bookKey)
+        if count > 0 {
+            hymnCountsCache[bookKey] = count
+        }
+        return count
     }
     
     func fetchAllCollections() -> [StoreCollection]{
@@ -317,6 +341,10 @@ final class CISAppViewModel: ObservableObject {
 
 class PreviewStore: Store {
     var onStoreLoaded: (() -> Void)?
+    
+    func countOfHymns(in book: String) -> Int {
+        return retrieveHymns(from: book)?.count ?? 0
+    }
     
     func retrieveAllBooks() -> [StoreBook] {
         return [

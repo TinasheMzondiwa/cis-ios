@@ -65,12 +65,6 @@ struct TVHomeView: View {
                let hymn = hymns.first(where: { $0.id == item.hymnId || ($0.number == item.hymnNumber && $0.title == item.title) }) {
                 return (book, hymn)
             }
-            for book in vm.allBooks {
-                if let hymns = vm.fetchHymns(from: book.key),
-                   let hymn = hymns.first(where: { $0.id == item.hymnId || ($0.number == item.hymnNumber && $0.title == item.title) }) {
-                    return (book, hymn)
-                }
-            }
             return nil
         }
     }
@@ -244,7 +238,7 @@ struct TVHomeView: View {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 36) {
                             ForEach(displayedBooks, id: \.key) { book in
-                                let count = vm.fetchHymns(from: book.key)?.count ?? 0
+                                let count = vm.countOfHymns(in: book.key)
                                 let pinned = pinnedManager.isPinned(book.key)
                                 TVBookCard(
                                     book: book,
