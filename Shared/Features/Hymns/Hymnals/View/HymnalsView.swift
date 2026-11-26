@@ -161,6 +161,8 @@ struct HymnalsView: View {
                             }
                         }
                         
+                        Spacer()
+                        
                         // SECTION 2: ALL HYMNALS
                         VStack(alignment: .leading, spacing: 6) {
                             HStack {
