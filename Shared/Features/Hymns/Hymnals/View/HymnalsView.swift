@@ -108,115 +108,104 @@ struct HymnalsView: View {
     
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .bottom) {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 18) {
-                        
-                        // SECTION 1: RECENT HYMNALS
-                        if !recentBooks.isEmpty && filterQuery.isEmpty {
-                            VStack(alignment: .leading, spacing: 12) {
-                                HStack {
-                                    Text("RECENT HYMNALS")
-                                        .font(.system(size: 11, weight: .bold))
-                                        .tracking(0.6)
-                                        .foregroundColor(.secondary)
-                                    
-                                    Spacer()
-                                }
-                                .padding(.horizontal, 16)
-                                
-                                ScrollView(.horizontal, showsIndicators: false) {
-                                    LazyHStack(spacing: 16) {
-                                        ForEach(recentBooks) { book in
-                                            Button {
-                                                selectBook(book)
-                                            } label: {
-                                                HymnalBookCardView(book: book, style: .horizontalCard)
-                                            }
-                                            .buttonStyle(.plain)
-                                            .contextMenu {
-                                                Button {
-                                                    selectBook(book)
-                                                } label: {
-                                                    Label("Open", systemImage: "book")
-                                                }
-                                                
-                                                if !book.isSelected {
-                                                    Button(role: .destructive) {
-                                                        withAnimation(.spring(response: 0.3)) {
-                                                            removeFromRecents(key: book.key)
-                                                        }
-                                                    } label: {
-                                                        Label("Remove from Recents", systemImage: "minus.circle")
-                                                    }
-                                                }
-                                            } preview: {
-                                                HymnalBookCardView(book: book, style: .horizontalCard)
-                                                    .padding(10)
-                                            }
-                                        }
-                                    }
-                                    .padding(.horizontal, 16)
-                                }
-                            }
-                        }
-                        
-                        Spacer()
-                        
-                        // SECTION 2: ALL HYMNALS
-                        VStack(alignment: .leading, spacing: 6) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    
+                    // SECTION 1: RECENT HYMNALS
+                    if !recentBooks.isEmpty && filterQuery.isEmpty {
+                        VStack(alignment: .leading, spacing: 12) {
                             HStack {
-                                Text("ALL HYMNALS")
+                                Text("RECENT HYMNALS")
                                     .font(.system(size: 11, weight: .bold))
                                     .tracking(0.6)
                                     .foregroundColor(.secondary)
                                 
                                 Spacer()
-                                
-                                Text("\(filteredBooks.count)")
-                                    .font(.system(size: 12, weight: .medium))
-                                    .foregroundColor(.secondary)
                             }
                             .padding(.horizontal, 16)
-                            .padding(.top, 4)
                             
-                            if filteredBooks.isEmpty {
-                                emptyStateView
-                            } else {
-                                LazyVStack(spacing: 0) {
-                                    ForEach(filteredBooks) { book in
-                                        bookRow(book)
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                LazyHStack(spacing: 16) {
+                                    ForEach(recentBooks) { book in
+                                        Button {
+                                            selectBook(book)
+                                        } label: {
+                                            HymnalBookCardView(book: book, style: .horizontalCard)
+                                        }
+                                        .buttonStyle(.plain)
+                                        .contextMenu {
+                                            Button {
+                                                selectBook(book)
+                                            } label: {
+                                                Label("Open", systemImage: "book")
+                                            }
+                                            
+                                            if !book.isSelected {
+                                                Button(role: .destructive) {
+                                                    withAnimation(.spring(response: 0.3)) {
+                                                        removeFromRecents(key: book.key)
+                                                    }
+                                                } label: {
+                                                    Label("Remove from Recents", systemImage: "minus.circle")
+                                                }
+                                            }
+                                        } preview: {
+                                            HymnalBookCardView(book: book, style: .horizontalCard)
+                                                .padding(10)
+                                        }
                                     }
+                                }
+                                .padding(.horizontal, 16)
+                            }
+                        }
+                    }
+                    
+                    Spacer()
+                    
+                    // SECTION 2: ALL HYMNALS
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text("ALL HYMNALS")
+                                .font(.system(size: 11, weight: .bold))
+                                .tracking(0.6)
+                                .foregroundColor(.secondary)
+                            
+                            Spacer()
+                            
+                            Text("\(filteredBooks.count)")
+                                .font(.system(size: 12, weight: .medium))
+                                .foregroundColor(.secondary)
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.top, 4)
+                        
+                        if filteredBooks.isEmpty {
+                            emptyStateView
+                        } else {
+                            LazyVStack(spacing: 0) {
+                                ForEach(filteredBooks) { book in
+                                    bookRow(book)
                                 }
                             }
                         }
                     }
-                    .padding(.top, 8)
-                    .padding(.bottom, 80) // bottom inset for floating search bar
                 }
-                
-                // Floating Bottom Search Bar
-                floatingSearchBar
+                .padding(.top, 8)
+                .padding(.bottom, 24)
             }
+            .navigationTitle(LocalizedStringKey("Hymnals"))
             .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $filterQuery)
+            .resignKeyboardOnDragGesture()
             .toolbar {
                 // Leading: Dismiss Button
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(action: dismissAction) {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundColor(.primary)
-                            .frame(width: 34, height: 34)
-                            .background(Color(.secondarySystemBackground))
-                            .clipShape(Circle())
+                    Button {
+                        HapticsManager.instance.trigger(.light)
+                        dismissAction()
+                    } label: {
+                        SFSymbol.close.navButtonStyle()
                     }
-                    .accessibilityLabel("Close")
-                }
-                
-                // Principal: Nav Title
-                ToolbarItem(placement: .principal) {
-                    Text("Hymnals")
-                        .font(.system(size: 17, weight: .bold))
                 }
                 
                 // Trailing: Language Filter Menu
@@ -250,11 +239,7 @@ struct HymnalsView: View {
                         }
                     } label: {
                         Image(systemName: selectedLanguage != nil ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
-                            .font(.system(size: 16, weight: .semibold))
                             .foregroundColor(selectedLanguage != nil ? .accentColor : .primary)
-                            .frame(width: 34, height: 34)
-                            .background(Color(.secondarySystemBackground))
-                            .clipShape(Circle())
                     }
                     .accessibilityLabel("Filter by Language")
                 }
@@ -310,42 +295,6 @@ struct HymnalsView: View {
             HymnalBookCardView(book: book, style: .horizontalCard)
                 .padding(10)
         }
-    }
-    
-    // MARK: - Floating Search Bar
-    private var floatingSearchBar: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass")
-                .foregroundColor(.secondary)
-                .font(.system(size: 16))
-            
-            TextField("Search", text: $filterQuery)
-                .font(.system(size: 15))
-                .textFieldStyle(.plain)
-            
-            if !filterQuery.isEmpty {
-                Button {
-                    filterQuery = ""
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundColor(.secondary)
-                        .font(.system(size: 14))
-                }
-            }
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .background(
-            Capsule()
-                .fill(Color(.secondarySystemBackground))
-                .shadow(color: Color.black.opacity(0.22), radius: 8, x: 0, y: 4)
-        )
-        .overlay(
-            Capsule()
-                .strokeBorder(Color.white.opacity(0.12), lineWidth: 0.8)
-        )
-        .padding(.horizontal, 16)
-        .padding(.bottom, 10)
     }
     
     // MARK: - Empty State View
