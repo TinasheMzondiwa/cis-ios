@@ -1,4 +1,4 @@
-# 3.4.0
+# 3.4.1
 
 ### SF:appletv.fill Now on Apple TV
 Worship together on the big screen. Christ In Song is now available on Apple TV with ambient sacred themes, full-screen lyrics presentation, and Siri Remote navigation.
