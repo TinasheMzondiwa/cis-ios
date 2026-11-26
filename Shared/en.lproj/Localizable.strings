@@ -153,5 +153,15 @@
 "Home.ViewAll" = "View All";
 "Home.ViewAllHymnal" = "Browse all hymns in %@";
 
+/* Hymnals Sheet */
+"Hymnals.RecentHymnals" = "RECENT HYMNALS";
+"Hymnals.AllHymnals" = "ALL HYMNALS";
+"Hymnals.Open" = "Open";
+"Hymnals.RemoveFromRecents" = "Remove from Recents";
+"Hymnals.AllLanguages" = "All Languages";
+"Hymnals.FilterByLanguage" = "Filter by Language";
+"Hymnals.Empty.Title" = "No hymnals match '%@'";
+"Hymnals.Empty.Subtitle" = "Try checking the spelling or clearing filters.";
+
 
 

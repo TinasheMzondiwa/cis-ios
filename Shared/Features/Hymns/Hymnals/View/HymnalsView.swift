@@ -115,14 +115,14 @@ struct HymnalsView: View {
                     if !recentBooks.isEmpty && filterQuery.isEmpty {
                         VStack(alignment: .leading, spacing: 12) {
                             HStack {
-                                Text("RECENT HYMNALS")
+                                Text(LocalizedStringKey("Hymnals.RecentHymnals"))
                                     .font(.system(size: 11, weight: .bold))
                                     .tracking(0.6)
                                     .foregroundColor(.secondary)
                                 
                                 Spacer()
                             }
-                            .padding(.horizontal, 16)
+                            .padding(.horizontal, 20)
                             
                             ScrollView(.horizontal, showsIndicators: false) {
                                 LazyHStack(spacing: 16) {
@@ -137,7 +137,7 @@ struct HymnalsView: View {
                                             Button {
                                                 selectBook(book)
                                             } label: {
-                                                Label("Open", systemImage: "book")
+                                                Label(LocalizedStringKey("Hymnals.Open"), systemImage: "book")
                                             }
                                             
                                             if !book.isSelected {
@@ -146,7 +146,7 @@ struct HymnalsView: View {
                                                         removeFromRecents(key: book.key)
                                                     }
                                                 } label: {
-                                                    Label("Remove from Recents", systemImage: "minus.circle")
+                                                    Label(LocalizedStringKey("Hymnals.RemoveFromRecents"), systemImage: "minus.circle")
                                                 }
                                             }
                                         } preview: {
@@ -155,7 +155,7 @@ struct HymnalsView: View {
                                         }
                                     }
                                 }
-                                .padding(.horizontal, 16)
+                                .padding(.horizontal, 20)
                             }
                         }
                     }
@@ -165,7 +165,7 @@ struct HymnalsView: View {
                     // SECTION 2: ALL HYMNALS
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
-                            Text("ALL HYMNALS")
+                            Text(LocalizedStringKey("Hymnals.AllHymnals"))
                                 .font(.system(size: 11, weight: .bold))
                                 .tracking(0.6)
                                 .foregroundColor(.secondary)
@@ -176,7 +176,7 @@ struct HymnalsView: View {
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundColor(.secondary)
                         }
-                        .padding(.horizontal, 16)
+                        .padding(.horizontal, 20)
                         .padding(.top, 4)
                         
                         if filteredBooks.isEmpty {
@@ -215,7 +215,7 @@ struct HymnalsView: View {
                             selectedLanguage = nil
                         } label: {
                             HStack {
-                                Text("All Languages")
+                                Text(LocalizedStringKey("Hymnals.AllLanguages"))
                                 if selectedLanguage == nil {
                                     Image(systemName: "checkmark")
                                 }
@@ -241,7 +241,7 @@ struct HymnalsView: View {
                         Image(systemName: selectedLanguage != nil ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
                             .foregroundColor(selectedLanguage != nil ? .accentColor : .primary)
                     }
-                    .accessibilityLabel("Filter by Language")
+                    .accessibilityLabel(Text(LocalizedStringKey("Hymnals.FilterByLanguage")))
                 }
             }
             .onAppear {
@@ -280,7 +280,7 @@ struct HymnalsView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 20)
             .padding(.vertical, 8)
             .contentShape(Rectangle())
         }
@@ -289,7 +289,7 @@ struct HymnalsView: View {
             Button {
                 selectBook(book)
             } label: {
-                Label("Open", systemImage: "book")
+                Label(LocalizedStringKey("Hymnals.Open"), systemImage: "book")
             }
         } preview: {
             HymnalBookCardView(book: book, style: .horizontalCard)
@@ -304,11 +304,11 @@ struct HymnalsView: View {
                 .font(.system(size: 38))
                 .foregroundColor(.secondary)
             
-            Text("No hymnals match '\(filterQuery)'")
+            Text(String(format: NSLocalizedString("Hymnals.Empty.Title", comment: ""), filterQuery))
                 .font(.headline)
                 .foregroundColor(.primary)
             
-            Text("Try checking the spelling or clearing filters.")
+            Text(LocalizedStringKey("Hymnals.Empty.Subtitle"))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
         }
