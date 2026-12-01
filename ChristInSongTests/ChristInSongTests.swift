@@ -242,6 +242,53 @@ final class ChristInSongTests: XCTestCase {
             .retrieveAllCollections ])
     }
     
+    func test_allConfiguredHymnals_areBundledAndDecodable() {
+        struct ConfigBook: Decodable {
+            let key: String
+            let title: String
+            let language: String
+        }
+        struct BundledHymn: Decodable {
+            let title: String
+            let number: Int
+            let lyrics: [StoreLyric]
+        }
+        
+        var books: [ConfigBook] = []
+        FileLoader<[ConfigBook]>(fromFile: "config").load { result in
+            if case let .success(loaded) = result {
+                books = loaded
+            }
+        }
+        
+        XCTAssertFalse(books.isEmpty, "Expected config.json to load books")
+        let keys = Set(books.map(\.key))
+        XCTAssertTrue(keys.contains("luganda"), "Expected luganda in config.json")
+        XCTAssertTrue(keys.contains("silozi"), "Expected silozi in config.json")
+        
+        for book in books {
+            var hymns: [BundledHymn] = []
+            FileLoader<[BundledHymn]>(fromFile: book.key).load { result in
+                if case let .success(loaded) = result {
+                    hymns = loaded
+                }
+            }
+            XCTAssertFalse(hymns.isEmpty, "Expected bundled JSON hymns for book '\(book.key)'")
+            if book.key == "luganda" {
+                XCTAssertEqual(hymns.count, 241)
+            } else if book.key == "silozi" {
+                XCTAssertEqual(hymns.count, 381)
+            }
+        }
+    }
+    
+    func test_whatsNewChangelog_parsesCurrentVersionItems() {
+        let items = ChangelogParser.getWhatsNewItems(for: Bundle.versionString)
+        XCTAssertFalse(items.isEmpty, "Expected changelog.md to contain items for \(Bundle.versionString)")
+        let combined = items.map { "\($0.title) \($0.description)" }.joined(separator: " ")
+        XCTAssertTrue(combined.contains("Luganda"))
+        XCTAssertTrue(combined.contains("Silozi"))
+    }
     
     // MARK: - Private
     

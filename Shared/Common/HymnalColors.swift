@@ -60,6 +60,10 @@ enum HymnalColors {
             return "#8C5A2B" // Warm Leather
         case "twi":
             return "#8F6030" // Amber Gold
+        case "luganda":
+            return "#2E6B5E" // Deep Forest Teal — Enyimba Za Kristo
+        case "silozi":
+            return "#7B4B3A" // Warm Mahogany — Kelesite Mwa Lipina
         default:
             let defaultPalette = [
                 "#7A263A", "#A66A2E", "#52427A", "#2F6385", "#26766F",

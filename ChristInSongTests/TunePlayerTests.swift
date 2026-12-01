@@ -54,6 +54,8 @@ final class TunePlayerTests: XCTestCase {
             "dholuo",
             "icibemba",
             "twi",
+            "luganda",
+            "silozi",
             "unknown_book"
         ]
 

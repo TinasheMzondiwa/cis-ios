@@ -1,3 +1,11 @@
+# 3.5.0
+
+### SF:books.vertical New Hymnals
+We've added two new hymnals to our growing library: Enyimba Za Kristo (Luganda, 241 hymns) and Kelesite Mwa Lipina (Silozi, 381 hymns).
+
+### SF:text.badge.checkmark Lyrics & Content Fixes
+Continued proofreading for Shona hymns (41–100) along with formatting and text corrections across Abagusii, Kikuyu, Portuguese, Silozi, Sotho, Tonga, Tumbuka, and Twi hymnals.
+
 # 3.4.1
 
 ### SF:appletv.fill Now on Apple TV
