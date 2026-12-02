@@ -15,7 +15,7 @@ lane :screenshots do |options|
   snapshot(
     workspace: "ChristInSong.xcworkspace",
     scheme: "iOS",
-    only_testing: ["ChristInSongUITests"],
+    only_testing: ["ChristInSongUITests/iOSUITests/testCaptureAppStoreScreenshots"],
     devices: [
       "iPhone 16 Pro"
     ],
@@ -70,6 +70,118 @@ lane :screenshots do |options|
 
   # Clean up temporary Framefile.json from screenshots/ios
   FileUtils.rm_f(File.join(screenshots_ios, "Framefile.json"))
+end
+
+desc "Capture raw iPhone Duo App Store screenshots (3 shots: Closed List, Open Detail+Picker, Closed Detail) using simctl --display=primary & primary-1"
+lane :duo_screenshots do |options|
+  requested_languages = if options[:languages]
+    options[:languages].to_s.split(",").map(&:strip).reject(&:empty?)
+  else
+    ["en-US", "fr-FR", "es-MX", "pt-BR"]
+  end
+
+  clear_previous = options.key?(:clear_previous) ? options[:clear_previous] : !options.key?(:languages)
+  derived_data = "/tmp/cis_duo_derived_data"
+  sync_dir = "/tmp/cis_duo_sync"
+
+  fastlane_dir = __dir__
+  project_dir = File.expand_path("..", __dir__)
+  output_root = File.join(project_dir, "screenshots", "duo")
+
+  if clear_previous && Dir.exist?(output_root)
+    FileUtils.rm_rf(output_root)
+  end
+  FileUtils.mkdir_p(output_root)
+
+  pose_src = File.join(fastlane_dir, "duo_pose.swift")
+  pose_bin = "/tmp/cis_duo_pose"
+  sh("swiftc #{pose_src.shellescape} -o #{pose_bin.shellescape}")
+
+  # Find the latest iPhone Duo simulator UDID
+  duo_udid = sh("xcrun simctl list devices available | grep 'iPhone Duo (' | tail -n 1 | sed -E 's/.*\\(([A-F0-9-]+)\\).*/\\1/'").strip
+  UI.user_error!("No iPhone Duo simulator found") if duo_udid.empty?
+
+  sh("xcrun simctl boot #{duo_udid.shellescape} 2>/dev/null || true")
+  sh("open -a /Applications/Xcode.app/Contents/Applications/DeviceHub.app --args -CurrentDeviceUDID #{duo_udid.shellescape}")
+  sleep(3)
+  sh("xcrun simctl ui #{duo_udid.shellescape} appearance dark")
+
+  # Build once for testing (incremental if derived_data already exists)
+  unless options[:skip_build] == true
+    sh(
+      "cd #{project_dir.shellescape} && xcodebuild build-for-testing " \
+      "-workspace ChristInSong.xcworkspace " \
+      "-scheme iOS " \
+      "-destination 'id=#{duo_udid}' " \
+      "-derivedDataPath #{derived_data.shellescape} " \
+      "-quiet"
+    )
+  end
+
+  wait_for_file = lambda do |path, timeout_sec = 90|
+    deadline = Time.now + timeout_sec
+    until File.exist?(path)
+      UI.user_error!("Timed out waiting for #{path}") if Time.now > deadline
+      sleep(0.25)
+    end
+  end
+
+  requested_languages.each do |locale|
+    UI.header("Capturing iPhone Duo screenshots for #{locale}")
+    locale_dir = File.join(output_root, locale)
+    FileUtils.mkdir_p(locale_dir)
+    FileUtils.rm_rf(sync_dir)
+    FileUtils.mkdir_p(sync_dir)
+
+    # Start folded (Closed)
+    sh("#{pose_bin.shellescape} Closed && sleep 2")
+
+    test_cmd = [
+      "xcodebuild", "test-without-building",
+      "-workspace", File.join(project_dir, "ChristInSong.xcworkspace"),
+      "-scheme", "iOS",
+      "-destination", "id=#{duo_udid}",
+      "-derivedDataPath", derived_data,
+      "-only-testing:ChristInSongUITests/iPhoneDuoUITests/testDuoCapture",
+      "-parallel-testing-enabled", "NO"
+    ]
+
+    log_path = "/tmp/cis_duo_test_#{locale}.log"
+    pid = Process.spawn({ "TEST_RUNNER_DUO_LOCALE" => locale }, *test_cmd, out: log_path, err: [:child, :out])
+
+    begin
+      # 1. Hymns list - Closed (primary)
+      wait_for_file.call(File.join(sync_dir, "ready_01"), 90)
+      sh("xcrun simctl io #{duo_udid.shellescape} screenshot --display=primary #{File.join(locale_dir, '01_HymnList-front.png').shellescape}")
+      FileUtils.touch(File.join(sync_dir, "done_01"))
+
+      # 3. Hymn detail - Closed (primary)
+      wait_for_file.call(File.join(sync_dir, "ready_03"), 45)
+      sh("xcrun simctl io #{duo_udid.shellescape} screenshot --display=primary #{File.join(locale_dir, '03_HymnDetail-front.png').shellescape}")
+      FileUtils.touch(File.join(sync_dir, "done_03"))
+
+      # Unfold to Open
+      wait_for_file.call(File.join(sync_dir, "request_open"), 45)
+      sh("#{pose_bin.shellescape} Open && sleep 3")
+      FileUtils.touch(File.join(sync_dir, "did_open"))
+
+      # 2. Hymn detail - Open - Show Hymnal picker (primary-1)
+      wait_for_file.call(File.join(sync_dir, "ready_02"), 45)
+      sh("xcrun simctl io #{duo_udid.shellescape} screenshot --display=primary-1 #{File.join(locale_dir, '02_HymnDetail_HymnalPicker-full.png').shellescape}")
+      FileUtils.touch(File.join(sync_dir, "done_02"))
+
+      _, status = Process.wait2(pid)
+      unless status.success?
+        UI.error("xcodebuild test-without-building exited with #{status.exitstatus} for #{locale}. See #{log_path}")
+      end
+    rescue => e
+      Process.kill("TERM", pid) rescue nil
+      Process.wait(pid) rescue nil
+      raise e
+    ensure
+      sh("#{pose_bin.shellescape} Closed || true")
+    end
+  end
 end
 
 desc "Capture tvOS App Store full-screen screenshots"
