@@ -16,6 +16,12 @@ struct ChristInSongApp: App {
     @StateObject private var tunePlayer = TunePlayer()
     
     init() {
+        if CommandLine.arguments.contains("-UITesting") {
+            UserDefaults.standard.removeObject(forKey: String.selectedBook)
+            UserDefaults.standard.removeObject(forKey: "recentHymnals")
+            UserDefaults.standard.set(Bundle.versionString, forKey: "lastSeenWhatsNewVersion")
+            UserDefaults.standard.set(true, forKey: "hasDismissedSupportBanner")
+        }
         let store = CISCoreDataStore()
         viewModel = CISAppViewModel(store: store)
     }

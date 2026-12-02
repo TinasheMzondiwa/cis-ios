@@ -16,39 +16,23 @@
   "data": [
     {
       "filter": "01_HymnList",
-      "keyword": {
-        "text": "Multi-language"
-      },
-      "title": {
-        "text": "Christ In Song app!"
-      }
+      "keyword": {},
+      "title": {}
     },
     {
       "filter": "02_HymnDetail",
-      "keyword": {
-        "text": "Complete Lyrics"
-      },
-      "title": {
-        "text": "Designed for distraction-free worship"
-      }
+      "keyword": {},
+      "title": {}
     },
     {
       "filter": "03_Collections",
-      "keyword": {
-        "text": "Organize Favorites"
-      },
-      "title": {
-        "text": "Create custom songlists and sets"
-      }
+      "keyword": {},
+      "title": {}
     },
     {
       "filter": "04_HymnalPicker",
-      "keyword": {
-        "text": "Over 25 Languages"
-      },
-      "title": {
-        "text": "All available offline"
-      }
+      "keyword": {},
+      "title": {}
     }
   ]
 }

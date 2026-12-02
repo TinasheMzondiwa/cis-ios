@@ -19,7 +19,7 @@ For _fastlane_ installation instructions, see [Installing _fastlane_](https://do
 [bundle exec] fastlane screenshots
 ```
 
-Capture all iOS App Store screenshots and apply frames
+Capture iOS App Store screenshots and apply localized frames (pass languages:'fr-FR,es-MX,pt-BR' to run specific locales)
 
 ### tvos_screenshots
 
