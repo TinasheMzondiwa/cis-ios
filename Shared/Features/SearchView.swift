@@ -129,9 +129,9 @@ struct SearchView: View {
         Group {
             if filterQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 ContentUnavailableView(
-                    "Search Hymns",
+                    LocalizedStringKey("Home.SearchHymns"),
                     systemImage: "magnifyingglass",
-                    description: Text("Search by title, number, or lyrics.")
+                    description: Text(LocalizedStringKey("Search.Empty.Prompt"))
                 )
             } else {
                 VStack(spacing: 0) {
@@ -141,9 +141,9 @@ struct SearchView: View {
                 }
             }
         }
-        .navigationTitle("Search")
+        .navigationTitle(LocalizedStringKey("Navigation.Search"))
         .navigationBarTitleDisplayMode(.inline)
-        .searchable(text: $filterQuery, prompt: "Search Hymns")
+        .searchable(text: $filterQuery, prompt: Text(LocalizedStringKey("Home.SearchHymns")))
         .resignKeyboardOnDragGesture()
         .onChange(of: filterQuery) { _, query in
             searchTask?.cancel()

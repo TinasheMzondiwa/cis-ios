@@ -21,18 +21,18 @@ struct ThankYouView: View {
                 .font(.system(size: 64))
             
             // Title
-            Text("Thank You!")
+            Text(LocalizedStringKey("Support.ThankYou.Title"))
                 .font(.title.bold())
             
             // Message
-            Text(message)
+            Text(messageKey)
                 .font(.body)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.secondary)
                 .padding(.horizontal)
             
             // Button
-            Button("Continue") {
+            Button(LocalizedStringKey("WhatsNew.Continue")) {
                 dismiss()
             }
             .font(.headline)
@@ -48,18 +48,18 @@ struct ThankYouView: View {
         .padding()
     }
 
-    private var message: String {
+    private var messageKey: LocalizedStringKey {
         switch productID {
         case "tip_small":
-            return "Your support means a lot and helps keep this app running."
+            return LocalizedStringKey("Support.ThankYou.Message.Small")
         case "tip_medium":
-            return "Thank you for supporting the app! You're helping keep it free for everyone."
+            return LocalizedStringKey("Support.ThankYou.Message.Medium")
         case "tip_large":
-            return "Your generosity truly makes a difference. Thank you for helping this app grow."
+            return LocalizedStringKey("Support.ThankYou.Message.Large")
         case "tip_xlarge":
-            return "Wow — thank you for your incredible support! This really helps sustain the app."
+            return LocalizedStringKey("Support.ThankYou.Message.XLarge")
         default:
-            return "Thank you for your support. It truly means a lot."
+            return LocalizedStringKey("Support.ThankYou.Message.Default")
         }
     }
 }

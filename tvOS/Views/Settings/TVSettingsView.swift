@@ -31,7 +31,7 @@ struct TVSettingsView: View {
                             .font(TVStyle.titleFont(size: 46))
                             .foregroundStyle(Color.white)
                         
-                        Text("Customize your worship and reading experience")
+                        Text(LocalizedStringKey("Settings.Subtitle"))
                             .font(TVStyle.uiFont(size: 20, weight: .regular))
                             .foregroundStyle(Color.white.opacity(0.6))
                     }
@@ -48,7 +48,7 @@ struct TVSettingsView: View {
                             .font(.system(size: 24))
                             .foregroundStyle(Color.white.opacity(0.85))
                         
-                        Text("Background Theme")
+                        Text(LocalizedStringKey("Settings.Theme"))
                             .font(TVStyle.uiFont(size: 28, weight: .bold))
                             .foregroundStyle(Color.white)
                     }
@@ -81,7 +81,7 @@ struct TVSettingsView: View {
                         .foregroundStyle(Color.white.opacity(0.9))
                     
                     // Tagline
-                    Text("“Sing, learn, and grow in faith through timeless hymns.”")
+                    Text(LocalizedStringKey("Settings.Tagline"))
                         .font(TVStyle.chorusFont(size: 32))
                         .foregroundStyle(Color.white.opacity(0.95))
                         .multilineTextAlignment(.center)
@@ -94,7 +94,7 @@ struct TVSettingsView: View {
                     
                     // Dedication / Author
                     HStack(spacing: 6) {
-                        Text("Made with")
+                        Text(LocalizedStringKey("Settings.MadeWith"))
                             .font(TVStyle.uiFont(size: 19, weight: .regular))
                             .foregroundStyle(Color.white.opacity(0.75))
                         
@@ -102,7 +102,7 @@ struct TVSettingsView: View {
                             .font(.system(size: 16))
                             .foregroundStyle(Color(red: 0.95, green: 0.25, blue: 0.35))
                         
-                        Text("by Tinashe Mzondiwa")
+                        Text(LocalizedStringKey("Settings.ByAuthor"))
                             .font(TVStyle.uiFont(size: 19, weight: .semibold))
                             .foregroundStyle(Color.white.opacity(0.9))
                     }

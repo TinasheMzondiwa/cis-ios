@@ -31,7 +31,7 @@ struct NumberPickerView: View {
             // Custom Navigation Bar Header
             ZStack {
                 HStack {
-                    Button("Cancel") {
+                    Button(LocalizedStringKey("Common.Cancel")) {
                         HapticsManager.instance.trigger(.light)
                         dismiss()
                     }
@@ -43,7 +43,7 @@ struct NumberPickerView: View {
                             dismiss()
                         }
                     }) {
-                        Text("Go")
+                        Text(LocalizedStringKey("Common.Go"))
                             .padding(.horizontal)
                             .padding(.vertical, 4)
                             .font(.body.bold())
@@ -53,7 +53,7 @@ struct NumberPickerView: View {
                     .disabled(!isValid)
                 }
                 
-                Text("Go to Hymn")
+                Text(LocalizedStringKey("NumberPicker.Title"))
                     .font(.headline)
             }
             .padding(.horizontal, 20)
@@ -66,7 +66,7 @@ struct NumberPickerView: View {
                 .foregroundColor(isValid ? .primary : .red)
             
             if !enteredString.isEmpty && !isValid {
-                Text("Enter a number between 1 and \(maxNumber)")
+                Text(String(format: NSLocalizedString("NumberPicker.RangePrompt", comment: ""), maxNumber))
                     .font(.caption)
                     .foregroundColor(.red)
             } else {

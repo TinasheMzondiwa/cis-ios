@@ -24,7 +24,7 @@ struct TextSettingsView: View {
                 .font(.footnote.weight(.semibold))
                 .foregroundColor(.primary))  {
                 Menu {
-                    Picker("Selection", selection: $selectedFontRaw) {
+                    Picker(LocalizedStringKey("Text.Selection"), selection: $selectedFontRaw) {
                         ForEach(AppTypeface.allCases, id: \.rawValue) { type in
                             // Apply the actual font to the menu item for preview
                             Text(type.rawValue)
@@ -65,7 +65,7 @@ struct TextSettingsView: View {
                 .font(.footnote.weight(.semibold))
                 .foregroundColor(.primary)) {
                     
-                    Picker("Alignment", selection: $textAlignment) {
+                    Picker(LocalizedStringKey("Alignment"), selection: $textAlignment) {
                         ForEach(HymnalTextAlignment.allCases) { alignment in
                             Image(systemName: alignment.icon)
                                 .tag(alignment)

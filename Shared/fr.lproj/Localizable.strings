@@ -1,0 +1,207 @@
+/*
+  Localizable.strings (French)
+  ChristInSong
+*/
+
+"Collection.Description" = "Description (facultatif)";
+"Collection.Empty.Prompt" = "Ajoutez des cantiques à votre collection";
+"Collections" = "Collections";
+"Collections.Add" = "Ajouter à une collection";
+"Collections.Empty.Prompt" = "Créez votre première collection de cantiques";
+"Collections.New" = "Nouvelle collection";
+"Collections.Organise.Prompt" = "Organisez vos collections de cantiques ici";
+
+"Common.App.Name" = "Christ In Song";
+"Common.New" = "NOUVEAU";
+"Common.Save" = "Enregistrer";
+"Common.Cancel" = "Annuler";
+"Common.Done" = "Terminé";
+"Common.Title" = "Titre";
+
+"Hymnals" = "Recueils";
+"Hymnals.Switch" = "Changer de recueil";
+"Hymns" = "Cantiques";
+
+"Info" = "Infos";
+"Info.About" = "À propos";
+"Info.About.Description" = "Si vous aimez utiliser cette application, n'hésitez pas à laisser un avis. Cela nous aide bien plus que vous ne l'imaginez.\n\nUn grand merci à tous les merveilleux frères et sœurs qui ont fourni les recueils inclus dans cette application.";
+"Info.Help" = "Aide ou commentaires ?";
+"Info.Github" = "Github";
+"Info.More" = "Plus";
+"Info.Review" = "Rédiger un avis";
+"Info.Share" = "Partager cette app...";
+"Info.Share.Prompt" = "Installez l'application Christ In Song";
+"Info.Twitter" = "Twitter";
+"Info.Threads" = "Threads";
+"Info.Website" = "Site web";
+
+"Sort.Number" = "123";
+"Sort.Title" = "ABC";
+
+"Support" = "Soutien";
+"Support.Promo.Title" = "Soutenir cette app";
+"Support.Promo.Desc" = "Si cette application vous a été utile, envisagez de soutenir son développement continu.\n\nVotre contribution aide à couvrir les frais récurrents comme l'abonnement Apple Developer et garantit que l'app reste gratuite pour tous.";
+"Support.Privacy" = "Politique de confidentialité";
+"Support.Promo.Terms" = "Aucune fonctionnalité n'est verrouillée — votre soutien permet simplement à l'app de vivre et de s'améliorer.";
+"Support.Terms" = "Conditions d'utilisation";
+
+"Text.Format" = "Format du texte";
+
+"WhatsNew.Title" = "Nouveautés";
+"WhatsNew.Desc" = "Une meilleure expérience, conçue avec soin.";
+"WhatsNew.Continue" = "Continuer";
+
+/* Navigation */
+"Navigation.Home" = "Accueil";
+"Navigation.Search" = "Recherche";
+
+/* Common Actions & Labels */
+"Common.Back" = "Retour";
+"Common.Prev" = "Préc.";
+"Common.Previous" = "Précédent";
+"Common.Next" = "Suivant";
+"Common.Go" = "Aller";
+"Common.Clear" = "Effacer";
+"Common.Tune" = "Mélodie";
+"Common.Loading" = "Chargement de Christ In Song...";
+"Common.Verse" = "COUPLET";
+"Common.VerseNumber" = "COUPLET %lld";
+"Common.Chorus" = "REFRAIN";
+
+/* Home */
+"Home.Brand" = "FAITH UNFEIGNED";
+"Home.Title" = "Louange à la maison";
+"Home.Subtitle" = "Chantez ensemble avec les paroles complètes et les mélodies d'accompagnement.";
+"Home.DialHymn" = "Rechercher des cantiques";
+"Home.SearchHymns" = "Rechercher des cantiques";
+"Home.SingSDAH" = "Chanter le SDA Hymnal";
+"Home.TunesAvailable" = "Mélodies d'accompagnement disponibles";
+"Home.SDAHDescription" = "Écoutez les mélodies et chantez avec les pistes du Seventh-day Adventist Hymnal.";
+"Home.AllHymnals" = "Tous les recueils";
+"Home.BrowseCollection" = "Parcourir la collection →";
+
+/* Search */
+"Search.Mode.Number" = "Numéro";
+"Search.Mode.Text" = "Titre et paroles";
+"Search.AllHymnals" = "Tous les recueils";
+"Search.DialHymnNumber" = "Composer le numéro";
+"Search.MatchingHymns" = "Cantiques correspondants (%lld)";
+"Search.EnterHymnNumberPrompt" = "Saisissez un numéro de cantique";
+"Search.NoHymnsMatchNumber" = "Aucun cantique ne correspond à « %@ »";
+"Search.Placeholder" = "Rechercher par numéro, titre ou paroles...";
+"Search.Searching" = "Recherche...";
+"Search.TypeWordsPrompt" = "Tapez des mots d'un titre ou d'un couplet";
+"Search.NoHymnsFound" = "Aucun cantique trouvé pour « %@ »";
+
+/* Browse */
+"Browse.HymnsCount" = "%lld cantiques • %@";
+
+/* Tune */
+"Tune.Pause" = "Mettre en pause";
+"Tune.Play" = "Jouer la mélodie";
+"Tune.PreparingSoundbank" = "Préparation des sons...";
+"Tune.Ready" = "Mélodie prête";
+"Tune.RemoteHint" = "Appuyez sur Lecture/Pause";
+
+/* Collections */
+"Collections.Worship" = "Collections de louange";
+"Collections.Worship.Desc" = "Listes et cantiques favoris pour le culte familial et l'église.";
+"Collections.Empty.Title" = "Aucune collection";
+"Collections.Empty.Subtitle" = "Créez des collections pour organiser vos cantiques pour le culte familial, le sabbat et les occasions spéciales.";
+"Collections.HymnsCount" = "%lld cantiques";
+"Collections.NoHymns" = "Aucun cantique dans cette collection.";
+"Collections.EmptyCollection.Desc" = "Parcourez les recueils ou utilisez la recherche pour ajouter des cantiques.";
+"Collections.BrowseHymnals" = "Parcourir les recueils";
+"Collections.SingCollection" = "Chanter cette collection";
+"Collections.Create" = "Nouvelle collection";
+"Collections.CreateFirst" = "Créer la première collection";
+"Collections.TitlePrompt" = "Nom de la collection";
+"Collections.AboutPrompt" = "Description (facultatif)";
+"Collections.Delete" = "Supprimer la collection";
+"Collections.DeleteConfirm" = "Voulez-vous vraiment supprimer cette collection ?";
+"Collections.RemoveHymn" = "Retirer";
+
+/* Lyrics */
+"Lyrics.VerseProgress" = "COUPLET %lld SUR %lld";
+"Lyrics.ChorusProgress" = "REFRAIN • %lld SUR %lld";
+"Lyrics.HymnNumberPrefix" = "N° %lld";
+"Lyrics.AddToCollection" = "Ajouter à une collection";
+"Lyrics.InCollection" = "Dans une collection";
+"Lyrics.ControlsHint" = "↑ pour les commandes";
+"Lyrics.HideControlsHint" = "↓ pour masquer";
+"Lyrics.SelectCollections" = "Collections de louange";
+"Lyrics.SelectCollectionsDesc" = "Sélectionnez les collections dans lesquelles inclure ce cantique.";
+
+/* Settings */
+"Settings.Title" = "Réglages";
+"Settings.Version" = "Version %@ (%@)";
+"Settings.Theme" = "Thème d'arrière-plan";
+
+/* Greetings */
+"Home.Greeting.Sabbath" = "Bon sabbat !";
+"Home.Greeting.Morning" = "Bonjour !";
+"Home.Greeting.Afternoon" = "Bon après-midi !";
+"Home.Greeting.Evening" = "Bonsoir !";
+
+/* Recents & Shelves */
+"Home.Recents" = "Récemment consultés";
+"Home.RecentsSubtitle" = "Reprenez là où vous vous êtes arrêté";
+"Home.RecentHymnals" = "Recueils récents";
+"Home.ViewAll" = "Tout afficher";
+"Home.ViewAllHymnal" = "Parcourir tous les cantiques de %@";
+
+/* Hymnals Sheet */
+"Hymnals.RecentHymnals" = "RECUEILS RÉCENTS";
+"Hymnals.AllHymnals" = "TOUS LES RECUEILS";
+"Hymnals.Open" = "Ouvrir";
+"Hymnals.RemoveFromRecents" = "Retirer des récents";
+"Hymnals.AllLanguages" = "Toutes les langues";
+"Hymnals.FilterByLanguage" = "Filtrer par langue";
+"Hymnals.Empty.Title" = "Aucun recueil ne correspond à « %@ »";
+"Hymnals.Empty.Subtitle" = "Vérifiez l'orthographe ou effacez les filtres.";
+
+/* Text Formatting */
+"Typeface" = "Police";
+"Text Size" = "Taille du texte";
+"Alignment" = "Alignement";
+"Text.Selection" = "Sélection";
+
+/* Hymn View & Number Picker */
+"Hymn.Chorus" = "Refrain";
+"Hymn.ShareText" = "Partager les paroles";
+"Hymn.ReportIssue" = "Signaler un problème";
+"Hymn.NoMore" = "Plus de cantiques";
+"Hymn.NotAvailableInBook" = "Le cantique %lld n'est pas disponible dans %@";
+"NumberPicker.Title" = "Aller au cantique";
+"NumberPicker.RangePrompt" = "Saisissez un numéro entre 1 et %lld";
+"Search.Empty.Prompt" = "Recherchez par titre, numéro ou paroles.";
+
+/* Support Banner & Thank You */
+"Support.Banner.1" = "Aidez à garder Christ In Song sans publicité et à couvrir nos frais annuels.";
+"Support.Banner.2" = "Béni par ce recueil sans pub ? Envisagez un petit don pour soutenir son maintien.";
+"Support.Banner.3" = "Soutenez notre mission. Un petit geste aide à couvrir les frais annuels de l'app.";
+"Support.Banner.4" = "Fièrement sans pub. Touchez ici pour soutenir la maintenance continue de l'app.";
+"Support.ThankYou.Title" = "Merci !";
+"Support.ThankYou.Message.Small" = "Votre soutien compte énormément et aide à faire vivre cette application.";
+"Support.ThankYou.Message.Medium" = "Merci de soutenir l'application ! Vous contribuez à la garder gratuite pour tous.";
+"Support.ThankYou.Message.Large" = "Votre générosité fait toute la différence. Merci d'aider cette application à grandir.";
+"Support.ThankYou.Message.XLarge" = "Waouh — merci pour votre soutien incroyable ! Cela aide vraiment à pérenniser l'app.";
+"Support.ThankYou.Message.Default" = "Merci pour votre soutien. Cela compte vraiment beaucoup.";
+
+/* tvOS Settings & Scripture Badges */
+"Settings.Subtitle" = "Personnalisez votre expérience de louange et de lecture";
+"Settings.Tagline" = "« Chantez, apprenez et grandissez dans la foi à travers des cantiques intemporels. »";
+"Settings.MadeWith" = "Fait avec";
+"Settings.ByAuthor" = "par Tinashe Mzondiwa";
+"Settings.Theme.Slate.Title" = "Ardoise de minuit";
+"Settings.Theme.Slate.Desc" = "Lueur subtile bleu marine et ardoise";
+"Settings.Theme.Pine.Title" = "Pin sacré et bronze";
+"Settings.Theme.Pine.Desc" = "Vert sapin apaisant aux reflets bronze";
+"Settings.Theme.Black.Title" = "Noir pur";
+"Settings.Theme.Black.Desc" = "Noir OLED pur pour zéro distraction";
+"Scripture.Badge.Sabbath" = "Sabbat";
+"Scripture.Category.Sabbath" = "Louange du sabbat";
+"Scripture.Category.Praise" = "Verset du jour";
+"Scripture.Category.Morning" = "Dévotion du matin";
+"Scripture.Category.Evening" = "Louange du soir";
+"Scripture.Category.Grace" = "Paroles de grâce";

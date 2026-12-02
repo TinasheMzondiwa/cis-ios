@@ -23,15 +23,15 @@ enum TVScriptureCategory: String, Equatable {
     var badgeTitle: String {
         switch self {
         case .sabbath:
-            return "Sabbath Praise"
+            return NSLocalizedString("Scripture.Category.Sabbath", value: "Sabbath Praise", comment: "")
         case .praise:
-            return "Verse of the Day"
+            return NSLocalizedString("Scripture.Category.Praise", value: "Verse of the Day", comment: "")
         case .morning:
-            return "Morning Devotion"
+            return NSLocalizedString("Scripture.Category.Morning", value: "Morning Devotion", comment: "")
         case .evening:
-            return "Evening Praise"
+            return NSLocalizedString("Scripture.Category.Evening", value: "Evening Praise", comment: "")
         case .grace:
-            return "Words of Grace"
+            return NSLocalizedString("Scripture.Category.Grace", value: "Words of Grace", comment: "")
         }
     }
 }

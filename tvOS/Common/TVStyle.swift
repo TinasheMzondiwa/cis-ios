@@ -50,22 +50,22 @@ enum TVTheme: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .slate:
-            return "Midnight Slate"
+            return NSLocalizedString("Settings.Theme.Slate.Title", comment: "")
         case .pine:
-            return "Sacred Pine & Bronze"
+            return NSLocalizedString("Settings.Theme.Pine.Title", comment: "")
         case .black:
-            return "Pure Black"
+            return NSLocalizedString("Settings.Theme.Black.Title", comment: "")
         }
     }
     
     var subtitle: String {
         switch self {
         case .slate:
-            return "Subtle atmospheric navy and slate glow"
+            return NSLocalizedString("Settings.Theme.Slate.Desc", comment: "")
         case .pine:
-            return "Downtoned evergreen with warm bronze tint"
+            return NSLocalizedString("Settings.Theme.Pine.Desc", comment: "")
         case .black:
-            return "OLED true black for minimal distraction"
+            return NSLocalizedString("Settings.Theme.Black.Desc", comment: "")
         }
     }
 }

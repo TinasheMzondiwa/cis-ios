@@ -36,7 +36,7 @@ struct ChorusUiView: View {
                     .background(colors.secondaryContainer)
                     .clipShape(Circle())
                 
-                Text(refrainLabel ?? "Chorus")
+                Text(refrainLabel ?? NSLocalizedString("Hymn.Chorus", comment: ""))
                     .font(typeface.font(size: fontSize - 2, weight: .semibold))
                     .foregroundColor(colors.onSurfaceVariant)
                 

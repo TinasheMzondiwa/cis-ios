@@ -10,18 +10,18 @@ import SwiftUI
 struct SupportBannerView: View {
     let action: () -> Void
     
-    private let preciseMessages = [
-        "Help keep Christ in Song ad-free and support our annual developer fees.",
-        "Blessed by this ad-free hymnal? Consider a small tip to support maintenance.",
-        "Keep our mission going. Consider a small gift to cover annual app fees.",
-        "Proudly ad-free. Tap here to support the continued maintenance of this app."
+    private let preciseMessageKeys = [
+        "Support.Banner.1",
+        "Support.Banner.2",
+        "Support.Banner.3",
+        "Support.Banner.4"
     ]
     
     // Changes the text subtly based on the day of the year to prevent daily visual stagnation
-    private var timedMessage: String {
+    private var timedMessageKey: LocalizedStringKey {
         let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: Date()) ?? 0
-        let index = dayOfYear % preciseMessages.count
-        return preciseMessages[index]
+        let index = dayOfYear % preciseMessageKeys.count
+        return LocalizedStringKey(preciseMessageKeys[index])
     }
     
     var body: some View {
@@ -40,7 +40,7 @@ struct SupportBannerView: View {
                     .foregroundColor(.teal) // Matches your custom heart icon design
             }
             
-            Text(timedMessage)
+            Text(timedMessageKey)
                 .font(.footnote)
                 .fontWeight(.medium)
                 .foregroundColor(.primary)

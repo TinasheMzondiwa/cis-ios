@@ -1,0 +1,207 @@
+/*
+  Localizable.strings (Portuguese)
+  ChristInSong
+*/
+
+"Collection.Description" = "Descrição (opcional)";
+"Collection.Empty.Prompt" = "Adicione hinos à sua coleção";
+"Collections" = "Coleções";
+"Collections.Add" = "Adicionar à coleção";
+"Collections.Empty.Prompt" = "Crie sua primeira coleção de hinos";
+"Collections.New" = "Nova coleção";
+"Collections.Organise.Prompt" = "Organize suas coleções de hinos aqui";
+
+"Common.App.Name" = "Christ In Song";
+"Common.New" = "NOVO";
+"Common.Save" = "Salvar";
+"Common.Cancel" = "Cancelar";
+"Common.Done" = "Concluir";
+"Common.Title" = "Título";
+
+"Hymnals" = "Hinários";
+"Hymnals.Switch" = "Trocar hinário";
+"Hymns" = "Hinos";
+
+"Info" = "Info";
+"Info.About" = "Sobre";
+"Info.About.Description" = "Se você gosta de usar este aplicativo, considere deixar uma avaliação. Isso ajuda mais do que você imagina.\n\nUm agradecimento especial a todos os irmãos que contribuíram com os hinários incluídos neste aplicativo.";
+"Info.Help" = "Ajuda ou feedback?";
+"Info.Github" = "Github";
+"Info.More" = "Mais";
+"Info.Review" = "Escrever avaliação";
+"Info.Share" = "Compartilhar este app...";
+"Info.Share.Prompt" = "Instale o aplicativo Christ In Song";
+"Info.Twitter" = "Twitter";
+"Info.Threads" = "Threads";
+"Info.Website" = "Site";
+
+"Sort.Number" = "123";
+"Sort.Title" = "ABC";
+
+"Support" = "Apoio";
+"Support.Promo.Title" = "Apoie este app";
+"Support.Promo.Desc" = "Se este aplicativo tem sido útil para você, considere apoiar seu desenvolvimento contínuo.\n\nSua contribuição ajuda a cobrir custos anuais como a assinatura da Apple Developer e garante que o app continue gratuito para todos.";
+"Support.Privacy" = "Política de Privacidade";
+"Support.Promo.Terms" = "Nenhum recurso é bloqueado — seu apoio apenas mantém o app ativo e sempre melhorando.";
+"Support.Terms" = "Termos de Uso";
+
+"Text.Format" = "Formato do texto";
+
+"WhatsNew.Title" = "Novidades";
+"WhatsNew.Desc" = "Uma experiência melhor, feita com carinho.";
+"WhatsNew.Continue" = "Continuar";
+
+/* Navigation */
+"Navigation.Home" = "Início";
+"Navigation.Search" = "Buscar";
+
+/* Common Actions & Labels */
+"Common.Back" = "Voltar";
+"Common.Prev" = "Ant.";
+"Common.Previous" = "Anterior";
+"Common.Next" = "Próximo";
+"Common.Go" = "Ir";
+"Common.Clear" = "Limpar";
+"Common.Tune" = "Melodia";
+"Common.Loading" = "Carregando Christ In Song...";
+"Common.Verse" = "ESTROFE";
+"Common.VerseNumber" = "ESTROFE %lld";
+"Common.Chorus" = "CORO";
+
+/* Home */
+"Home.Brand" = "FAITH UNFEIGNED";
+"Home.Title" = "Adoração em casa";
+"Home.Subtitle" = "Cante louvores em família com letras completas e melodias de acompanhamento.";
+"Home.DialHymn" = "Buscar hinos";
+"Home.SearchHymns" = "Buscar hinos";
+"Home.SingSDAH" = "Cantar SDA Hymnal";
+"Home.TunesAvailable" = "Melodias de acompanhamento disponíveis";
+"Home.SDAHDescription" = "Toque melodias e adore junto com as faixas do Seventh-day Adventist Hymnal.";
+"Home.AllHymnals" = "Todos os hinários";
+"Home.BrowseCollection" = "Ver coleção →";
+
+/* Search */
+"Search.Mode.Number" = "Número";
+"Search.Mode.Text" = "Título e letra";
+"Search.AllHymnals" = "Todos os hinários";
+"Search.DialHymnNumber" = "Digitar número do hino";
+"Search.MatchingHymns" = "Hinos encontrados (%lld)";
+"Search.EnterHymnNumberPrompt" = "Digite o número de um hino";
+"Search.NoHymnsMatchNumber" = "Nenhum hino corresponde a '%@'";
+"Search.Placeholder" = "Buscar por número, título ou letra...";
+"Search.Searching" = "Buscando...";
+"Search.TypeWordsPrompt" = "Digite palavras de um título ou estrofe";
+"Search.NoHymnsFound" = "Nenhum hino encontrado para '%@'";
+
+/* Browse */
+"Browse.HymnsCount" = "%lld hinos • %@";
+
+/* Tune */
+"Tune.Pause" = "Pausar melodia";
+"Tune.Play" = "Tocar melodia";
+"Tune.PreparingSoundbank" = "Preparando sons...";
+"Tune.Ready" = "Melodia pronta";
+"Tune.RemoteHint" = "Pressione Reproduzir/Pausar";
+
+/* Collections */
+"Collections.Worship" = "Coleções de adoração";
+"Collections.Worship.Desc" = "Listas e hinos favoritos para o culto familiar e da igreja.";
+"Collections.Empty.Title" = "Nenhuma coleção ainda";
+"Collections.Empty.Subtitle" = "Crie coleções para organizar hinos para o culto familiar, o sábado e programas especiais.";
+"Collections.HymnsCount" = "%lld hinos";
+"Collections.NoHymns" = "Ainda não há hinos nesta coleção.";
+"Collections.EmptyCollection.Desc" = "Explore os hinários ou use a Busca para adicionar hinos a esta coleção.";
+"Collections.BrowseHymnals" = "Explorar hinários";
+"Collections.SingCollection" = "Cantar esta coleção";
+"Collections.Create" = "Nova coleção";
+"Collections.CreateFirst" = "Criar primeira coleção";
+"Collections.TitlePrompt" = "Nome da coleção";
+"Collections.AboutPrompt" = "Descrição (opcional)";
+"Collections.Delete" = "Excluir coleção";
+"Collections.DeleteConfirm" = "Tem certeza de que deseja excluir esta coleção?";
+"Collections.RemoveHymn" = "Remover";
+
+/* Lyrics */
+"Lyrics.VerseProgress" = "ESTROFE %lld DE %lld";
+"Lyrics.ChorusProgress" = "CORO • %lld DE %lld";
+"Lyrics.HymnNumberPrefix" = "N.º %lld";
+"Lyrics.AddToCollection" = "Adicionar à coleção";
+"Lyrics.InCollection" = "Salvo na coleção";
+"Lyrics.ControlsHint" = "Pressione ↑ para controles";
+"Lyrics.HideControlsHint" = "Pressione ↓ para ocultar";
+"Lyrics.SelectCollections" = "Coleções de adoração";
+"Lyrics.SelectCollectionsDesc" = "Escolha as coleções nas quais deseja incluir este hino.";
+
+/* Settings */
+"Settings.Title" = "Ajustes";
+"Settings.Version" = "Versão %@ (%@)";
+"Settings.Theme" = "Tema de fundo";
+
+/* Greetings */
+"Home.Greeting.Sabbath" = "Feliz sábado!";
+"Home.Greeting.Morning" = "Bom dia!";
+"Home.Greeting.Afternoon" = "Boa tarde!";
+"Home.Greeting.Evening" = "Boa noite!";
+
+/* Recents & Shelves */
+"Home.Recents" = "Vistos recentemente";
+"Home.RecentsSubtitle" = "Continue de onde parou";
+"Home.RecentHymnals" = "Hinários recentes";
+"Home.ViewAll" = "Ver tudo";
+"Home.ViewAllHymnal" = "Ver todos os hinos de %@";
+
+/* Hymnals Sheet */
+"Hymnals.RecentHymnals" = "HINÁRIOS RECENTES";
+"Hymnals.AllHymnals" = "TODOS OS HINÁRIOS";
+"Hymnals.Open" = "Abrir";
+"Hymnals.RemoveFromRecents" = "Remover dos recentes";
+"Hymnals.AllLanguages" = "Todos os idiomas";
+"Hymnals.FilterByLanguage" = "Filtrar por idioma";
+"Hymnals.Empty.Title" = "Nenhum hinário corresponde a '%@'";
+"Hymnals.Empty.Subtitle" = "Verifique a ortografia ou limpe os filtros.";
+
+/* Text Formatting */
+"Typeface" = "Fonte";
+"Text Size" = "Tamanho do texto";
+"Alignment" = "Alinhamento";
+"Text.Selection" = "Seleção";
+
+/* Hymn View & Number Picker */
+"Hymn.Chorus" = "Coro";
+"Hymn.ShareText" = "Compartilhar letra";
+"Hymn.ReportIssue" = "Relatar um problema";
+"Hymn.NoMore" = "Não há mais hinos";
+"Hymn.NotAvailableInBook" = "O hino %lld não está disponível em %@";
+"NumberPicker.Title" = "Ir para o hino";
+"NumberPicker.RangePrompt" = "Digite um número entre 1 e %lld";
+"Search.Empty.Prompt" = "Busque por título, número ou letra.";
+
+/* Support Banner & Thank You */
+"Support.Banner.1" = "Ajude a manter o Christ In Song sem anúncios e a cobrir nossas taxas anuais.";
+"Support.Banner.2" = "Abençoado por este hinário sem anúncios? Considere uma pequena contribuição.";
+"Support.Banner.3" = "Apoie nossa missão. Uma pequena oferta ajuda a cobrir os custos anuais do app.";
+"Support.Banner.4" = "Orgulhosamente sem anúncios. Toque aqui para apoiar a manutenção deste app.";
+"Support.ThankYou.Title" = "Obrigado!";
+"Support.ThankYou.Message.Small" = "Seu apoio significa muito e ajuda a manter este aplicativo funcionando.";
+"Support.ThankYou.Message.Medium" = "Obrigado por apoiar o app! Você ajuda a mantê-lo gratuito para todos.";
+"Support.ThankYou.Message.Large" = "Sua generosidade realmente faz a diferença. Obrigado por ajudar este app a crescer.";
+"Support.ThankYou.Message.XLarge" = "Uau — obrigado pelo seu apoio incrível! Isso realmente ajuda a sustentar o app.";
+"Support.ThankYou.Message.Default" = "Obrigado pelo seu apoio. Isso realmente significa muito.";
+
+/* tvOS Settings & Scripture Badges */
+"Settings.Subtitle" = "Personalize sua experiência de adoração e leitura";
+"Settings.Tagline" = "“Cante, aprenda e cresça na fé por meio de hinos eternos.”";
+"Settings.MadeWith" = "Feito com";
+"Settings.ByAuthor" = "por Tinashe Mzondiwa";
+"Settings.Theme.Slate.Title" = "Ardósia da meia-noite";
+"Settings.Theme.Slate.Desc" = "Sutil brilho azul-marinho e ardósia";
+"Settings.Theme.Pine.Title" = "Pinho sagrado e bronze";
+"Settings.Theme.Pine.Desc" = "Verde-pinho suave com toque quente de bronze";
+"Settings.Theme.Black.Title" = "Preto puro";
+"Settings.Theme.Black.Desc" = "Preto OLED puro para mínima distração";
+"Scripture.Badge.Sabbath" = "Sábado";
+"Scripture.Category.Sabbath" = "Louvor de sábado";
+"Scripture.Category.Praise" = "Versículo do dia";
+"Scripture.Category.Morning" = "Devoção matinal";
+"Scripture.Category.Evening" = "Louvor vespertino";
+"Scripture.Category.Grace" = "Palavras de graça";

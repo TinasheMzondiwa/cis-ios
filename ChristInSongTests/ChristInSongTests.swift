@@ -286,8 +286,67 @@ final class ChristInSongTests: XCTestCase {
         let items = ChangelogParser.getWhatsNewItems(for: Bundle.versionString)
         XCTAssertFalse(items.isEmpty, "Expected changelog.md to contain items for \(Bundle.versionString)")
         let combined = items.map { "\($0.title) \($0.description)" }.joined(separator: " ")
-        XCTAssertTrue(combined.contains("Luganda"))
-        XCTAssertTrue(combined.contains("Silozi"))
+        XCTAssertTrue(combined.contains("Luganda") || combined.contains("luganda"))
+        XCTAssertTrue(combined.contains("Silozi") || combined.contains("silozi"))
+    }
+    
+    func test_localizations_allLanguagesHaveKeyAndFormatParityWithEnglish() throws {
+        let languages = ["fr", "es", "pt"]
+        let enURL = try XCTUnwrap(Bundle.main.url(forResource: "Localizable", withExtension: "strings", subdirectory: nil, localization: "en"))
+        let enDict = try XCTUnwrap(NSDictionary(contentsOf: enURL) as? [String: String])
+        XCTAssertFalse(enDict.isEmpty)
+        
+        let formatRegex = try NSRegularExpression(pattern: "%(?:\\d+\\$)?(?:lld|ld|d|@|f|\\.\\df)")
+        func specifiers(in value: String) -> [String] {
+            let range = NSRange(value.startIndex..<value.endIndex, in: value)
+            return formatRegex.matches(in: value, range: range).compactMap {
+                Range($0.range, in: value).map { String(value[$0]) }
+            }
+        }
+        
+        for lang in languages {
+            let url = try XCTUnwrap(
+                Bundle.main.url(forResource: "Localizable", withExtension: "strings", subdirectory: nil, localization: lang),
+                "Missing Localizable.strings for localization '\(lang)'"
+            )
+            let dict = try XCTUnwrap(NSDictionary(contentsOf: url) as? [String: String])
+            
+            let missingKeys = Set(enDict.keys).subtracting(dict.keys)
+            XCTAssertTrue(missingKeys.isEmpty, "Localization '\(lang)' is missing keys: \(missingKeys.sorted())")
+            
+            for (key, enValue) in enDict {
+                let localizedValue = try XCTUnwrap(dict[key], "Missing value for key '\(key)' in '\(lang)'")
+                XCTAssertFalse(localizedValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "Empty value for key '\(key)' in '\(lang)'")
+                XCTAssertEqual(
+                    specifiers(in: localizedValue),
+                    specifiers(in: enValue),
+                    "Format specifier mismatch for key '\(key)' in '\(lang)'"
+                )
+            }
+        }
+    }
+    
+    func test_localizedChangelogs_parseCurrentVersionItems() throws {
+        for lang in ["en", "fr", "es", "pt"] {
+            let url = try XCTUnwrap(
+                Bundle.main.url(forResource: "changelog", withExtension: "md", subdirectory: nil, localization: lang),
+                "Missing changelog.md for localization '\(lang)'"
+            )
+            let content = try String(contentsOf: url, encoding: .utf8)
+            let items = ChangelogParser.parse(for: Bundle.versionString, from: content)
+            XCTAssertFalse(items.isEmpty, "Expected changelog.md (\(lang)) to contain items for \(Bundle.versionString)")
+        }
+    }
+    
+    func test_localeDefaultBook_selectsMatchingHymnal() {
+        XCTAssertEqual(LocaleDefaultBookResolver.defaultBookKey(preferredLanguages: ["fr-FR"], isTVOS: false), "dg")
+        XCTAssertEqual(LocaleDefaultBookResolver.defaultBookKey(preferredLanguages: ["fr-CA"], isTVOS: true), "dg")
+        XCTAssertEqual(LocaleDefaultBookResolver.defaultBookKey(preferredLanguages: ["es-MX"], isTVOS: false), "es")
+        XCTAssertEqual(LocaleDefaultBookResolver.defaultBookKey(preferredLanguages: ["es-ES"], isTVOS: true), "es")
+        XCTAssertEqual(LocaleDefaultBookResolver.defaultBookKey(preferredLanguages: ["pt-BR"], isTVOS: false), "pt")
+        XCTAssertEqual(LocaleDefaultBookResolver.defaultBookKey(preferredLanguages: ["pt-PT"], isTVOS: true), "pt")
+        XCTAssertEqual(LocaleDefaultBookResolver.defaultBookKey(preferredLanguages: ["en-US"], isTVOS: false), "english")
+        XCTAssertEqual(LocaleDefaultBookResolver.defaultBookKey(preferredLanguages: ["en-US"], isTVOS: true), "sdah")
     }
     
     // MARK: - Private

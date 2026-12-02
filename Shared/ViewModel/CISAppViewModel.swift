@@ -50,11 +50,7 @@ final class CISAppViewModel: ObservableObject {
     func fetchAllBooks() {
         allBooks = store.retrieveAllBooks()
         if !allBooks.isEmpty {
-            #if os(tvOS)
-            let defaultKey = "sdah"
-            #else
-            let defaultKey = String.defaultBook
-            #endif
+            let defaultKey = LocaleDefaultBookResolver.defaultBookKey()
             
             if store.retrieveSelectedBook() == nil {
                 store.setSelectedBook(to: defaultKey)

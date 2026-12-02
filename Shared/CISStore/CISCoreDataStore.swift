@@ -239,7 +239,7 @@ final class CISCoreDataStore: Store {
     }
     
     private func getSelectedBookKey() -> String {
-        defaults.string(forKey: .selectedBook) ?? .defaultBook
+        defaults.string(forKey: .selectedBook) ?? LocaleDefaultBookResolver.defaultBookKey()
     }
     
     func removeHymn(with id: UUID, from collectionID: UUID) {
@@ -288,11 +288,7 @@ extension CISCoreDataStore {
         }
         
         // Prioritize active book so it is ready first
-        #if os(tvOS)
-        let primaryKey = "sdah"
-        #else
-        let primaryKey = defaults.string(forKey: .selectedBook) ?? .defaultBook
-        #endif
+        let primaryKey = defaults.string(forKey: .selectedBook) ?? LocaleDefaultBookResolver.defaultBookKey()
         
         let prioritizedBooks = allBooksFromFile.sorted { book1, book2 in
             if book1.key == primaryKey { return true }
@@ -412,6 +408,34 @@ extension String {
     static let selectedBook = "selectedBook"
     /// Default Selected Book
     static let defaultBook = "english"
+}
+
+enum LocaleDefaultBookResolver {
+    static func defaultBookKey(
+        preferredLanguages: [String] = Locale.preferredLanguages,
+        isTVOS: Bool = {
+            #if os(tvOS)
+            return true
+            #else
+            return false
+            #endif
+        }()
+    ) -> String {
+        if let first = preferredLanguages.first?.lowercased() {
+            let languageCode = first.split(whereSeparator: { $0 == "-" || $0 == "_" }).first.map(String.init) ?? first
+            switch languageCode {
+            case "fr":
+                return "dg"
+            case "es":
+                return "es"
+            case "pt":
+                return "pt"
+            default:
+                break
+            }
+        }
+        return isTVOS ? "sdah" : String.defaultBook
+    }
 }
 
 extension String: @retroactive Error {}

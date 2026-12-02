@@ -52,25 +52,25 @@ struct ContentView: View {
         if (idiom == .phone) {
             if #available(iOS 18.0, *) {
                 TabView(selection: $selection) {
-                    Tab(NavItem.hymns.title, systemImage: NavItem.hymns.icon, value: .hymns) {
+                    Tab(LocalizedStringKey(NavItem.hymns.title), systemImage: NavItem.hymns.icon, value: .hymns) {
                         HymnsView(navigateToSupport: {
                             selection = .support
                         })
                     }
                     
-                    Tab("Search", systemImage: "magnifyingglass", value: .search, role: .search) {
+                    Tab(LocalizedStringKey("Navigation.Search"), systemImage: "magnifyingglass", value: .search, role: .search) {
                         SearchView()
                     }
                     
-                    Tab(NavItem.collections.title, systemImage: NavItem.collections.icon, value: .collections) {
+                    Tab(LocalizedStringKey(NavItem.collections.title), systemImage: NavItem.collections.icon, value: .collections) {
                         CollectionsView()
                     }
                     
-                    Tab(NavItem.support.title, systemImage: NavItem.support.icon, value: .support) {
+                    Tab(LocalizedStringKey(NavItem.support.title), systemImage: NavItem.support.icon, value: .support) {
                         SupportView()
                     }
                     
-                    Tab(NavItem.info.title, systemImage: NavItem.info.icon, value: .info) {
+                    Tab(LocalizedStringKey(NavItem.info.title), systemImage: NavItem.info.icon, value: .info) {
                         InfoView()
                     }
                 }

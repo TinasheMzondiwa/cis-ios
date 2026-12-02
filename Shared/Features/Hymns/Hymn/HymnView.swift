@@ -46,7 +46,7 @@ struct HymnView: View {
         if let newHymn {
             displayedHymn = newHymn
         } else {
-            currState = ("No more Hymns", .warning)
+            currState = (NSLocalizedString("Hymn.NoMore", comment: ""), .warning)
         }
     }
     
@@ -57,7 +57,7 @@ struct HymnView: View {
         } else {
             displayedBook = vm.selectedBook
             // Hymn not found
-            currState = ("Hymn \(displayedHymn.number) is not available in \(book.title)", .warning)
+            currState = (String(format: NSLocalizedString("Hymn.NotAvailableInBook", comment: ""), displayedHymn.number, book.title), .warning)
             showingHUD = true
         }
     }
@@ -147,7 +147,7 @@ struct HymnView: View {
                         vm.toggleCollectionSheetVisibility()
                         AnalyticsManager.shared.logEvent("click_add_hymn_to_collection")
                     }) {
-                        Label("Add to Collection", systemImage: "text.badge.plus")
+                        Label(LocalizedStringKey("Collections.Add"), systemImage: "text.badge.plus")
                     }
                     
                     Button(action: {
@@ -168,7 +168,7 @@ struct HymnView: View {
                         showingShareSheet = true
                         AnalyticsManager.shared.logEvent("click_share_hymn_text")
                     }) {
-                        Label("Share Hymn Text", systemImage: "square.and.arrow.up")
+                        Label(LocalizedStringKey("Hymn.ShareText"), systemImage: "square.and.arrow.up")
                     }
                     
                     Divider()
@@ -177,7 +177,7 @@ struct HymnView: View {
                         HapticsManager.instance.trigger(.buttonPress)
                         UIApplication.shared.open(URL(string: WebLink.userJot.rawValue)!)
                     }) {
-                        Label("Report an Issue", systemImage: "exclamationmark.bubble")
+                        Label(LocalizedStringKey("Hymn.ReportIssue"), systemImage: "exclamationmark.bubble")
                     }
                     
                 } label: {

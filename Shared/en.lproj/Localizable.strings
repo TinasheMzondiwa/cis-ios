@@ -163,5 +163,51 @@
 "Hymnals.Empty.Title" = "No hymnals match '%@'";
 "Hymnals.Empty.Subtitle" = "Try checking the spelling or clearing filters.";
 
+/* Text Formatting */
+"Typeface" = "Typeface";
+"Text Size" = "Text Size";
+"Alignment" = "Alignment";
+"Text.Selection" = "Selection";
+
+/* Hymn View & Number Picker */
+"Hymn.Chorus" = "Chorus";
+"Hymn.ShareText" = "Share Hymn Text";
+"Hymn.ReportIssue" = "Report an Issue";
+"Hymn.NoMore" = "No more Hymns";
+"Hymn.NotAvailableInBook" = "Hymn %lld is not available in %@";
+"NumberPicker.Title" = "Go to Hymn";
+"NumberPicker.RangePrompt" = "Enter a number between 1 and %lld";
+"Search.Empty.Prompt" = "Search by title, number, or lyrics.";
+
+/* Support Banner & Thank You */
+"Support.Banner.1" = "Help keep Christ in Song ad-free and support our annual developer fees.";
+"Support.Banner.2" = "Blessed by this ad-free hymnal? Consider a small tip to support maintenance.";
+"Support.Banner.3" = "Keep our mission going. Consider a small gift to cover annual app fees.";
+"Support.Banner.4" = "Proudly ad-free. Tap here to support the continued maintenance of this app.";
+"Support.ThankYou.Title" = "Thank You!";
+"Support.ThankYou.Message.Small" = "Your support means a lot and helps keep this app running.";
+"Support.ThankYou.Message.Medium" = "Thank you for supporting the app! You're helping keep it free for everyone.";
+"Support.ThankYou.Message.Large" = "Your generosity truly makes a difference. Thank you for helping this app grow.";
+"Support.ThankYou.Message.XLarge" = "Wow — thank you for your incredible support! This really helps sustain the app.";
+"Support.ThankYou.Message.Default" = "Thank you for your support. It truly means a lot.";
+
+/* tvOS Settings & Scripture Badges */
+"Settings.Subtitle" = "Customize your worship and reading experience";
+"Settings.Tagline" = "“Sing, learn, and grow in faith through timeless hymns.”";
+"Settings.MadeWith" = "Made with";
+"Settings.ByAuthor" = "by Tinashe Mzondiwa";
+"Settings.Theme.Slate.Title" = "Midnight Slate";
+"Settings.Theme.Slate.Desc" = "Subtle atmospheric navy and slate glow";
+"Settings.Theme.Pine.Title" = "Sacred Pine & Bronze";
+"Settings.Theme.Pine.Desc" = "Downtoned evergreen with warm bronze tint";
+"Settings.Theme.Black.Title" = "Pure Black";
+"Settings.Theme.Black.Desc" = "OLED true black for minimal distraction";
+"Scripture.Badge.Sabbath" = "Sabbath";
+"Scripture.Category.Sabbath" = "Sabbath Praise";
+"Scripture.Category.Praise" = "Verse of the Day";
+"Scripture.Category.Morning" = "Morning Devotion";
+"Scripture.Category.Evening" = "Evening Praise";
+"Scripture.Category.Grace" = "Words of Grace";
+
 
 

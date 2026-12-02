@@ -26,7 +26,7 @@ struct TVDailyScriptureCard: View {
                 Spacer()
                 
                 if isSabbath {
-                    Text("Sabbath")
+                    Text(LocalizedStringKey("Scripture.Badge.Sabbath"))
                         .font(TVStyle.uiFont(size: 11, weight: .semibold))
                         .foregroundStyle(Color(red: 1.0, green: 0.9, blue: 0.5))
                         .padding(.horizontal, 8)

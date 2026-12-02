@@ -30,7 +30,7 @@ extension StoreHymn {
         let formattedLyrics = lyricsToPrint.map { lyric in
             var sectionText = ""
             if lyric.type == "refrain" {
-                let label = refrainLabel ?? "Chorus"
+                let label = refrainLabel ?? NSLocalizedString("Hymn.Chorus", comment: "")
                 sectionText += "[\(label)]\n"
             } else if let index = lyric.index, index > 0 {
                 sectionText += "\(index)\n"

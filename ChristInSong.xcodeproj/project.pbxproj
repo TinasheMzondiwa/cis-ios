@@ -3408,7 +3408,6 @@
 		08TV00000000000000000115 /* TVScriptureCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVScriptureCatalog.swift; sourceTree = "<group>"; };
 		08TV00000000000000000116 /* TVDailyScriptureCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVDailyScriptureCard.swift; sourceTree = "<group>"; };
 		13556F81BFCCC8E12B408861 /* WhatsNewItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WhatsNewItem.swift; sourceTree = "<group>"; };
-		13A350B58CDD38960B9AA55D /* changelog.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; path = changelog.md; sourceTree = "<group>"; };
 		18412AEF9D7D003FF64B695B /* Pods_macOS.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_macOS.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		1D1A914129BFAC7E003C3260 /* FileLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileLoader.swift; sourceTree = "<group>"; };
 		1D1A914A29BFCA60003C3260 /* v2/config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/config.json; sourceTree = "<group>"; };
@@ -3437,6 +3436,13 @@
 		9D673636BE7235F91036BDDF /* afrikaans.json */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json; name = afrikaans.json; path = v2/afrikaans/afrikaans.json; sourceTree = "<group>"; };
 		A1B2C3D42026120100000001 /* luganda.json */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json; name = luganda.json; path = v2/luganda/luganda.json; sourceTree = "<group>"; };
 		A1B2C3D42026120100000002 /* silozi.json */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json; name = silozi.json; path = v2/silozi/silozi.json; sourceTree = "<group>"; };
+		A1B2C3D42026120200000001 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1B2C3D42026120200000002 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1B2C3D42026120200000003 /* pt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pt; path = pt.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A1B2C3D42026120200000011 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = en; path = en.lproj/changelog.md; sourceTree = "<group>"; };
+		A1B2C3D42026120200000012 /* fr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = fr; path = fr.lproj/changelog.md; sourceTree = "<group>"; };
+		A1B2C3D42026120200000013 /* es */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = es; path = es.lproj/changelog.md; sourceTree = "<group>"; };
+		A1B2C3D42026120200000014 /* pt */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = pt; path = pt.lproj/changelog.md; sourceTree = "<group>"; };
 		A207116B269221C7F79D55EE /* TunePlayerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TunePlayerTests.swift; sourceTree = "<group>"; };
 		B1F48F3EE68CB913F921E0A8 /* Pods-iOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iOS.release.xcconfig"; path = "Target Support Files/Pods-iOS/Pods-iOS.release.xcconfig"; sourceTree = "<group>"; };
 		B8DADCE9E89E74D46C8EB2A9 /* Pods_iOS.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_iOS.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -4957,6 +4963,9 @@
 			knownRegions = (
 				en,
 				Base,
+				fr,
+				es,
+				pt,
 			);
 			mainGroup = 086C93F524BE93BC008AFBE5;
 			packageReferences = (
@@ -7639,8 +7648,22 @@
 			isa = PBXVariantGroup;
 			children = (
 				08C0927825F7440A00845BA1 /* en */,
+				A1B2C3D42026120200000001 /* fr */,
+				A1B2C3D42026120200000002 /* es */,
+				A1B2C3D42026120200000003 /* pt */,
 			);
 			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		13A350B58CDD38960B9AA55D /* changelog.md */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A1B2C3D42026120200000011 /* en */,
+				A1B2C3D42026120200000012 /* fr */,
+				A1B2C3D42026120200000013 /* es */,
+				A1B2C3D42026120200000014 /* pt */,
+			);
+			name = changelog.md;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -7784,7 +7807,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.5.0;
+				MARKETING_VERSION = 3.5.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tinashe.ChristInSong;
 				PRODUCT_NAME = ChristInSong;
 				SDKROOT = iphoneos;
@@ -7813,7 +7836,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.5.0;
+				MARKETING_VERSION = 3.5.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tinashe.ChristInSong;
 				PRODUCT_NAME = ChristInSong;
 				SDKROOT = iphoneos;
@@ -7952,7 +7975,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tinashe.ChristInSong;
 				PRODUCT_NAME = ChristInSong;
 				SDKROOT = appletvos;
@@ -7979,7 +8002,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tinashe.ChristInSong;
 				PRODUCT_NAME = ChristInSong;
 				SDKROOT = appletvos;
