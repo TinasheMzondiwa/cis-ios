@@ -8,40 +8,45 @@
 import SwiftUI
 
 struct HymnInfoUIView: View {
-    
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dsFontDesign) private var fontDesign
+
     @AppStorage("hymnalFontSize") private var fontSize: Double = 22.0
     @AppStorage("hymnalTypeface") private var selectedFontRaw: String = AppTypeface.defaultTypeface.rawValue
-    
+
     let title: String
     let hymnNumber: Int
     let titleEnglish: String?
     let hymnalReferences: String?
     let bookKey: String
     var bookTitle: String? = nil
-    
+
     @EnvironmentObject private var tunePlayer: TunePlayer
-    
+
+    private var colors: HymnColors {
+        HymnColors(scheme: colorScheme)
+    }
+
     var body: some View {
         let typeface = AppTypeface(rawValue: selectedFontRaw) ?? .defaultTypeface
-        
-        VStack(alignment: .center) {
-            VStack {
-                Text(hymnNumber.formatted())
-                Text(title)
+
+        VStack(alignment: .center, spacing: 10) {
+            hymnPill(text: "#\(hymnNumber.formatted())")
+
+            Text(title)
+                .font(typeface.font(size: fontSize + 4, weight: .bold))
+                .foregroundStyle(colors.onBackground)
+
+            if let titleEnglish, !titleEnglish.isEmpty {
+                Text(titleEnglish)
+                    .font(typeface.font(size: fontSize - 2, weight: .medium))
+                    .foregroundStyle(.secondary)
             }
-            .font(typeface.font(size: fontSize + 4, weight: .bold))
-            
-            VStack {
-                if let titleEnglish {
-                    Text(titleEnglish)
-                }
-                
-                if let hymnalReferences {
-                    Text(hymnalReferences)
-                }
+
+            if let hymnalReferences, !hymnalReferences.isEmpty {
+                hymnPill(text: hymnalReferences, systemImage: "book.closed")
+                    .padding(.top, 2)
             }
-            .font(typeface.font(size: fontSize - 2, weight: .medium))
-            .foregroundStyle(.secondary)
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
@@ -54,39 +59,41 @@ struct HymnInfoUIView: View {
             tunePlayer.load(bookKey: bookKey, hymnNumber: hymnNumber, title: title, bookTitle: bookTitle)
         }
     }
+
+    @ViewBuilder
+    private func hymnPill(text: String, systemImage: String? = nil) -> some View {
+        HStack(spacing: 5) {
+            if let systemImage {
+                Image(systemName: systemImage)
+                    .font(.system(size: 11, weight: .bold))
+            }
+
+            Text(text)
+                .font(DS.Typography.footnote(fontDesign, weight: .semibold).monospacedDigit())
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 5)
+        .foregroundStyle(colors.onSurfaceVariant)
+        .background(
+            Capsule()
+                .fill(colors.surfaceVariant)
+        )
+    }
 }
 
 #Preview {
-    Group {
+    VStack(spacing: 24) {
         HymnInfoUIView(
             title: "Letša Phalafala Moleti",
             hymnNumber: 1,
             titleEnglish: "Watchman, Blow The Gospel Trumpet",
-            hymnalReferences: "AH 350 CH 613",
-            bookKey: "sdah"
-        )
-        
-        Divider()
-        
-        HymnInfoUIView(
-            title: "Watchman, Blow The Gospel Trumpet",
-            hymnNumber: 1,
-            titleEnglish: nil,
-            hymnalReferences: nil,
-            bookKey: "christ_in_song"
-        )
-        
-        Divider()
-        
-        HymnInfoUIView(
-            title: "Letša Phalafala Moleti",
-            hymnNumber: 1,
-            titleEnglish: "Watchman, Blow The Gospel Trumpet",
-            hymnalReferences: nil,
+            hymnalReferences: "AH 350 · CH 613",
             bookKey: "sdah"
         )
     }
-    .onAppear {
-        // Load for previews if needed
-    }
+    .padding()
+    .background(HymnColors(scheme: .dark).background)
+    .environmentObject(TunePlayer())
+    .preferredColorScheme(.dark)
 }

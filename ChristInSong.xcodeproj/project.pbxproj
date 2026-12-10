@@ -1644,6 +1644,37 @@
 		08CB341025E2FD2E00609D65 /* Hymn+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08CB340E25E2FD2E00609D65 /* Hymn+CoreDataProperties.swift */; };
 		08CB346625E4C5DE00609D65 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08CB346525E4C5DE00609D65 /* Constants.swift */; };
 		08CB346725E4C5DE00609D65 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08CB346525E4C5DE00609D65 /* Constants.swift */; };
+		08D500000000000000000101 /* DS+Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000001 /* DS+Appearance.swift */; };
+		08D500000000000000000102 /* DS+Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000002 /* DS+Tokens.swift */; };
+		08D500000000000000000103 /* DesignSystemCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000003 /* DesignSystemCatalogView.swift */; };
+		08D500000000000000000104 /* DSCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000004 /* DSCard.swift */; };
+		08D500000000000000000105 /* DSSectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000005 /* DSSectionHeader.swift */; };
+		08D500000000000000000106 /* DSRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000006 /* DSRow.swift */; };
+		08D500000000000000000107 /* DSPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000007 /* DSPill.swift */; };
+		08D500000000000000000108 /* DSSegmentedControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000008 /* DSSegmentedControl.swift */; };
+		08D500000000000000000109 /* DSSelectionTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000009 /* DSSelectionTile.swift */; };
+		08D50000000000000000010A /* DSButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000A /* DSButtons.swift */; };
+		08D50000000000000000010B /* AppearanceSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000B /* AppearanceSheetView.swift */; };
+		08D500000000000000000201 /* DS+Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000001 /* DS+Appearance.swift */; };
+		08D500000000000000000202 /* DS+Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000002 /* DS+Tokens.swift */; };
+		08D500000000000000000203 /* DesignSystemCatalogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000003 /* DesignSystemCatalogView.swift */; };
+		08D500000000000000000204 /* DSCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000004 /* DSCard.swift */; };
+		08D500000000000000000205 /* DSSectionHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000005 /* DSSectionHeader.swift */; };
+		08D500000000000000000206 /* DSRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000006 /* DSRow.swift */; };
+		08D500000000000000000207 /* DSPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000007 /* DSPill.swift */; };
+		08D500000000000000000208 /* DSSegmentedControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000008 /* DSSegmentedControl.swift */; };
+		08D500000000000000000209 /* DSSelectionTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000009 /* DSSelectionTile.swift */; };
+		08D50000000000000000020A /* DSButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000A /* DSButtons.swift */; };
+		08D50000000000000000020B /* AppearanceSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000B /* AppearanceSheetView.swift */; };
+		08D50000000000000000010C /* WorshipTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000C /* WorshipTheme.swift */; };
+		08D50000000000000000020C /* WorshipTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000C /* WorshipTheme.swift */; };
+		08D50000000000000000030C /* WorshipTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000C /* WorshipTheme.swift */; };
+		08D50000000000000000010D /* HymnPresentationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000D /* HymnPresentationView.swift */; };
+		08D50000000000000000020D /* HymnPresentationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000D /* HymnPresentationView.swift */; };
+		08D50000000000000000010E /* PresentationThemeSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000E /* PresentationThemeSheetView.swift */; };
+		08D50000000000000000020E /* PresentationThemeSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000E /* PresentationThemeSheetView.swift */; };
+		08D500000000000000000301 /* DS+Appearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000001 /* DS+Appearance.swift */; };
+		08D500000000000000000302 /* DS+Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000002 /* DS+Tokens.swift */; };
 		08F081EF30B6C8C60003AA4B /* CISiPhone.icon in Resources */ = {isa = PBXBuildFile; fileRef = 08F081EE30B6C8C60003AA4B /* CISiPhone.icon */; };
 		08F081F130B6C8C60003AA4B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 08F081F030B6C8C60003AA4B /* LaunchScreen.storyboard */; };
 		08F0826330B792050003AA4B /* HymnalColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08F0826230B792050003AA4B /* HymnalColors.swift */; };
@@ -3383,6 +3414,20 @@
 		08CB340D25E2FD2E00609D65 /* Hymn+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Hymn+CoreDataClass.swift"; sourceTree = "<group>"; };
 		08CB340E25E2FD2E00609D65 /* Hymn+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Hymn+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		08CB346525E4C5DE00609D65 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		08D500000000000000000001 /* DS+Appearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DS+Appearance.swift"; sourceTree = "<group>"; };
+		08D500000000000000000002 /* DS+Tokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DS+Tokens.swift"; sourceTree = "<group>"; };
+		08D500000000000000000003 /* DesignSystemCatalogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystemCatalogView.swift; sourceTree = "<group>"; };
+		08D500000000000000000004 /* DSCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DSCard.swift; sourceTree = "<group>"; };
+		08D500000000000000000005 /* DSSectionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DSSectionHeader.swift; sourceTree = "<group>"; };
+		08D500000000000000000006 /* DSRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DSRow.swift; sourceTree = "<group>"; };
+		08D500000000000000000007 /* DSPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DSPill.swift; sourceTree = "<group>"; };
+		08D500000000000000000008 /* DSSegmentedControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DSSegmentedControl.swift; sourceTree = "<group>"; };
+		08D500000000000000000009 /* DSSelectionTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DSSelectionTile.swift; sourceTree = "<group>"; };
+		08D50000000000000000000A /* DSButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DSButtons.swift; sourceTree = "<group>"; };
+		08D50000000000000000000B /* AppearanceSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSheetView.swift; sourceTree = "<group>"; };
+		08D50000000000000000000C /* WorshipTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorshipTheme.swift; sourceTree = "<group>"; };
+		08D50000000000000000000D /* HymnPresentationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HymnPresentationView.swift; sourceTree = "<group>"; };
+		08D50000000000000000000E /* PresentationThemeSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresentationThemeSheetView.swift; sourceTree = "<group>"; };
 		08F081EE30B6C8C60003AA4B /* CISiPhone.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = CISiPhone.icon; sourceTree = "<group>"; };
 		08F081F030B6C8C60003AA4B /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		08F0826230B792050003AA4B /* HymnalColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HymnalColors.swift; sourceTree = "<group>"; };
@@ -4281,6 +4326,7 @@
 				087473412986BC0100167974 /* Resources */,
 				08CB33B825E21AA300609D65 /* Common */,
 				08927DB024BEC0160035972C /* Features */,
+				08D5000000000000000000F1 /* DesignSystem */,
 				086C93FB24BE93BC008AFBE5 /* ChristInSongApp.swift */,
 				082ED43C2FB9D7E5001694FF /* ChristInSongAppDelegate.swift */,
 				086C93FC24BE93BC008AFBE5 /* ContentView.swift */,
@@ -4367,12 +4413,22 @@
 			children = (
 				080C11D62FD10AA0008EB3DA /* Helper */,
 				0889FDE52F946FD900FF8B09 /* Options */,
+				08D5000000000000000000F3 /* Presentation */,
 				08927E3F24C3F8230035972C /* HymnView.swift */,
 				0889E7242F8C299D00FF8B09 /* ChorusUiView.swift */,
 				0889E7272F8C2A3D00FF8B09 /* VerseUIView.swift */,
 				088909182F9F913300FF8B09 /* HymnInfoUIView.swift */,
 			);
 			path = Hymn;
+			sourceTree = "<group>";
+		};
+		08D5000000000000000000F3 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				08D50000000000000000000D /* HymnPresentationView.swift */,
+				08D50000000000000000000E /* PresentationThemeSheetView.swift */,
+			);
+			path = Presentation;
 			sourceTree = "<group>";
 		};
 		0889FD242F93FF2100FF8B09 /* Fonts */ = {
@@ -4473,6 +4529,7 @@
 			isa = PBXGroup;
 			children = (
 				08927D9E24BEAB1F0035972C /* InfoView.swift */,
+				08D50000000000000000000B /* AppearanceSheetView.swift */,
 			);
 			path = Info;
 			sourceTree = "<group>";
@@ -4597,6 +4654,32 @@
 				08CB33EB25E22DD200609D65 /* Main.xcdatamodeld */,
 			);
 			path = Data;
+			sourceTree = "<group>";
+		};
+		08D5000000000000000000F1 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				08D500000000000000000001 /* DS+Appearance.swift */,
+				08D500000000000000000002 /* DS+Tokens.swift */,
+				08D50000000000000000000C /* WorshipTheme.swift */,
+				08D500000000000000000003 /* DesignSystemCatalogView.swift */,
+				08D5000000000000000000F2 /* Components */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		08D5000000000000000000F2 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				08D500000000000000000004 /* DSCard.swift */,
+				08D500000000000000000005 /* DSSectionHeader.swift */,
+				08D500000000000000000006 /* DSRow.swift */,
+				08D500000000000000000007 /* DSPill.swift */,
+				08D500000000000000000008 /* DSSegmentedControl.swift */,
+				08D500000000000000000009 /* DSSelectionTile.swift */,
+				08D50000000000000000000A /* DSButtons.swift */,
+			);
+			path = Components;
 			sourceTree = "<group>";
 		};
 		08TV00000000000000000009 /* tvOS */ = {
@@ -7460,6 +7543,20 @@
 				0889FD232F93FDFF00FF8B09 /* SwiftUi+Font.swift in Sources */,
 				0889FDE72F946FE800FF8B09 /* TextSettingsPresentation.swift in Sources */,
 				08927D9F24BEAB1F0035972C /* InfoView.swift in Sources */,
+				08D500000000000000000101 /* DS+Appearance.swift in Sources */,
+				08D500000000000000000102 /* DS+Tokens.swift in Sources */,
+				08D500000000000000000103 /* DesignSystemCatalogView.swift in Sources */,
+				08D500000000000000000104 /* DSCard.swift in Sources */,
+				08D500000000000000000105 /* DSSectionHeader.swift in Sources */,
+				08D500000000000000000106 /* DSRow.swift in Sources */,
+				08D500000000000000000107 /* DSPill.swift in Sources */,
+				08D500000000000000000108 /* DSSegmentedControl.swift in Sources */,
+				08D500000000000000000109 /* DSSelectionTile.swift in Sources */,
+				08D50000000000000000010A /* DSButtons.swift in Sources */,
+				08D50000000000000000010B /* AppearanceSheetView.swift in Sources */,
+				08D50000000000000000010C /* WorshipTheme.swift in Sources */,
+				08D50000000000000000010D /* HymnPresentationView.swift in Sources */,
+				08D50000000000000000010E /* PresentationThemeSheetView.swift in Sources */,
 				0846454F25E79490003AE75A /* FocusTextField.swift in Sources */,
 				08C0927F25F7479000845BA1 /* WebLink.swift in Sources */,
 				1D45302F29BB813100C95AC1 /* CISCoreDataStore.swift in Sources */,
@@ -7525,6 +7622,20 @@
 				08927DA424BEAC240035972C /* HymnalsView.swift in Sources */,
 				0889FE152F94FC7100FF8B09 /* ThankYouView.swift in Sources */,
 				08927DA024BEAB1F0035972C /* InfoView.swift in Sources */,
+				08D500000000000000000201 /* DS+Appearance.swift in Sources */,
+				08D500000000000000000202 /* DS+Tokens.swift in Sources */,
+				08D500000000000000000203 /* DesignSystemCatalogView.swift in Sources */,
+				08D500000000000000000204 /* DSCard.swift in Sources */,
+				08D500000000000000000205 /* DSSectionHeader.swift in Sources */,
+				08D500000000000000000206 /* DSRow.swift in Sources */,
+				08D500000000000000000207 /* DSPill.swift in Sources */,
+				08D500000000000000000208 /* DSSegmentedControl.swift in Sources */,
+				08D500000000000000000209 /* DSSelectionTile.swift in Sources */,
+				08D50000000000000000020A /* DSButtons.swift in Sources */,
+				08D50000000000000000020B /* AppearanceSheetView.swift in Sources */,
+				08D50000000000000000020C /* WorshipTheme.swift in Sources */,
+				08D50000000000000000020D /* HymnPresentationView.swift in Sources */,
+				08D50000000000000000020E /* PresentationThemeSheetView.swift in Sources */,
 				08927EAF24C6A43E0035972C /* ActivityViewController.swift in Sources */,
 				086468EB2FBA3E75003C2B35 /* MarqueeText.swift in Sources */,
 				086468F12FBA51FE003C2B35 /* SearchView.swift in Sources */,
@@ -7579,6 +7690,9 @@
 				08TV0000000000000000030A /* CustomStyles.swift in Sources */,
 				08TV0000000000000000030B /* FileLoader.swift in Sources */,
 				08TV0000000000000000030C /* FontExtensions.swift in Sources */,
+				08D500000000000000000301 /* DS+Appearance.swift in Sources */,
+				08D500000000000000000302 /* DS+Tokens.swift in Sources */,
+				08D50000000000000000030C /* WorshipTheme.swift in Sources */,
 				08TV0000000000000000030D /* HapticsManager.swift in Sources */,
 				08TV0000000000000000030E /* Hymn+CoreDataClass.swift in Sources */,
 				08TV0000000000000000030F /* Hymn+CoreDataProperties.swift in Sources */,
@@ -7807,7 +7921,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.5.1;
+				MARKETING_VERSION = 3.6.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tinashe.ChristInSong;
 				PRODUCT_NAME = ChristInSong;
 				SDKROOT = iphoneos;
@@ -7836,7 +7950,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.5.1;
+				MARKETING_VERSION = 3.6.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tinashe.ChristInSong;
 				PRODUCT_NAME = ChristInSong;
 				SDKROOT = iphoneos;

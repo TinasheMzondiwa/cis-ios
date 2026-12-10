@@ -19,6 +19,8 @@ struct ChristInSongApp: App {
         if CommandLine.arguments.contains("-UITesting") {
             UserDefaults.standard.removeObject(forKey: String.selectedBook)
             UserDefaults.standard.removeObject(forKey: "recentHymnals")
+            UserDefaults.standard.removeObject(forKey: "appThemePreference")
+            UserDefaults.standard.removeObject(forKey: "appUIFontDesign")
             UserDefaults.standard.set(Bundle.versionString, forKey: "lastSeenWhatsNewVersion")
             UserDefaults.standard.set(true, forKey: "hasDismissedSupportBanner")
         }
@@ -29,6 +31,7 @@ struct ChristInSongApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .dsAppearance()
                 .environmentObject(viewModel)
                 .environmentObject(manager)
                 .environmentObject(tunePlayer)

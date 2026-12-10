@@ -150,6 +150,11 @@ final class TunePlayer: ObservableObject {
     // MARK: - Load
 
     func load(bookKey: String, hymnNumber: Int, title: String, bookTitle: String? = nil) {
+        if activeBookKey == bookKey && activeHymnNumber == hymnNumber && hasTrack {
+            activeBookTitle = bookTitle
+            activeTitle = title
+            return
+        }
 
         activeBookKey = bookKey
         activeBookTitle = bookTitle
@@ -312,8 +317,8 @@ final class TunePlayer: ObservableObject {
                 guard self.isPlaying else { return }
                 print("Finished playing")
                 self.isPlaying = false
-                self.currentTime = self.duration
-                self.progress = 1.0
+                self.currentTime = 0
+                self.progress = 0
                 self.midiPlayer?.currentPosition = 0
                 self.stopTimer()
                 self.updateNowPlayingInfo(isPause: true)
@@ -348,7 +353,7 @@ final class TunePlayer: ObservableObject {
     private func startTimer() {
         stopTimer()
 
-        timer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
+        timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 self?.update()
             }
@@ -378,7 +383,8 @@ final class TunePlayer: ObservableObject {
         if t >= duration, duration > 0 {
             isPlaying = false
             stopTimer()
-            progress = 1
+            currentTime = 0
+            progress = 0
             midiPlayer?.currentPosition = 0
             MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
         }

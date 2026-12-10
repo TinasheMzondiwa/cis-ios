@@ -9,43 +9,42 @@ import SwiftUI
 
 struct SearchView: View {
     @EnvironmentObject var vm: CISAppViewModel
+    @Environment(\.dsFontDesign) private var fontDesign
     @State private var filterQuery: String = ""
     @State private var searchTask: Task<Void, Never>? = nil
-    
+
     @State private var allMatches: [StoreBook: [StoreHymn]] = [:]
     @State private var selectedBookKey: String? = nil
-    
-    // Sort books to ensure consistent ordering in the chips
+
     private var matchingBooks: [StoreBook] {
         var books = Array(allMatches.keys)
-        
+
         let trimmedQuery = filterQuery.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmedQuery.isEmpty, let currentBook = vm.selectedBook, !books.contains(where: { $0.key == currentBook.key }) {
             books.append(currentBook)
         }
-        
+
         books.sort(by: { $0.title < $1.title })
-        
-        // Ensure current book is always the first item
+
         if let currentBook = vm.selectedBook, let index = books.firstIndex(where: { $0.key == currentBook.key }) {
             let book = books.remove(at: index)
             books.insert(book, at: 0)
         }
-        
+
         return books
     }
-    
+
     var body: some View {
-#if os(iOS)
+        #if os(iOS)
         NavigationStack {
             content
         }
-#else
+        #else
         content
             .frame(minWidth: 300, idealWidth: 500)
-#endif
+        #endif
     }
-    
+
     private var chipsView: some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
@@ -53,40 +52,43 @@ struct SearchView: View {
                     ForEach(matchingBooks, id: \.key) { book in
                         let count = allMatches[book]?.count ?? 0
                         let isSelected = (selectedBookKey == book.key)
-                        
-                        Button(action: {
+
+                        Button {
                             HapticsManager.instance.trigger(.toggleSwitch)
-                            
-                            withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
                                 selectedBookKey = book.key
                             }
-                        }) {
+                        } label: {
                             HStack(spacing: 6) {
                                 if vm.selectedBook?.key == book.key {
                                     Image(systemName: "checkmark.circle.fill")
                                         .font(.footnote)
                                         .transition(.scale.combined(with: .opacity))
                                 }
-                                
+
                                 Text("\(book.title) (\(count))")
-                                    .font(.system(.subheadline, design: .rounded))
-                                    .fontWeight(isSelected ? .semibold : .medium)
+                                    .font(DS.Typography.subheadline(fontDesign, weight: isSelected ? .semibold : .medium).monospacedDigit())
                             }
-                            .padding(.horizontal, 16)
+                            .padding(.horizontal, 14)
                             .padding(.vertical, 8)
                             .background(
                                 Capsule()
-                                    .fill(isSelected ? Color.accentColor : Color(.secondarySystemBackground))
+                                    .fill(isSelected ? DS.Colors.accent : DS.Colors.card)
                             )
-                            .foregroundColor(isSelected ? .white : .secondary)
+                            .overlay(
+                                Capsule()
+                                    .strokeBorder(isSelected ? .clear : DS.Colors.cardBorder, lineWidth: 1)
+                            )
+                            .foregroundStyle(isSelected ? DS.Colors.onAccent : DS.Colors.textSecondary)
                         }
+                        .buttonStyle(.plain)
                         .id(book.key)
                     }
                 }
-                .padding(.horizontal)
+                .padding(.horizontal, DS.Spacing.lg)
                 .padding(.vertical, 10)
             }
-            // Automatically scroll to the chip when selectedBookKey changes
             .onChange(of: selectedBookKey) { _, newValue in
                 withAnimation(.easeOut(duration: 0.25)) {
                     proxy.scrollTo(newValue, anchor: .center)
@@ -94,7 +96,7 @@ struct SearchView: View {
             }
         }
     }
-    
+
     private var selectedHymns: [StoreHymn] {
         guard let selectedKey = selectedBookKey,
               let book = matchingBooks.first(where: { $0.key == selectedKey }),
@@ -103,7 +105,7 @@ struct SearchView: View {
         }
         return hymns
     }
-    
+
     private var resultsListView: some View {
         Group {
             if selectedHymns.isEmpty {
@@ -112,21 +114,30 @@ struct SearchView: View {
                 Spacer()
             } else {
                 List {
-                    ForEach(selectedHymns, id: \.id) { hymn in
-                        NavigationLink(value: hymn) {
-                            Text("\(hymn.number) - \(hymn.title)")
-                                .headLineStyle()
-                                .lineLimit(1)
+                    Section {
+                        ForEach(selectedHymns, id: \.id) { hymn in
+                            NavigationLink(value: hymn) {
+                                HymnListRow(hymn: hymn)
+                            }
+                            .listRowBackground(DS.Colors.card)
+                            .listRowSeparator(.hidden)
+                            .listRowInsets(EdgeInsets(top: 7, leading: 14, bottom: 7, trailing: 14))
                         }
                     }
                 }
-                .listStyle(.plain)
+                #if os(iOS)
+                .listStyle(.insetGrouped)
+                #endif
+                .dsCanvasBackground()
             }
         }
     }
-    
+
     private var content: some View {
-        Group {
+        ZStack {
+            DS.Colors.canvas
+                .ignoresSafeArea()
+
             if filterQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 ContentUnavailableView(
                     LocalizedStringKey("Home.SearchHymns"),
@@ -136,25 +147,25 @@ struct SearchView: View {
             } else {
                 VStack(spacing: 0) {
                     chipsView
-                    Divider()
                     resultsListView
                 }
             }
         }
         .navigationTitle(LocalizedStringKey("Navigation.Search"))
+        #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        #endif
         .searchable(text: $filterQuery, prompt: Text(LocalizedStringKey("Home.SearchHymns")))
         .resignKeyboardOnDragGesture()
         .onChange(of: filterQuery) { _, query in
             searchTask?.cancel()
             searchTask = Task {
-                // Debounce search slightly to avoid heavy work on every keystroke
-                try? await Task.sleep(nanoseconds: 150_000_000) // 150ms
+                try? await Task.sleep(nanoseconds: 150_000_000)
                 guard !Task.isCancelled else { return }
-                
+
                 let matches = await vm.searchAllBooks(query: query)
                 guard !Task.isCancelled else { return }
-                
+
                 allMatches = matches
                 selectedBookKey = vm.selectedBook?.key ?? matchingBooks.first?.key
             }
@@ -176,8 +187,7 @@ struct SearchView_Previews: PreviewProvider {
     static var previews: some View {
         SearchView()
             .environmentObject(CISAppViewModel.sample)
+            .preferredColorScheme(.dark)
     }
 }
 #endif
-
-

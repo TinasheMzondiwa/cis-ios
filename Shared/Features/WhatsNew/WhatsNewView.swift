@@ -1,115 +1,102 @@
 import SwiftUI
 
 struct WhatsNewView: View {
+    @Environment(\.dsFontDesign) private var fontDesign
+
     @Binding var isPresented: Bool
     var navigateToSupport: () -> Void
-    
+
     let items: [WhatsNewItem]
-    
+
     @State private var isVisible = false
-    
+
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(spacing: 0) {
-                    Image(systemName: "sparkles")
-                        .font(.system(size: 40, weight: .light))
-                        .foregroundColor(.accentColor)
-                        .padding(.top, 40)
-                    
-                    VStack {
+                VStack(spacing: DS.Spacing.xl) {
+                    VStack(spacing: DS.Spacing.sm) {
+                        ZStack {
+                            Circle()
+                                .fill(DS.Colors.accentSoft)
+                                .frame(width: 64, height: 64)
+
+                            Image(systemName: "sparkles")
+                                .font(.system(size: 28, weight: .semibold))
+                                .foregroundStyle(DS.Colors.accent)
+                        }
+                        .padding(.top, DS.Spacing.xxl)
+
                         Text(LocalizedStringKey("WhatsNew.Title"))
-                            .font(.largeTitle)
-                            .bold()
-                            
+                            .font(DS.Typography.screenTitle(fontDesign))
+                            .foregroundStyle(DS.Colors.textPrimary)
+
                         Text(LocalizedStringKey("WhatsNew.Desc"))
-                            .font(.body)
-                            .foregroundStyle(.secondary)
+                            .font(DS.Typography.body(fontDesign))
+                            .foregroundStyle(DS.Colors.textSecondary)
                     }
                     .multilineTextAlignment(.center)
-                    .padding(.top, 4)
-                    .padding(.bottom, 40)
-                    .padding(.horizontal)
-                    .fontDesign(.rounded)
-                    
-                    VStack(alignment: .leading, spacing: 20) {
-                        ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                            HStack(alignment: .top, spacing: 20) {
-                                Image(systemName: item.iconName)
-                                    .font(.system(size: 26))
-                                    .symbolRenderingMode(.hierarchical)
-                                    .foregroundColor(.accentColor)
-                                    .frame(width: 30, height: 30, alignment: .center)
-                                
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(item.title)
-                                        .font(.headline)
-                                    
-                                    Text(item.description)
-                                        .font(.subheadline)
-                                        .foregroundColor(Color.secondary.opacity(0.8))
-                                        .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, DS.Spacing.lg)
+
+                    DSCard(padding: DS.Spacing.md) {
+                        VStack(alignment: .leading, spacing: DS.Spacing.lg) {
+                            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                                HStack(alignment: .top, spacing: 14) {
+                                    DSIconBadge(systemName: item.iconName, style: .tinted())
+
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(item.title)
+                                            .font(DS.Typography.rowTitle(fontDesign, weight: .semibold))
+                                            .foregroundStyle(DS.Colors.textPrimary)
+
+                                        Text(item.description)
+                                            .font(DS.Typography.subheadline(fontDesign))
+                                            .foregroundStyle(DS.Colors.textSecondary)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
                                 }
+                                .opacity(isVisible ? 1 : 0)
+                                .offset(y: isVisible ? 0 : 16)
+                                .animation(
+                                    .easeOut(duration: 0.45).delay(Double(index) * 0.08),
+                                    value: isVisible
+                                )
                             }
-                            .fontDesign(.rounded)
-                            .opacity(isVisible ? 1 : 0)
-                            .offset(y: isVisible ? 0 : 20)
-                            .animation(
-                                .easeOut(duration: 0.5).delay(Double(index) * 0.1),
-                                value: isVisible
-                            )
                         }
                     }
-                    .padding(.horizontal, 24)
-                    .padding(.bottom, 40)
+                    .padding(.horizontal, DS.Spacing.lg)
+                    .padding(.bottom, DS.Spacing.xl)
                     .onAppear {
                         isVisible = true
                     }
                 }
             }
-            
-            VStack(spacing: 0) {
-                Divider()
-                
-                VStack(spacing: 16) {
-                    Button(action: {
-                        isPresented = false
-                    }) {
-                        Text(LocalizedStringKey("WhatsNew.Continue"))
-                            .font(.headline)
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color.accentColor)
-                            .cornerRadius(30)
-                    }
-                    .buttonStyle(PressableButtonStyle())
-                    
-                    Button(action: {
-                        isPresented = false
-                        navigateToSupport()
-                    }) {
-                        Text(LocalizedStringKey("Support.Promo.Title"))
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundColor(.accentColor)
-                    }
+
+            VStack(spacing: DS.Spacing.md) {
+                DSPrimaryButton(title: "WhatsNew.Continue") {
+                    isPresented = false
                 }
-                .padding(24)
-                .padding(.bottom, 8)
-                .fontDesign(.rounded)
+
+                Button {
+                    isPresented = false
+                    navigateToSupport()
+                } label: {
+                    Text(LocalizedStringKey("Support.Promo.Title"))
+                        .font(DS.Typography.subheadline(fontDesign, weight: .semibold))
+                        .foregroundStyle(DS.Colors.accent)
+                }
+                .buttonStyle(.plain)
             }
-            .background(Color(UIColor.systemBackground))
+            .padding(.horizontal, DS.Spacing.lg)
+            .padding(.top, DS.Spacing.md)
+            .padding(.bottom, DS.Spacing.xl)
+            .background(DS.Colors.canvas)
         }
+        .dsCanvasBackground()
+        .dsSheetBackground()
     }
 }
 
-struct PressableButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
-            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
-    }
-}
+typealias PressableButtonStyle = DSPressableButtonStyle
 
 struct WhatsNewView_Previews: PreviewProvider {
     static var previews: some View {
@@ -117,5 +104,6 @@ struct WhatsNewView_Previews: PreviewProvider {
             WhatsNewItem(title: "Redesigned UI", description: "We've updated the look and feel of the app to be more modern and intuitive.", iconName: "sparkles"),
             WhatsNewItem(title: "Support This App", description: "You can now support the development of Christ In Song directly from the new Support tab!", iconName: "heart.fill")
         ])
+        .preferredColorScheme(.dark)
     }
 }

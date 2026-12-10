@@ -10,7 +10,7 @@ import SwiftUI
 
 extension View {
     func navButtonStyle() -> some View {
-        return self.modifier(SfSymbolModifier())
+        self.modifier(SfSymbolModifier())
     }
 }
 
@@ -18,7 +18,8 @@ struct SfSymbolModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .imageScale(.small)
-            .foregroundColor(.primary)
+            .font(.system(size: 15, weight: .semibold))
+            .foregroundStyle(DS.Colors.textPrimary)
             .padding(.all, 10)
     }
 }

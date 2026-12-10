@@ -10,6 +10,7 @@ import SwiftUI
 struct MiniPlayerView: View {
     @EnvironmentObject var tunePlayer: TunePlayer
     @Environment(\.tabViewBottomAccessoryPlacement) var placement
+    @Environment(\.dsFontDesign) private var fontDesign
     
     var body: some View {
         HStack(alignment: .center, spacing: 8) {
@@ -35,14 +36,14 @@ struct MiniPlayerView: View {
                 if let title = tunePlayer.activeTitle {
                     MarqueeText(
                         text: title,
-                        font: .subheadline.weight(.semibold),
+                        font: DS.Typography.subheadline(fontDesign, weight: .semibold),
                         isPlaying: tunePlayer.isPlaying
                     )
                 }
                 if let subtitle = tunePlayer.activeSubtitle {
                     Text(subtitle)
-                        .font(.caption2)
-                        .foregroundColor(.primary)
+                        .font(DS.Typography.footnote(fontDesign))
+                        .foregroundStyle(DS.Colors.textSecondary)
                 }
             }
             

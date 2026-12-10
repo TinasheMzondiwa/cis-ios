@@ -6,161 +6,264 @@
 //
 
 import SwiftUI
+#if canImport(MessageUI)
 import MessageUI
+#endif
+#if os(macOS)
+import AppKit
+#endif
 
 struct InfoView: View {
-    
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dsFontDesign) private var fontDesign
+
+    @AppStorage("appThemePreference") private var themeRaw: String = DSThemePreference.system.rawValue
+
+    @State private var showingAppearanceSheet = false
     @State private var showingShareSheet = false
     @State private var showingEmailSheet = false
+    #if canImport(MessageUI)
     @State var result: Result<MFMailComposeResult, Error>? = nil
-    
+    #endif
+
+    private var currentTheme: DSThemePreference {
+        DSThemePreference(rawValue: themeRaw) ?? .system
+    }
+
     @ViewBuilder
     var body: some View {
-#if os(iOS)
+        #if os(iOS)
         NavigationStack {
             content
                 .navigationTitle(LocalizedStringKey("Info"))
+                .navigationBarTitleDisplayMode(.inline)
         }
-#else
+        #else
         content
             .frame(minWidth: 300, idealWidth: 500)
-#endif
+        #endif
     }
-    
+
     var content: some View {
-        List {
-            
-            AppInfoView()
-                .listRowBackground(Color.clear)
-            
-            Section(header: Text(LocalizedStringKey("Info.About"))) {
-                Button(action: {
-                    HapticsManager.instance.trigger(.light)
-                    UIApplication.shared.open(URL(string: WebLink.appWebsite.rawValue)!)
-                    
-                }, label: {
-                    CustomLineItem(title: "Info.Website")
-                })
-                
-                Button(action: {
-                    HapticsManager.instance.trigger(.light)
-                    UIApplication.shared.open(URL(string: WebLink.github.rawValue)!)
-                    
-                }, label: {
-                    CustomLineItem(title: "Info.Github")
-                })
-                
-                Button(action: {
-                    HapticsManager.instance.trigger(.light)
-                    UIApplication.shared.open(URL(string: WebLink.threads.rawValue)!)
-                }, label: {
-                    CustomLineItem(title: "Info.Threads", title2: WebLink.threadsUsername.rawValue)
-                })
-                
-                Button(action: {
-                    HapticsManager.instance.trigger(.light)
-                    UIApplication.shared.open(URL(string: WebLink.twitter.rawValue)!)
-                }, label: {
-                    CustomLineItem(title: "Info.Twitter", title2: WebLink.twitterUsername.rawValue)
-                })
-            }
-            Section(header: Text(LocalizedStringKey("Info.More"))) {
-                if MFMailComposeViewController.canSendMail() {
-                    Button(action: {
-                        HapticsManager.instance.trigger(.light)
-                        showingEmailSheet.toggle()
-                    }, label: {
-                        CustomLineItem(title: "Info.Help")
-                    })
-                    .sheet(isPresented: $showingEmailSheet) {
-                        MailView(result: self.$result)
+        ScrollView {
+            VStack(alignment: .leading, spacing: DS.Spacing.xl) {
+                // App Identity Card
+                AppInfoView()
+
+                // DISPLAY & APPEARANCE
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    DSSectionHeader(title: "Info.Display", style: .overline)
+
+                    DSCard(padding: 4) {
+                        Button {
+                            HapticsManager.instance.trigger(.light)
+                            showingAppearanceSheet = true
+                        } label: {
+                            DSRow(
+                                title: "Appearance.Title",
+                                systemImage: "paintpalette.fill",
+                                accessory: .value(currentTheme.localizedString)
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
-                
-                Button(action: {
-                    HapticsManager.instance.trigger(.light)
-                    UIApplication.shared.open(URL(string: WebLink.appStore.rawValue)!)
-                }, label: {
-                    CustomLineItem(title: "Info.Review")
-                })
-                Button(action: {
-                    HapticsManager.instance.trigger(.light)
-                    showingShareSheet.toggle()
-                }, label: {
-                    CustomLineItem(title: "Info.Share")
-                })
-                .sheet(isPresented: $showingShareSheet) {
-                    let shareData: [Any] = [NSLocalizedString("Info.Share.Prompt", comment: "Share Prompt"), URL(string: WebLink.appStoreShort.rawValue)!]
-                    ActivityViewController(items: shareData)
+
+                // ABOUT
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    DSSectionHeader(title: "Info.About", style: .overline)
+
+                    DSCard(padding: 4) {
+                        VStack(spacing: 0) {
+                            Button {
+                                HapticsManager.instance.trigger(.light)
+                                openURL(WebLink.appWebsite.rawValue)
+                            } label: {
+                                DSRow(
+                                    title: "Info.Website",
+                                    systemImage: "globe",
+                                    accessory: .chevron
+                                )
+                            }
+                            .buttonStyle(.plain)
+
+                            Button {
+                                HapticsManager.instance.trigger(.light)
+                                openURL(WebLink.github.rawValue)
+                            } label: {
+                                DSRow(
+                                    title: "Info.Github",
+                                    systemImage: "chevron.left.forwardslash.chevron.right",
+                                    accessory: .chevron
+                                )
+                            }
+                            .buttonStyle(.plain)
+
+                            Button {
+                                HapticsManager.instance.trigger(.light)
+                                openURL(WebLink.threads.rawValue)
+                            } label: {
+                                DSRow(
+                                    title: "Info.Threads",
+                                    systemImage: "at",
+                                    accessory: .value(WebLink.threadsUsername.rawValue)
+                                )
+                            }
+                            .buttonStyle(.plain)
+
+                            Button {
+                                HapticsManager.instance.trigger(.light)
+                                openURL(WebLink.twitter.rawValue)
+                            } label: {
+                                DSRow(
+                                    title: "Info.Twitter",
+                                    systemImage: "bubble.left.fill",
+                                    accessory: .value(WebLink.twitterUsername.rawValue)
+                                )
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
                 }
-                
-                Button(action: {
-                    HapticsManager.instance.trigger(.light)
-                    UIApplication.shared.open(URL(string: WebLink.policy.rawValue)!)
-                }, label: {
-                    CustomLineItem(title: "Support.Privacy")
-                })
+
+                // MORE
+                VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                    DSSectionHeader(title: "Info.More", style: .overline)
+
+                    DSCard(padding: 4) {
+                        VStack(spacing: 0) {
+                            #if canImport(MessageUI)
+                            if MFMailComposeViewController.canSendMail() {
+                                Button {
+                                    HapticsManager.instance.trigger(.light)
+                                    showingEmailSheet.toggle()
+                                } label: {
+                                    DSRow(
+                                        title: "Info.Help",
+                                        systemImage: "envelope.fill",
+                                        accessory: .chevron
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                                .sheet(isPresented: $showingEmailSheet) {
+                                    MailView(result: self.$result)
+                                }
+                            }
+                            #endif
+
+                            Button {
+                                HapticsManager.instance.trigger(.light)
+                                openURL(WebLink.appStore.rawValue)
+                            } label: {
+                                DSRow(
+                                    title: "Info.Review",
+                                    systemImage: "star.fill",
+                                    accessory: .chevron
+                                )
+                            }
+                            .buttonStyle(.plain)
+
+                            #if os(iOS)
+                            Button {
+                                HapticsManager.instance.trigger(.light)
+                                showingShareSheet.toggle()
+                            } label: {
+                                DSRow(
+                                    title: "Info.Share",
+                                    systemImage: "square.and.arrow.up.fill",
+                                    accessory: .chevron
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .sheet(isPresented: $showingShareSheet) {
+                                let shareData: [Any] = [
+                                    NSLocalizedString("Info.Share.Prompt", comment: "Share Prompt"),
+                                    URL(string: WebLink.appStoreShort.rawValue)!
+                                ]
+                                ActivityViewController(items: shareData)
+                            }
+                            #endif
+
+                            Button {
+                                HapticsManager.instance.trigger(.light)
+                                openURL(WebLink.policy.rawValue)
+                            } label: {
+                                DSRow(
+                                    title: "Support.Privacy",
+                                    systemImage: "shield.fill",
+                                    accessory: .chevron
+                                )
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+
+                    DSSectionFooter(text: "Info.About.Description")
+                        .padding(.top, 4)
+                }
             }
-            
-            Text(LocalizedStringKey("Info.About.Description"))
-                .multilineTextAlignment(.center)
-                .footNoteStyle()
-                .listRowBackground(Color(.systemGroupedBackground))
+            .padding(.horizontal, sizeClass == .regular ? 44 : DS.Spacing.lg)
+            .padding(.top, DS.Spacing.sm)
+            .padding(.bottom, DS.Spacing.xxl)
+            .frame(maxWidth: 720)
+            .frame(maxWidth: .infinity)
         }
-        .listStyle(InsetGroupedListStyle())
-        .padding(.horizontal, sizeClass == .regular ? 44 : 0)
-        .background(Color(.systemGroupedBackground))
+        .dsCanvasBackground()
+        .sheet(isPresented: $showingAppearanceSheet) {
+            AppearanceSheetView()
+        }
         .task {
             AnalyticsManager.shared.logScreen(name: "InfoView")
         }
+    }
+
+    private func openURL(_ urlString: String) {
+        guard let url = URL(string: urlString) else { return }
+        #if os(iOS)
+        UIApplication.shared.open(url)
+        #elseif os(macOS)
+        NSWorkspace.shared.open(url)
+        #endif
     }
 }
 
 struct InfoView_Previews: PreviewProvider {
     static var previews: some View {
         InfoView()
+            .preferredColorScheme(.dark)
     }
 }
 
 struct AppInfoView: View {
-    var body: some View {
-        VStack(alignment: .center) {
-            Image("logo")
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: 64)
-                .cornerRadius(12)
-            
-            VStack(alignment: .center) {
-                Text(LocalizedStringKey("Common.App.Name"))
-                    .font(.system(.title3, design: .rounded))
-                    .fontWeight(/*@START_MENU_TOKEN@*/.bold/*@END_MENU_TOKEN@*/)
-                Text(Constants.getAppVersion())
-                    .font(.system(.caption2, design: .rounded))
-            }
-        }
-        .frame(maxWidth: .infinity)
-    }
-}
+    @Environment(\.dsFontDesign) private var fontDesign
 
-struct CustomLineItem: View {
-    let title: String
-    var title2: String? = nil
-    
     var body: some View {
-        HStack {
-            Text(LocalizedStringKey(title))
-                .bodyStyle()
-            Spacer()
-            
-            if let title2 = title2 {
-                Text(title2)
-                    .subHeadLineStyle()
+        DSCard(padding: DS.Spacing.md) {
+            HStack(spacing: 14) {
+                Image("logo")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 52, height: 52)
+                    .clipShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 13, style: .continuous)
+                            .strokeBorder(DS.Colors.cardBorder, lineWidth: 1)
+                    )
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(LocalizedStringKey("Common.App.Name"))
+                        .font(DS.Typography.cardTitle(fontDesign))
+                        .foregroundStyle(DS.Colors.textPrimary)
+
+                    Text("Faith Unfeigned")
+                        .font(DS.Typography.footnote(fontDesign))
+                        .foregroundStyle(DS.Colors.textTertiary)
+                }
+
+                Spacer()
+
+                DSPill(text: Constants.getAppVersion(), style: .neutral)
             }
-            
-            SFSymbol.chevronRight
-                .subHeadLineStyle()
         }
     }
 }

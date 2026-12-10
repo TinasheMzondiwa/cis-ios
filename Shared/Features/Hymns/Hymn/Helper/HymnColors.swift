@@ -14,6 +14,8 @@ struct HymnColors {
     var background: Color {
         #if os(tvOS)
         Color.black
+        #elseif os(macOS)
+        Color(nsColor: .windowBackgroundColor)
         #else
         Color(.systemBackground)
         #endif

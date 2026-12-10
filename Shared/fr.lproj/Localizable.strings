@@ -205,3 +205,21 @@
 "Scripture.Category.Morning" = "Dévotion du matin";
 "Scripture.Category.Evening" = "Louange du soir";
 "Scripture.Category.Grace" = "Paroles de grâce";
+
+
+/* Appearance & Display */
+"Info.Display" = "AFFICHAGE";
+"Appearance.Title" = "Apparence";
+"Appearance.Tab.Theme" = "Thème";
+"Appearance.Tab.Font" = "Police";
+"Appearance.Theme.System" = "Système";
+"Appearance.Theme.Light" = "Clair";
+"Appearance.Theme.Dark" = "Sombre";
+"Appearance.Theme.Footer" = "Système suit le réglage Clair ou Sombre de votre appareil.";
+"Appearance.Font.Rounded" = "SF Pro Rounded";
+"Appearance.Font.Standard" = "SF Pro";
+"Appearance.Font.Footer" = "La police utilisée pour les cartes, les titres et la navigation. Les cantiques conservent votre police de lecture.";
+
+/* Presentation Mode */
+"Hymn.Present" = "Présenter";
+"Presentation.BackgroundTheme" = "Thème d'arrière-plan";

@@ -7,10 +7,13 @@
 
 import Foundation
 import SwiftUI
+#if canImport(UIKit)
 import UIKit
+#endif
 
 enum HapticType {
     // Standard UI Interactions
+    case selection
     case buttonPress
     case toggleSwitch
     case gestureEnd
@@ -34,6 +37,10 @@ class HapticsManager {
     func trigger(_ type: HapticType) {
         #if os(iOS)
         switch type {
+        case .selection:
+            let generator = UISelectionFeedbackGenerator()
+            generator.selectionChanged()
+            
         case .buttonPress, .light:
             let generator = UIImpactFeedbackGenerator(style: .light)
             generator.impactOccurred()

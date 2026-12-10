@@ -8,40 +8,37 @@
 import SwiftUI
 
 struct CheckBoxView: View {
-    
-    @Environment(\.colorScheme) var colorScheme
-    
     @Binding var checked: Bool
-    
+
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 10)
-                .trim(from: 0, to: checked ? 1 : 0)
-                .stroke(style: StrokeStyle(lineWidth: 2))
-                .frame(width: 40, height: 40)
-                .foregroundColor(checked ? Color.accentColor : Color(.secondarySystemBackground))
-            
-            RoundedRectangle(cornerRadius: 10)
-                .trim(from: 0, to: 1)
-                .fill(checked ? Color.accentColor : Color(colorScheme == .dark ? .tertiarySystemBackground : .secondarySystemBackground))
-                .frame(width: 30, height: 30)
-            
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(checked ? DS.Colors.accent : DS.Colors.cardElevated)
+                .frame(width: 26, height: 26)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .strokeBorder(checked ? DS.Colors.accent : DS.Colors.cardBorder, lineWidth: 1.5)
+                )
+
             if checked {
-                SFSymbol.checkmark
-                    .foregroundColor(.white)
+                Image(systemName: "checkmark")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(DS.Colors.onAccent)
+                    .transition(.scale.combined(with: .opacity))
             }
         }
-        .animation(checked ? .easeIn(duration: 0.6) : .easeIn, value: 1.0)
+        .animation(.spring(response: 0.25, dampingFraction: 0.78), value: checked)
     }
 }
 
 struct CheckBoxView_Previews: PreviewProvider {
     static var previews: some View {
-        Group {
+        HStack(spacing: 16) {
             CheckBoxView(checked: .constant(true))
-                .previewLayout(.sizeThatFits)
             CheckBoxView(checked: .constant(false))
-                .previewLayout(.sizeThatFits)
         }
+        .padding()
+        .dsCanvasBackground()
+        .preferredColorScheme(.dark)
     }
 }

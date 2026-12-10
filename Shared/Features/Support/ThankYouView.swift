@@ -10,42 +10,40 @@ import SwiftUI
 struct ThankYouView: View {
     let productID: String?
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dsFontDesign) private var fontDesign
 
     var body: some View {
-        VStack(spacing: 24) {
-            
+        VStack(spacing: DS.Spacing.xl) {
             Spacer()
-            
-            // Icon
-            Text("🙏")
-                .font(.system(size: 64))
-            
-            // Title
-            Text(LocalizedStringKey("Support.ThankYou.Title"))
-                .font(.title.bold())
-            
-            // Message
-            Text(messageKey)
-                .font(.body)
-                .multilineTextAlignment(.center)
-                .foregroundColor(.secondary)
-                .padding(.horizontal)
-            
-            // Button
-            Button(LocalizedStringKey("WhatsNew.Continue")) {
+
+            DSCard(padding: DS.Spacing.xl) {
+                VStack(spacing: DS.Spacing.md) {
+                    Text("🙏")
+                        .font(.system(size: 60))
+
+                    Text(LocalizedStringKey("Support.ThankYou.Title"))
+                        .font(DS.Typography.screenTitle(fontDesign))
+                        .foregroundStyle(DS.Colors.textPrimary)
+
+                    Text(messageKey)
+                        .font(DS.Typography.body(fontDesign))
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(DS.Colors.textSecondary)
+                        .lineSpacing(3)
+                }
+                .frame(maxWidth: .infinity)
+            }
+
+            DSPrimaryButton(title: "WhatsNew.Continue") {
                 dismiss()
             }
-            .font(.headline)
-            .frame(maxWidth: .infinity)
-            .padding()
-            .background(Color.accentColor)
-            .foregroundColor(.white)
-            .cornerRadius(14)
-            .padding(.horizontal)
-            
+
             Spacer()
         }
-        .padding()
+        .padding(DS.Spacing.lg)
+        .dsCanvasBackground()
+        .presentationDragIndicator(.visible)
+        .dsSheetBackground()
     }
 
     private var messageKey: LocalizedStringKey {
@@ -66,4 +64,5 @@ struct ThankYouView: View {
 
 #Preview {
     ThankYouView(productID: "tip_xlarge")
+        .preferredColorScheme(.dark)
 }

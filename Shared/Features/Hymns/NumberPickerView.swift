@@ -9,112 +9,130 @@ import SwiftUI
 
 struct NumberPickerView: View {
     @Environment(\.dismiss) private var dismiss
-    
+    @Environment(\.dsFontDesign) private var fontDesign
+
     let maxNumber: Int
+    var availableNumbers: Set<Int>? = nil
     let onSelect: (Int) -> Void
-    
+
     @State private var enteredString: String = ""
-    
+
     private let columns = [
         GridItem(.flexible()),
         GridItem(.flexible()),
         GridItem(.flexible())
     ]
-    
+
     private var isValid: Bool {
-        guard let num = Int(enteredString) else { return false }
-        return num >= 1 && num <= maxNumber
+        guard let num = Int(enteredString), num >= 1 && num <= maxNumber else { return false }
+        if let availableNumbers {
+            return availableNumbers.contains(num)
+        }
+        return true
     }
-    
+
     var body: some View {
-        VStack(spacing: 20) {
-            // Custom Navigation Bar Header
+        VStack(spacing: 18) {
+            // Sheet Header
             ZStack {
                 HStack {
                     Button(LocalizedStringKey("Common.Cancel")) {
                         HapticsManager.instance.trigger(.light)
                         dismiss()
                     }
+                    .font(DS.Typography.subheadline(fontDesign, weight: .medium))
+                    .foregroundStyle(DS.Colors.textSecondary)
+
                     Spacer()
-                    Button(action: {
+
+                    Button {
                         if let num = Int(enteredString), isValid {
                             HapticsManager.instance.trigger(.success)
                             onSelect(num)
                             dismiss()
                         }
-                    }) {
+                    } label: {
                         Text(LocalizedStringKey("Common.Go"))
-                            .padding(.horizontal)
+                            .padding(.horizontal, 14)
                             .padding(.vertical, 4)
-                            .font(.body.bold())
+                            .font(DS.Typography.subheadline(fontDesign, weight: .bold))
                     }
                     .accessibilityIdentifier("go_to_hymn_button")
                     .buttonStyle(.glassProminent)
                     .disabled(!isValid)
                 }
-                
+
                 Text(LocalizedStringKey("NumberPicker.Title"))
-                    .font(.headline)
+                    .font(DS.Typography.cardTitle(fontDesign))
+                    .foregroundStyle(DS.Colors.textPrimary)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 20)
-            
-            // Display the typed number
-            Text(enteredString.isEmpty ? " " : enteredString)
-                .font(.system(size: 40, weight: .semibold, design: .rounded))
-                .frame(height: 50)
-                .foregroundColor(isValid ? .primary : .red)
-            
-            if !enteredString.isEmpty && !isValid {
-                Text(String(format: NSLocalizedString("NumberPicker.RangePrompt", comment: ""), maxNumber))
-                    .font(.caption)
-                    .foregroundColor(.red)
-            } else {
-                Text(" ")
-                    .font(.caption)
+            .padding(.horizontal, DS.Spacing.lg)
+            .padding(.top, 26)
+
+            // Typed Number Display
+            VStack(spacing: 4) {
+                Text(enteredString.isEmpty ? " " : enteredString)
+                    .font(DS.Typography.metric(fontDesign, size: 42))
+                    .frame(height: 50)
+                    .foregroundStyle(isValid || enteredString.isEmpty ? DS.Colors.textPrimary : DS.Colors.danger)
+
+                if !enteredString.isEmpty && !isValid {
+                    Text(String(format: NSLocalizedString("NumberPicker.RangePrompt", comment: ""), maxNumber))
+                        .font(DS.Typography.footnote(fontDesign, weight: .medium))
+                        .foregroundStyle(DS.Colors.danger)
+                } else {
+                    Text(" ")
+                        .font(DS.Typography.footnote(fontDesign))
+                }
             }
-            
-            // Dial pad
-            LazyVGrid(columns: columns, spacing: 15) {
+
+            // Dial Pad
+            LazyVGrid(columns: columns, spacing: 14) {
                 ForEach(1...9, id: \.self) { digit in
                     DialButton(text: "\(digit)") {
                         append(digit: "\(digit)")
-                        HapticsManager.instance.trigger(.light)
                     }
                 }
-                
-                // Bottom row
-                Color.clear // Empty space
-                
+
+                Color.clear
+
                 DialButton(text: "0") {
                     append(digit: "0")
-                    HapticsManager.instance.trigger(.light)
                 }
-                
-                Button(action: {
+
+                Button {
                     if !enteredString.isEmpty {
                         enteredString.removeLast()
                     }
                     HapticsManager.instance.trigger(.heavy)
-                }) {
+                } label: {
                     Image(systemName: "delete.left.fill")
-                        .font(.system(size: 32))
-                        .foregroundColor(.secondary)
+                        .font(.system(size: 24, weight: .semibold))
+                        .foregroundStyle(enteredString.isEmpty ? DS.Colors.textTertiary : DS.Colors.textSecondary)
+                        .frame(width: 74, height: 74)
+                        .background(
+                            Circle()
+                                .fill(DS.Colors.card)
+                        )
+                        .overlay(
+                            Circle()
+                                .strokeBorder(DS.Colors.cardBorder, lineWidth: 1)
+                        )
                 }
-                .padding()
-                .buttonStyle(.glass)
+                .buttonStyle(DSPressableButtonStyle())
                 .disabled(enteredString.isEmpty)
             }
-            .padding(.horizontal, 40)
-            .padding(.bottom, 20)
-            .onChange(of: isValid) { old, new in
+            .padding(.horizontal, 36)
+            .padding(.bottom, DS.Spacing.lg)
+            .onChange(of: isValid) { _, new in
                 if !new, !enteredString.isEmpty {
                     HapticsManager.instance.trigger(.error)
                 }
             }
         }
+        .dsSheetBackground()
     }
-    
+
     private func append(digit: String) {
         if enteredString.count < 3 {
             enteredString.append(digit)
@@ -126,23 +144,31 @@ struct NumberPickerView: View {
 }
 
 struct DialButton: View {
+    @Environment(\.dsFontDesign) private var fontDesign
+
     let text: String
     let action: () -> Void
-    
+
     var body: some View {
-        Button(action: {
-            action()
-        }) {
+        Button(action: action) {
             Text(text)
-                .font(.system(size: 32, weight: .regular))
-                .foregroundColor(.primary)
-                .frame(width: 75, height: 75)
-                .background(Color.secondary.opacity(0.15))
-                .clipShape(Circle())
+                .font(.system(size: 30, weight: .medium, design: fontDesign).monospacedDigit())
+                .foregroundStyle(DS.Colors.textPrimary)
+                .frame(width: 74, height: 74)
+                .background(
+                    Circle()
+                        .fill(DS.Colors.cardElevated)
+                )
+                .overlay(
+                    Circle()
+                        .strokeBorder(DS.Colors.cardBorder, lineWidth: 1)
+                )
         }
+        .buttonStyle(DSPressableButtonStyle())
     }
 }
 
 #Preview {
     NumberPickerView(maxNumber: 300) { _ in }
+        .preferredColorScheme(.dark)
 }

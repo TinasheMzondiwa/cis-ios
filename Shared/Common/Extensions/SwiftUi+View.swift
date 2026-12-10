@@ -41,6 +41,7 @@ struct AdaptiveSheetModifier<SheetContent: View>: ViewModifier {
                     )
                     .presentationDetents([.height(detentHeight)])
                     .presentationDragIndicator(.visible)
+                    .dsSheetBackground()
             }
     }
     

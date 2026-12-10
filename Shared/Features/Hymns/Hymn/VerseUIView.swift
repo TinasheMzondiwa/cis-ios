@@ -8,9 +8,9 @@
 import SwiftUI
 
 struct VerseUIView: View {
-    
     @Environment(\.colorScheme) private var colorScheme
-    
+    @Environment(\.dsFontDesign) private var fontDesign
+
     @AppStorage("hymnalFontSize") private var fontSize: Double = 22.0
     @AppStorage("hymnalTypeface") private var selectedFontRaw: String = AppTypeface.defaultTypeface.rawValue
     @AppStorage("hymnalTextAlignment") private var textAlignment: HymnalTextAlignment = .leading
@@ -18,25 +18,28 @@ struct VerseUIView: View {
     var colors: HymnColors {
         HymnColors(scheme: colorScheme)
     }
-    
+
     let index: Int
     let lines: [String]
 
     @ViewBuilder
-    private func indexBubble(font: Font) -> some View {
+    private func indexBubble() -> some View {
+        let bubbleSize = max(fontSize + 6, 26)
         Text("\(index)")
-            .font(font)
-            .foregroundColor(colors.onSurfaceVariant)
-            .frame(width: fontSize + 6, height: fontSize + 6)
-            .background(colors.surfaceVariant)
-            .clipShape(Circle())
+            .font(.system(size: max(fontSize - 6, 13), weight: .bold, design: fontDesign).monospacedDigit())
+            .foregroundStyle(colors.onSurfaceVariant)
+            .frame(width: bubbleSize, height: bubbleSize)
+            .background(
+                Circle()
+                    .fill(colors.surfaceVariant)
+            )
     }
-    
+
     @ViewBuilder
     private func linesView(font: Font) -> some View {
         Text(lines.joined(separator: "\n"))
             .font(font)
-            .foregroundColor(colors.onBackground)
+            .foregroundStyle(colors.onBackground)
             .lineSpacing(6)
             .multilineTextAlignment(textAlignment.textAlignment)
             .textSelection(.enabled)
@@ -44,32 +47,31 @@ struct VerseUIView: View {
 
     var body: some View {
         let typeface = AppTypeface(rawValue: selectedFontRaw) ?? .defaultTypeface
-        let titleFont = typeface.font(size: fontSize - 4, weight: .bold)
         let bodyFont = typeface.font(size: fontSize, weight: .regular)
-        
+
         Group {
             if textAlignment == .center {
                 VStack(alignment: .center, spacing: 12) {
-                    indexBubble(font: titleFont)
+                    indexBubble()
                     linesView(font: bodyFont)
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
             } else {
-                HStack(alignment: .top) {
+                HStack(alignment: .top, spacing: 12) {
                     if textAlignment == .leading {
-                        indexBubble(font: titleFont)
+                        indexBubble()
                     }
-                    
+
                     linesView(font: bodyFont)
                         .frame(maxWidth: .infinity, alignment: textAlignment.frameAlignment)
-                    
+
                     if textAlignment == .trailing {
-                        indexBubble(font: titleFont)
+                        indexBubble()
                     }
                 }
             }
         }
-        .padding(.top)
+        .padding(.top, 12)
     }
 }
 
@@ -83,6 +85,9 @@ struct VerseUIView: View {
             "And I love that old cross",
             "Where the dearest and best",
             "For a world of lost sinners was slain",
-        ],
-    ).padding()
+        ]
+    )
+    .padding()
+    .background(HymnColors(scheme: .dark).background)
+    .preferredColorScheme(.dark)
 }

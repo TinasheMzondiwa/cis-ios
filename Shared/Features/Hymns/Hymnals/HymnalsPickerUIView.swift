@@ -8,33 +8,36 @@
 import SwiftUI
 
 struct HymnalsPickerUIView: View {
-    
+    @Environment(\.dsFontDesign) private var fontDesign
+
     let book: String
     let books: [StoreBook]
     let onSelect: (StoreBook) -> Void
-    
+
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var isSheetPresented = false
     @State private var isFullScreenPresented = false
     @Namespace private var namespace
-    
+
     var body: some View {
-        Button(action: {
+        Button {
             HapticsManager.instance.trigger(.light)
-            
+
             if horizontalSizeClass == .compact {
                 isFullScreenPresented = true
             } else {
                 isSheetPresented = true
             }
-        }) {
-            HStack(alignment: .center) {
+        } label: {
+            HStack(alignment: .center, spacing: 6) {
                 Text(book)
-                    .foregroundColor(.primary.opacity(1.0))
-                
+                    .font(DS.Typography.subheadline(fontDesign, weight: .semibold))
+                    .foregroundStyle(DS.Colors.textPrimary)
+                    .lineLimit(1)
+
                 Image(systemName: "chevron.compact.right")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(DS.Colors.textTertiary)
             }
         }
         .accessibilityIdentifier("hymnal_picker_button")
@@ -49,9 +52,13 @@ struct HymnalsPickerUIView: View {
                 } dismissAction: {
                     isSheetPresented = false
                 }
-                
-            }.navigationTransition(.zoom(sourceID: "transition-id", in: namespace))
+            }
+            .dsSheetBackground()
+            #if os(iOS)
+            .navigationTransition(.zoom(sourceID: "transition-id", in: namespace))
+            #endif
         }
+        #if os(iOS)
         .fullScreenCover(isPresented: $isFullScreenPresented) {
             NavigationStack {
                 HymnalsView(books: books) { book in
@@ -60,8 +67,11 @@ struct HymnalsPickerUIView: View {
                 } dismissAction: {
                     isFullScreenPresented = false
                 }
-            }.navigationTransition(.zoom(sourceID: "transition-id", in: namespace))
+            }
+            .dsSheetBackground()
+            .navigationTransition(.zoom(sourceID: "transition-id", in: namespace))
         }
+        #endif
     }
 }
 
@@ -69,6 +79,6 @@ struct HymnalsPickerUIView: View {
     HymnalsPickerUIView(
         book: "Christ In Song",
         books: [],
-        onSelect: { book in },
+        onSelect: { _ in }
     )
 }

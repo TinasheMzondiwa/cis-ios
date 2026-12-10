@@ -22,7 +22,8 @@ struct TextSettingsPresentation : ViewModifier {
             }
             .popover(isPresented: isCompact ? .constant(false) : $isPresented) {
                 TextSettingsView()
-                    .frame(width: 350, height: 400)
+                    .frame(width: 350)
+                    .dsSheetBackground()
             }
     }
     

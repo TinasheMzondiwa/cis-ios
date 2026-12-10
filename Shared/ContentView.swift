@@ -135,13 +135,15 @@ struct ContentView: View {
                         Spacer()
                         MiniPlayerView()
                             .frame(maxWidth: 500)
-                            .background(.ultraThinMaterial)
-                            .cornerRadius(12)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 12)
-                                    .stroke(Color.primary.opacity(0.1), lineWidth: 0.5)
+                            .background(
+                                RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
+                                    .fill(DS.Colors.card)
                             )
-                            .shadow(color: Color.black.opacity(0.08), radius: 10, y: 5)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: DS.Radius.card, style: .continuous)
+                                    .strokeBorder(DS.Colors.cardBorder, lineWidth: 1)
+                            )
+                            .shadow(color: Color.black.opacity(0.18), radius: 14, y: 6)
                         Spacer()
                     }
                     .padding(.horizontal)

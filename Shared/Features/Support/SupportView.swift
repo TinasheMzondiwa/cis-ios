@@ -10,42 +10,54 @@ import StoreKit
 import FirebaseAnalytics
 
 struct SupportView: View {
-    
     @EnvironmentObject var manager: StoreManager
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dsFontDesign) private var fontDesign
     @StateObject private var bannerManager = BannerManager.shared
-    
+
     private var navTitle: String = NSLocalizedString("Support.Promo.Title", comment: "Title")
-    
+
     var body: some View {
-#if os(iOS)
+        #if os(iOS)
         NavigationStack {
             content
                 .navigationTitle(navTitle)
+                .navigationBarTitleDisplayMode(.inline)
         }
-#else
+        #else
         content
             .frame(minWidth: 300, idealWidth: 500)
-#endif
+        #endif
     }
-    
+
     var content: some View {
         ScrollView {
-            VStack {
-                Image("SupportImg")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 200, height: 200)
-                
-                Text(LocalizedStringKey("Support.Promo.Desc"))
-                    .bodyStyle()
-                    .multilineTextAlignment(.center)
-                    .padding()
-                    .padding(.horizontal, 32)
-                
+            VStack(spacing: DS.Spacing.xl) {
+                DSCard(padding: DS.Spacing.xl) {
+                    VStack(spacing: DS.Spacing.md) {
+                        Image("SupportImg")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 170, height: 170)
+
+                        DSPill(
+                            text: NSLocalizedString("Support", value: "Support", comment: ""),
+                            systemImage: "heart.fill",
+                            style: .tinted
+                        )
+
+                        Text(LocalizedStringKey("Support.Promo.Desc"))
+                            .font(DS.Typography.subheadline(fontDesign))
+                            .foregroundStyle(DS.Colors.textSecondary)
+                            .multilineTextAlignment(.center)
+                            .lineSpacing(3)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .padding(.horizontal, sizeClass == .regular ? 44 : DS.Spacing.lg)
+
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(alignment: .center, spacing: 20) {
-                        Spacer()
-                        
+                    HStack(alignment: .center, spacing: DS.Spacing.md) {
                         ForEach(manager.productIDs, id: \.self) { product in
                             ProductView(id: product)
                                 .productViewStyle(.regular)
@@ -55,43 +67,37 @@ struct SupportView: View {
                                        case .verified(let transaction) = verificationResult {
                                         manager.lastProductID = transaction.productID
                                         manager.showThankYou = true
-                                        
+
                                         Analytics.logTransaction(transaction)
                                         await transaction.finish()
                                     }
                                 }
-                                .padding()
-                                .background(.background)
-                                .clipShape(RoundedRectangle(cornerRadius: 16))
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 16)
-                                        .strokeBorder(.separator, lineWidth: 1)
-                                )
+                                .tint(DS.Colors.accent)
+                                .dsCardStyle(padding: DS.Spacing.md, radius: DS.Radius.card)
                         }
-                        
-                        Spacer()
-                        
                     }
+                    .padding(.horizontal, sizeClass == .regular ? 44 : DS.Spacing.lg)
                 }
-                .padding([.top, .bottom], 20)
-                
-                Text(LocalizedStringKey("Support.Promo.Terms"))
-                    .footNoteStyle()
-                    .multilineTextAlignment(.center)
-                    .padding()
-                    .padding(.horizontal, 32)
-                
-                HStack(spacing: 16) {
-                    Link(LocalizedStringKey("Support.Terms"), destination: URL(string: WebLink.appleTerms.rawValue)!)
-                    Link(LocalizedStringKey("Support.Privacy"), destination: URL(string: WebLink.policy.rawValue)!)
+
+                VStack(spacing: DS.Spacing.sm) {
+                    DSSectionFooter(text: "Support.Promo.Terms", alignment: .center)
+
+                    HStack(spacing: DS.Spacing.md) {
+                        Link(LocalizedStringKey("Support.Terms"), destination: URL(string: WebLink.appleTerms.rawValue)!)
+                        Text("·")
+                            .foregroundStyle(DS.Colors.textTertiary)
+                        Link(LocalizedStringKey("Support.Privacy"), destination: URL(string: WebLink.policy.rawValue)!)
+                    }
+                    .font(DS.Typography.footnote(fontDesign, weight: .semibold))
+                    .tint(DS.Colors.accent)
                 }
-                .font(.footnote.weight(.medium))
+                .padding(.horizontal, sizeClass == .regular ? 44 : DS.Spacing.lg)
+                .padding(.bottom, 80)
             }
-            
-            Spacer()
-                .frame(height: 100)
-            
+            .padding(.top, DS.Spacing.sm)
+            .frame(maxWidth: .infinity)
         }
+        .dsCanvasBackground()
         .sheet(isPresented: $manager.showThankYou) {
             ThankYouView(productID: manager.lastProductID)
         }
@@ -110,5 +116,6 @@ struct SupportView_Previews: PreviewProvider {
     static var previews: some View {
         SupportView()
             .environmentObject(StoreManager.shared)
+            .preferredColorScheme(.dark)
     }
 }

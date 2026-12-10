@@ -211,3 +211,20 @@
 
 
 
+
+/* Appearance & Display */
+"Info.Display" = "DISPLAY";
+"Appearance.Title" = "Appearance";
+"Appearance.Tab.Theme" = "Theme";
+"Appearance.Tab.Font" = "Font";
+"Appearance.Theme.System" = "System";
+"Appearance.Theme.Light" = "Light";
+"Appearance.Theme.Dark" = "Dark";
+"Appearance.Theme.Footer" = "System follows your device's Light or Dark setting.";
+"Appearance.Font.Rounded" = "SF Pro Rounded";
+"Appearance.Font.Standard" = "SF Pro";
+"Appearance.Font.Footer" = "The typeface used across navigation, cards, headings, and lists. Hymn lyrics keep your chosen reading font.";
+
+/* Presentation Mode */
+"Hymn.Present" = "Present";
+"Presentation.BackgroundTheme" = "Background theme";

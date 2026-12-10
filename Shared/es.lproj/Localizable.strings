@@ -205,3 +205,21 @@
 "Scripture.Category.Morning" = "Devoción matutina";
 "Scripture.Category.Evening" = "Alabanza vespertina";
 "Scripture.Category.Grace" = "Palabras de gracia";
+
+
+/* Appearance & Display */
+"Info.Display" = "PANTALLA";
+"Appearance.Title" = "Apariencia";
+"Appearance.Tab.Theme" = "Tema";
+"Appearance.Tab.Font" = "Tipografía";
+"Appearance.Theme.System" = "Sistema";
+"Appearance.Theme.Light" = "Claro";
+"Appearance.Theme.Dark" = "Oscuro";
+"Appearance.Theme.Footer" = "Sistema sigue el modo Claro u Oscuro de tu dispositivo.";
+"Appearance.Font.Rounded" = "SF Pro Rounded";
+"Appearance.Font.Standard" = "SF Pro";
+"Appearance.Font.Footer" = "La tipografía para tarjetas, encabezados y navegación. Los himnos mantienen tu fuente de lectura.";
+
+/* Presentation Mode */
+"Hymn.Present" = "Presentar";
+"Presentation.BackgroundTheme" = "Tema de fondo";

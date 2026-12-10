@@ -9,17 +9,18 @@ import SwiftUI
 
 struct HymnalsView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
-    
+    @Environment(\.dsFontDesign) private var fontDesign
+
     let books: [StoreBook]
     let action: (StoreBook) -> Void
     let dismissAction: () -> Void
-    
+
     @State private var filterQuery: String = ""
     @State private var selectedLanguage: String? = nil
-    
+
     @AppStorage("recentHymnals") private var recentHymnalsString: String = ""
     @AppStorage("pinnedHymnals") private var legacyPinnedHymnalsString: String = ""
-    
+
     private var recentKeys: [String] {
         if !recentHymnalsString.isEmpty {
             return recentHymnalsString.split(separator: ",").map(String.init)
@@ -36,11 +37,11 @@ struct HymnalsView: View {
         }
         return []
     }
-    
+
     private var availableLanguages: [String] {
         Array(Set(books.map { $0.language })).sorted()
     }
-    
+
     private func recordRecent(key: String) {
         var current = recentKeys
         current.removeAll(where: { $0 == key })
@@ -50,7 +51,7 @@ struct HymnalsView: View {
         }
         recentHymnalsString = current.joined(separator: ",")
     }
-    
+
     private func removeFromRecents(key: String) {
         if let selected = books.first(where: { $0.isSelected }), selected.key == key {
             return
@@ -59,21 +60,20 @@ struct HymnalsView: View {
         current.removeAll(where: { $0 == key })
         recentHymnalsString = current.joined(separator: ",")
     }
-    
+
     private func selectBook(_ book: StoreBook) {
         recordRecent(key: book.key)
         AnalyticsManager.shared.logEvent("switch_hymnal", parameters: ["hymnal": book.key])
         HapticsManager.instance.trigger(.success)
         action(book)
     }
-    
+
     // MARK: - Filtered Hymnals
     private var filteredBooks: [StoreBook] {
         let terms = filterQuery.lowercased().split(separator: " ")
-        
+
         var results: [StoreBook] = books
-        
-        // 1. Search filter
+
         if !terms.isEmpty {
             results = results.filter { book in
                 terms.allSatisfy { term in
@@ -83,15 +83,14 @@ struct HymnalsView: View {
                 }
             }
         }
-        
-        // 2. Language filter
+
         if let selectedLanguage = selectedLanguage {
             results = results.filter { $0.language == selectedLanguage }
         }
-        
+
         return results
     }
-    
+
     // MARK: - Recent Hymnals (Horizontal Shelf)
     private var recentBooks: [StoreBook] {
         var results: [StoreBook] = []
@@ -105,27 +104,19 @@ struct HymnalsView: View {
         }
         return results
     }
-    
+
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    
+                VStack(alignment: .leading, spacing: DS.Spacing.xl) {
                     // SECTION 1: RECENT HYMNALS
                     if !recentBooks.isEmpty && filterQuery.isEmpty {
-                        VStack(alignment: .leading, spacing: 12) {
-                            HStack {
-                                Text(LocalizedStringKey("Hymnals.RecentHymnals"))
-                                    .font(.system(size: 11, weight: .bold))
-                                    .tracking(0.6)
-                                    .foregroundColor(.secondary)
-                                
-                                Spacer()
-                            }
-                            .padding(.horizontal, 20)
-                            
+                        VStack(alignment: .leading, spacing: DS.Spacing.sm) {
+                            DSSectionHeader(title: "Hymnals.RecentHymnals", style: .overline)
+                                .padding(.horizontal, DS.Spacing.lg)
+
                             ScrollView(.horizontal, showsIndicators: false) {
-                                LazyHStack(spacing: 16) {
+                                LazyHStack(spacing: DS.Spacing.md) {
                                     ForEach(recentBooks) { book in
                                         Button {
                                             selectBook(book)
@@ -139,7 +130,7 @@ struct HymnalsView: View {
                                             } label: {
                                                 Label(LocalizedStringKey("Hymnals.Open"), systemImage: "book")
                                             }
-                                            
+
                                             if !book.isSelected {
                                                 Button(role: .destructive) {
                                                     withAnimation(.spring(response: 0.3)) {
@@ -155,51 +146,47 @@ struct HymnalsView: View {
                                         }
                                     }
                                 }
-                                .padding(.horizontal, 20)
+                                .padding(.horizontal, DS.Spacing.lg)
                             }
                         }
                     }
-                    
-                    Spacer()
-                    
+
                     // SECTION 2: ALL HYMNALS
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Text(LocalizedStringKey("Hymnals.AllHymnals"))
-                                .font(.system(size: 11, weight: .bold))
-                                .tracking(0.6)
-                                .foregroundColor(.secondary)
-                            
-                            Spacer()
-                            
-                            Text("\(filteredBooks.count)")
-                                .font(.system(size: 12, weight: .medium))
-                                .foregroundColor(.secondary)
-                        }
-                        .padding(.horizontal, 20)
-                        .padding(.top, 4)
-                        
+                    VStack(alignment: .leading, spacing: DS.Spacing.xs) {
+                        DSSectionHeader(
+                            title: "Hymnals.AllHymnals",
+                            style: .overline,
+                            trailing: "\(filteredBooks.count)"
+                        )
+                        .padding(.horizontal, DS.Spacing.lg)
+
                         if filteredBooks.isEmpty {
                             emptyStateView
+                                .padding(.horizontal, DS.Spacing.lg)
                         } else {
-                            LazyVStack(spacing: 0) {
-                                ForEach(filteredBooks) { book in
-                                    bookRow(book)
+                            DSCard(padding: 6) {
+                                LazyVStack(spacing: 2) {
+                                    ForEach(filteredBooks) { book in
+                                        bookRow(book)
+                                    }
                                 }
                             }
+                            .padding(.horizontal, DS.Spacing.lg)
                         }
                     }
                 }
-                .padding(.top, 8)
-                .padding(.bottom, 24)
+                .padding(.top, DS.Spacing.xs)
+                .padding(.bottom, DS.Spacing.xxl)
             }
+            .dsCanvasBackground()
             .navigationTitle(LocalizedStringKey("Hymnals"))
+            #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
+            #endif
             .searchable(text: $filterQuery)
             .resignKeyboardOnDragGesture()
             .toolbar {
-                // Leading: Dismiss Button
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .cancellationAction) {
                     Button {
                         HapticsManager.instance.trigger(.light)
                         dismissAction()
@@ -207,9 +194,8 @@ struct HymnalsView: View {
                         SFSymbol.close.navButtonStyle()
                     }
                 }
-                
-                // Trailing: Language Filter Menu
-                ToolbarItem(placement: .topBarTrailing) {
+
+                ToolbarItem(placement: .primaryAction) {
                     Menu {
                         Button {
                             selectedLanguage = nil
@@ -221,9 +207,9 @@ struct HymnalsView: View {
                                 }
                             }
                         }
-                        
+
                         Divider()
-                        
+
                         ForEach(availableLanguages, id: \.self) { lang in
                             let count = books.filter { $0.language == lang }.count
                             Button {
@@ -239,7 +225,7 @@ struct HymnalsView: View {
                         }
                     } label: {
                         Image(systemName: selectedLanguage != nil ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
-                            .foregroundColor(selectedLanguage != nil ? .accentColor : .primary)
+                            .foregroundStyle(selectedLanguage != nil ? DS.Colors.accent : DS.Colors.textPrimary)
                     }
                     .accessibilityLabel(Text(LocalizedStringKey("Hymnals.FilterByLanguage")))
                 }
@@ -255,32 +241,40 @@ struct HymnalsView: View {
             }
         }
     }
-    
-    // MARK: - Book Row (All Hymnals List)
+
+    // MARK: - Book Row (All Hymnals Card)
     @ViewBuilder
     private func bookRow(_ book: StoreBook) -> some View {
         Button {
             selectBook(book)
         } label: {
             HStack(spacing: 14) {
-                // Miniature Book Cover
                 HymnalBookCardView(book: book, style: .listThumbnail)
-                
-                // Title and Language
+
                 VStack(alignment: .leading, spacing: 3) {
                     Text(book.title)
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(.primary)
+                        .font(DS.Typography.rowTitle(fontDesign, weight: .semibold))
+                        .foregroundStyle(DS.Colors.textPrimary)
                         .lineLimit(1)
-                    
+
                     Text(book.language)
-                        .font(.system(size: 13))
-                        .foregroundColor(.secondary)
+                        .font(DS.Typography.footnote(fontDesign))
+                        .foregroundStyle(DS.Colors.textSecondary)
                         .lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+
+                if book.isSelected {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(DS.Colors.accent)
+                } else {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(DS.Colors.textTertiary)
+                }
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .contentShape(Rectangle())
         }
@@ -296,25 +290,28 @@ struct HymnalsView: View {
                 .padding(10)
         }
     }
-    
+
     // MARK: - Empty State View
     private var emptyStateView: some View {
-        VStack(spacing: 14) {
-            Image(systemName: "magnifyingglass")
-                .font(.system(size: 38))
-                .foregroundColor(.secondary)
-            
-            Text(String(format: NSLocalizedString("Hymnals.Empty.Title", comment: ""), filterQuery))
-                .font(.headline)
-                .foregroundColor(.primary)
-            
-            Text(LocalizedStringKey("Hymnals.Empty.Subtitle"))
-                .font(.subheadline)
-                .foregroundColor(.secondary)
+        DSCard(padding: DS.Spacing.xl) {
+            VStack(spacing: 12) {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 34, weight: .medium))
+                    .foregroundStyle(DS.Colors.textTertiary)
+
+                Text(String(format: NSLocalizedString("Hymnals.Empty.Title", comment: ""), filterQuery))
+                    .font(DS.Typography.cardTitle(fontDesign))
+                    .foregroundStyle(DS.Colors.textPrimary)
+                    .multilineTextAlignment(.center)
+
+                Text(LocalizedStringKey("Hymnals.Empty.Subtitle"))
+                    .font(DS.Typography.subheadline(fontDesign))
+                    .foregroundStyle(DS.Colors.textSecondary)
+                    .multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity)
         }
-        .padding(32)
-        .frame(maxWidth: .infinity)
-        .padding(.top, 40)
+        .padding(.top, DS.Spacing.lg)
     }
 }
 
@@ -329,7 +326,7 @@ struct HymnalsView: View {
             .init(key: "shona", language: "Shona", title: "Kristu MuNzwiyo")
         ],
         action: { _ in },
-        dismissAction: { }
+        dismissAction: {}
     )
     .preferredColorScheme(.dark)
 }

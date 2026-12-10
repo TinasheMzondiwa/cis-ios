@@ -10,6 +10,7 @@ import SwiftUI
 struct HymnView: View {
     @EnvironmentObject var vm: CISAppViewModel
     @EnvironmentObject var tunePlayer: TunePlayer
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass: UserInterfaceSizeClass?
     
@@ -20,6 +21,22 @@ struct HymnView: View {
     @State private var showingTextSettings = false
     @State private var showingNumberPicker = false
     @State private var showingShareSheet = false
+    @State private var showingPresentation = false
+    
+    private var activeBook: StoreBook? {
+        vm.allBooks.first(where: { $0.key == displayedHymn.book }) ?? displayedBook ?? vm.selectedBook
+    }
+    
+    private var hymnsInDisplayedBook: [StoreHymn] {
+        if vm.selectedBook?.key == displayedHymn.book, !vm.hymnsFromSelectedBook.isEmpty {
+            return vm.hymnsFromSelectedBook
+        }
+        return vm.fetchHymns(from: displayedHymn.book) ?? vm.hymnsFromSelectedBook
+    }
+    
+    private var maxHymnNumberInDisplayedBook: Int {
+        hymnsInDisplayedBook.map(\.number).max() ?? hymnsInDisplayedBook.count
+    }
     
     private var books: [StoreBook] {
         return vm.allBooks.map {
@@ -55,7 +72,7 @@ struct HymnView: View {
             displayedBook = book
             displayedHymn = newHymn
         } else {
-            displayedBook = vm.selectedBook
+            displayedBook = activeBook
             // Hymn not found
             currState = (String(format: NSLocalizedString("Hymn.NotAvailableInBook", comment: ""), displayedHymn.number, book.title), .warning)
             showingHUD = true
@@ -64,9 +81,12 @@ struct HymnView: View {
     
     var body: some View {
         ZStack {
+            HymnColors(scheme: colorScheme).background
+                .ignoresSafeArea()
+
             HymnContainerView(
                 previousHymn: displayedHymn.number > 1 ? displayedHymn.number - 1 : nil,
-                nextHymn: displayedHymn.number < vm.hymnsFromSelectedBook.count ? displayedHymn.number + 1 : nil,
+                nextHymn: displayedHymn.number < maxHymnNumberInDisplayedBook ? displayedHymn.number + 1 : nil,
                 enabled: true,
                 onPreviousHymn: { swipeTo(direction: .backward) },
                 onNextHymn: { swipeTo(direction: .forward) },
@@ -80,7 +100,7 @@ struct HymnView: View {
                             titleEnglish: displayedHymn.titleEnglish,
                             hymnalReferences: displayedHymn.hymnalReferences,
                             bookKey: displayedHymn.book,
-                            bookTitle: vm.allBooks.first(where: { $0.key == displayedHymn.book })?.title ?? vm.selectedBook?.title
+                            bookTitle: activeBook?.title
                         )
                         
                         VStack(alignment: .center, spacing: 20) {
@@ -88,7 +108,7 @@ struct HymnView: View {
                                 if lyric.type == "refrain" {
                                     ChorusUiView(
                                         lines: lyric.lines,
-                                        refrainLabel: vm.selectedBook?.refrainLabel
+                                        refrainLabel: activeBook?.refrainLabel
                                     )
                                 } else {
                                     VerseUIView(
@@ -115,7 +135,7 @@ struct HymnView: View {
             
             ToolbarItem(placement: .principal) {
                 HymnalsPickerUIView(
-                    book: displayedBook?.title ?? defaultTitle(),
+                    book: activeBook?.title ?? defaultTitle(),
                     books: books,
                     onSelect: { book in setSelectedBook(to: book) }
                 )
@@ -132,16 +152,29 @@ struct HymnView: View {
                 .modifier(
                     NumberPickerPresentation(
                         isPresented: $showingNumberPicker,
-                        maxNumber: vm.hymnsFromSelectedBook.count,
+                        maxNumber: maxHymnNumberInDisplayedBook,
+                        availableNumbers: Set(hymnsInDisplayedBook.map(\.number)),
                         onSelect: { selectedNumber in
-                            if let hymn = vm.hymnsFromSelectedBook.first(where: { $0.number == selectedNumber }) {
+                            if let hymn = hymnsInDisplayedBook.first(where: { $0.number == selectedNumber }) {
                                 displayedHymn = hymn
+                                displayedBook = activeBook
                             }
                         }
                     )
                 )
                 
                 Menu {
+                    Button(action: {
+                        HapticsManager.instance.trigger(.buttonPress)
+                        showingPresentation = true
+                        AnalyticsManager.shared.logEvent("click_present_hymn", parameters: ["number": displayedHymn.number])
+                    }) {
+                        Label(LocalizedStringKey("Hymn.Present"), systemImage: "play.rectangle")
+                    }
+                    .accessibilityIdentifier("present_hymn_button")
+                    
+                    Divider()
+                    
                     Button(action: {
                         HapticsManager.instance.trigger(.buttonPress)
                         vm.toggleCollectionSheetVisibility()
@@ -183,6 +216,7 @@ struct HymnView: View {
                 } label: {
                     SFSymbol.ellipsis
                 }
+                .accessibilityIdentifier("hymn_more_menu")
                 .modifier(
                     TextSettingsPresentation(
                         isPresented: $showingTextSettings,
@@ -195,8 +229,18 @@ struct HymnView: View {
             AddToCollectionView(hymn: displayedHymn)
         }
         .sheet(isPresented: $showingShareSheet) {
-            ActivityViewController(items: [displayedHymn.shareText(refrainLabel: vm.selectedBook?.refrainLabel)])
+            ActivityViewController(items: [displayedHymn.shareText(refrainLabel: activeBook?.refrainLabel)])
         }
+        #if os(iOS)
+        .fullScreenCover(isPresented: $showingPresentation) {
+            HymnPresentationView(hymn: $displayedHymn)
+        }
+        #else
+        .sheet(isPresented: $showingPresentation) {
+            HymnPresentationView(hymn: $displayedHymn)
+                .frame(minWidth: 640, minHeight: 520)
+        }
+        #endif
         .hud(state: currState?.state, isPresented: $showingHUD) {
             if let data = currState {
                 Label(

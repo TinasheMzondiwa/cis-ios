@@ -8,34 +8,32 @@
 import SwiftUI
 
 struct EmptyCollectionsView: View {
-    
+    @Environment(\.dsFontDesign) private var fontDesign
+
     let caption: String
-    
+
     var body: some View {
-        VStack {
+        VStack(spacing: DS.Spacing.md) {
             Image("EmptyCollections")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 120, height: 120)
-            
+
             Text(caption)
-                .font(.callout)
+                .font(DS.Typography.subheadline(fontDesign, weight: .medium))
                 .multilineTextAlignment(.center)
-                .foregroundColor(.secondary)
-                .padding([.bottom], 200)
-            
+                .foregroundStyle(DS.Colors.textSecondary)
+                .padding(.bottom, 160)
         }
-        .padding()
+        .padding(DS.Spacing.xl)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 struct EmptyCollectionsView_Previews: PreviewProvider {
     static var previews: some View {
         EmptyCollectionsView(caption: "Create a collection")
-            .previewLayout(.sizeThatFits)
-        
-        EmptyCollectionsView(caption: "Create a collection")
-            .previewLayout(.sizeThatFits)
+            .dsCanvasBackground()
             .preferredColorScheme(.dark)
     }
 }

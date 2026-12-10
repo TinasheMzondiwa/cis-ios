@@ -13,6 +13,8 @@ enum HymnalCardStyle {
 }
 
 struct HymnalBookCardView: View {
+    @Environment(\.dsFontDesign) private var fontDesign
+
     let book: StoreBook
     var style: HymnalCardStyle = .horizontalCard
     
@@ -40,13 +42,13 @@ struct HymnalBookCardView: View {
             
             VStack(alignment: .leading, spacing: 2) {
                 Text(book.title)
-                    .font(.system(size: 14.5, weight: .semibold))
-                    .foregroundColor(.primary)
+                    .font(.system(size: 14.5, weight: .semibold, design: fontDesign))
+                    .foregroundStyle(DS.Colors.textPrimary)
                     .lineLimit(1)
                 
                 Text(book.language)
-                    .font(.system(size: 13))
-                    .foregroundColor(.secondary)
+                    .font(.system(size: 13, weight: .regular, design: fontDesign))
+                    .foregroundStyle(DS.Colors.textSecondary)
                     .lineLimit(1)
             }
             .frame(width: 124, alignment: .leading)

@@ -9,14 +9,15 @@ import SwiftUI
 
 struct AddToCollectionView: View {
     @EnvironmentObject var vm: CISAppViewModel
-    
+    @Environment(\.dsFontDesign) private var fontDesign
+
     let hymn: StoreHymn
-    
+
     @State private var state: ViewState = .add
-    
+
     @State private var collectionTitle: String = ""
     @State private var collectionAbout: String = ""
-    
+
     private func leadingButtonAction() {
         switch state {
         case .add:
@@ -25,13 +26,13 @@ struct AddToCollectionView: View {
             state = .add
         }
     }
-    
+
     private func clearForm() {
         collectionTitle = ""
         collectionAbout = ""
         state = .add
     }
-    
+
     private func trailingButtonAction() {
         switch state {
         case .add:
@@ -43,84 +44,107 @@ struct AddToCollectionView: View {
             }
         }
     }
-    
+
     var body: some View {
         NavigationStack {
             ZStack {
+                DS.Colors.canvas
+                    .ignoresSafeArea()
+
                 switch state {
                 case .create: createContent
                 case .add: addContent
                 }
             }
-            .navigationBarTitle(Text(state.title), displayMode: .inline)
-            .navigationBarItems(
-                leading:
-                    Button(action: {
+            .navigationTitle(Text(state.title))
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button {
                         HapticsManager.instance.trigger(.buttonPress)
-                        
                         withAnimation {
                             leadingButtonAction()
                         }
-                    }, label: {
+                    } label: {
                         state.navigation
                             .navButtonStyle()
-                    }),
-                trailing:
-                    Button(action: {
+                    }
+                }
+
+                ToolbarItem(placement: .confirmationAction) {
+                    Button {
                         HapticsManager.instance.trigger(.buttonPress)
-                        
                         withAnimation {
                             trailingButtonAction()
                         }
-                    }, label: {
+                    } label: {
                         Label(
-                            title: { Text(state.actionTitle) },
+                            title: {
+                                Text(state.actionTitle)
+                                    .font(DS.Typography.subheadline(fontDesign, weight: .semibold))
+                            },
                             icon: { state.actionIcon }
                         )
-                    })
-            )
+                    }
+                }
+            }
         }
+        .presentationDragIndicator(.visible)
+        .dsSheetBackground()
     }
-    
+
     private var addContent: some View {
         VStack {
             if vm.allCollections.isEmpty {
                 EmptyCollectionsView(caption: NSLocalizedString("Collections.Empty.Prompt", comment: "Empty state"))
             } else {
                 List {
-                    ForEach(vm.allCollections, id: \.id) { collection in
-                        let added = collection.hymns?.contains(hymn)
-                        Button {
-                            
-                            if added == true {
-                                HapticsManager.instance.trigger(.success)
-                            } else {
-                                HapticsManager.instance.trigger(.light)
+                    Section {
+                        ForEach(vm.allCollections, id: \.id) { collection in
+                            let added = collection.hymns?.contains(hymn)
+                            Button {
+                                if added == true {
+                                    HapticsManager.instance.trigger(.success)
+                                } else {
+                                    HapticsManager.instance.trigger(.light)
+                                }
+
+                                withAnimation {
+                                    vm.toggle(hymn: hymn, collection: collection)
+                                }
+                            } label: {
+                                CollectionRowView(item: collection, selected: added)
                             }
-                            
-                            withAnimation {
-                                vm.toggle(hymn: hymn, collection: collection)
-                            }
-                        } label: {
-                            CollectionRowView(item: collection, selected: added)
+                            .buttonStyle(.plain)
+                            .listRowBackground(DS.Colors.card)
+                            .listRowSeparator(.hidden)
+                            .listRowInsets(EdgeInsets(top: 6, leading: 14, bottom: 6, trailing: 14))
                         }
                     }
                 }
+                #if os(iOS)
+                .listStyle(.insetGrouped)
+                #endif
+                .dsCanvasBackground()
                 .transition(.moveAndFade)
             }
         }
     }
-    
+
     private var createContent: some View {
-        VStack {
-            VStack(alignment: .leading, spacing: 15) {
+        VStack(alignment: .leading, spacing: DS.Spacing.md) {
+            VStack(alignment: .leading, spacing: DS.Spacing.sm) {
                 FocusTextField(text: $collectionTitle, hint: NSLocalizedString("Common.Title", comment: "hint"))
                 FocusTextField(text: $collectionAbout, hint: NSLocalizedString("Collection.Description", comment: "hint"))
             }
-            .padding()
-            
+            .padding(.horizontal, DS.Spacing.lg)
+            .padding(.top, DS.Spacing.md)
+
             Spacer()
         }
+        .dsCanvasBackground()
         .resignKeyboardOnDragGesture()
         .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .trailing)))
     }
@@ -135,4 +159,3 @@ extension AnyTransition {
         return .asymmetric(insertion: insertion, removal: removal)
     }
 }
-

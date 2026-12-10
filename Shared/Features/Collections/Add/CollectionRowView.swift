@@ -8,43 +8,43 @@
 import SwiftUI
 
 struct CollectionRowView: View {
-    
+    @Environment(\.dsFontDesign) private var fontDesign
+
     let item: StoreCollection
     let selected: Bool?
-    
+
     var body: some View {
-        HStack {
+        HStack(spacing: 12) {
             CheckBoxView(checked: .constant(selected ?? false))
-            
-            VStack(alignment: .leading) {
+
+            VStack(alignment: .leading, spacing: 2) {
                 Text(item.title)
-                    .headLineStyle(selected: selected ?? false)
-                    .lineSpacing(4)
-                if let about = item.about {
+                    .font(DS.Typography.rowTitle(fontDesign, weight: .semibold))
+                    .foregroundStyle(DS.Colors.textPrimary.opacity((selected ?? false) ? 1.0 : 0.85))
+
+                if let about = item.about, !about.isEmpty {
                     Text(about)
-                        .footNoteStyle()
-                        .lineSpacing(4)
+                        .font(DS.Typography.footnote(fontDesign))
+                        .foregroundStyle(DS.Colors.textSecondary)
                         .lineLimit(1)
                 }
             }
-            .padding([.leading], 8)
-            
+
             Spacer()
         }
-        .padding([.top, .bottom], 8)
+        .padding(.vertical, 6)
+        .contentShape(Rectangle())
     }
 }
 
 struct CollectionRowView_Previews: PreviewProvider {
     static var previews: some View {
-        Group {
+        VStack {
             CollectionRowView(item: .init(id: UUID(), title: "Favorite Hymns", dateCreated: .now), selected: true)
-                .previewLayout(.sizeThatFits)
-            CollectionRowView(item: .init(id: UUID(), title: "Sabbath Hymns", dateCreated: .now), selected: false)
-                .previewLayout(.sizeThatFits)
-            CollectionRowView(item: .init(id: UUID(), title: "Favorite Hymns", dateCreated: .now, about: "Some hymns for the Sabbath I love so much Some hymns for the Sabbath I love so much Some hymns for the Sabbath I love so much Some hymns for the Sabbath I love so much"), selected: false)
-                .previewLayout(.sizeThatFits)
-            
+            CollectionRowView(item: .init(id: UUID(), title: "Sabbath Hymns", dateCreated: .now, about: "Hymns for family worship"), selected: false)
         }
+        .padding()
+        .dsCanvasBackground()
+        .preferredColorScheme(.dark)
     }
 }

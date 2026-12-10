@@ -205,3 +205,21 @@
 "Scripture.Category.Morning" = "Devoção matinal";
 "Scripture.Category.Evening" = "Louvor vespertino";
 "Scripture.Category.Grace" = "Palavras de graça";
+
+
+/* Appearance & Display */
+"Info.Display" = "EXIBIÇÃO";
+"Appearance.Title" = "Aparência";
+"Appearance.Tab.Theme" = "Tema";
+"Appearance.Tab.Font" = "Fonte";
+"Appearance.Theme.System" = "Sistema";
+"Appearance.Theme.Light" = "Claro";
+"Appearance.Theme.Dark" = "Escuro";
+"Appearance.Theme.Footer" = "Sistema segue a opção Claro ou Escuro do seu dispositivo.";
+"Appearance.Font.Rounded" = "SF Pro Rounded";
+"Appearance.Font.Standard" = "SF Pro";
+"Appearance.Font.Footer" = "A fonte usada nos cartões, títulos e navegação. Os hinos mantêm a fonte de leitura escolhida.";
+
+/* Presentation Mode */
+"Hymn.Present" = "Apresentar";
+"Presentation.BackgroundTheme" = "Tema de fundo";

@@ -10,39 +10,48 @@ import SwiftUI
 
 extension View {
     func headLineStyle(selected: Bool = true) -> some View {
-        return self.modifier(FontModifier(style: .headline))
-            .foregroundColor(Color.primary.opacity(selected ? 1 : 0.7))
+        self.modifier(FontModifier(style: .headline, weight: .semibold))
+            .foregroundStyle(DS.Colors.textPrimary.opacity(selected ? 1.0 : 0.72))
     }
-    
+
     func subHeadLineStyle() -> some View {
-        return self.modifier(FontModifier(style: .subheadline))
-            .foregroundColor(.secondary)
+        self.modifier(FontModifier(style: .subheadline))
+            .foregroundStyle(DS.Colors.textSecondary)
     }
-    
+
     func footNoteStyle() -> some View {
-        return self.modifier(FontModifier(style: .footnote))
-            .foregroundColor(.secondary)
+        self.modifier(FontModifier(style: .footnote))
+            .foregroundStyle(DS.Colors.textTertiary)
     }
-    
+
     func bodyStyle() -> some View {
-        return self.modifier(FontModifier(style: .body))
-            .foregroundColor(.primary)
+        self.modifier(FontModifier(style: .body))
+            .foregroundStyle(DS.Colors.textPrimary)
     }
-    
+
     func titleStyle() -> some View {
-        return self.modifier(FontModifier(style: .title))
-            .foregroundColor(.primary)
+        self.modifier(FontModifier(style: .title, weight: .bold))
+            .foregroundStyle(DS.Colors.textPrimary)
     }
-    
+
     func title2Style() -> some View {
-        return self.modifier(FontModifier(style: .title2))
+        self.modifier(FontModifier(style: .title2, weight: .bold))
+            .foregroundStyle(DS.Colors.textPrimary)
     }
 }
 
 struct FontModifier: ViewModifier {
+    @Environment(\.dsFontDesign) private var fontDesign
     let style: Font.TextStyle
+    var weight: Font.Weight? = nil
+
     func body(content: Content) -> some View {
-        content
-            .font(.system(style, design: .rounded))
+        if let weight {
+            content
+                .font(.system(style, design: fontDesign, weight: weight))
+        } else {
+            content
+                .font(.system(style, design: fontDesign))
+        }
     }
 }
