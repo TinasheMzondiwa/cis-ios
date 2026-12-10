@@ -1442,6 +1442,8 @@
 		086468EB2FBA3E75003C2B35 /* MarqueeText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086468E92FBA3E75003C2B35 /* MarqueeText.swift */; };
 		086468F02FBA51FE003C2B35 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086468EF2FBA51FE003C2B35 /* SearchView.swift */; };
 		086468F12FBA51FE003C2B35 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086468EF2FBA51FE003C2B35 /* SearchView.swift */; };
+		08D50000000000000000010F /* SearchResultCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000F /* SearchResultCardView.swift */; };
+		08D50000000000000000020F /* SearchResultCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000F /* SearchResultCardView.swift */; };
 		086ACA5A29DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json in Resources */ = {isa = PBXBuildFile; fileRef = 086ACA5929DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json */; };
 		086ACA5B29DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json in Resources */ = {isa = PBXBuildFile; fileRef = 086ACA5929DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json */; };
 		086C942424BE93BD008AFBE5 /* ChristInSongApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086C93FB24BE93BC008AFBE5 /* ChristInSongApp.swift */; };
@@ -3298,6 +3300,7 @@
 		086468E62FBA204A003C2B35 /* MiniPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayerView.swift; sourceTree = "<group>"; };
 		086468E92FBA3E75003C2B35 /* MarqueeText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarqueeText.swift; sourceTree = "<group>"; };
 		086468EF2FBA51FE003C2B35 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		08D50000000000000000000F /* SearchResultCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchResultCardView.swift; sourceTree = "<group>"; };
 		086ACA5929DA6C3B00F9AF45 /* v2/kinyarwanda/kinyarwanda.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = v2/kinyarwanda/kinyarwanda.json; sourceTree = "<group>"; };
 		086C93FB24BE93BC008AFBE5 /* ChristInSongApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristInSongApp.swift; sourceTree = "<group>"; };
 		086C93FC24BE93BC008AFBE5 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -4844,6 +4847,7 @@
 			isa = PBXGroup;
 			children = (
 				086468EF2FBA51FE003C2B35 /* SearchView.swift */,
+				08D50000000000000000000F /* SearchResultCardView.swift */,
 			);
 			name = Search;
 			sourceTree = "<group>";
@@ -7527,6 +7531,7 @@
 				08927D9724BEAAD00035972C /* CollectionsView.swift in Sources */,
 				08927DA324BEAC240035972C /* HymnalsView.swift in Sources */,
 				086468F02FBA51FE003C2B35 /* SearchView.swift in Sources */,
+				08D50000000000000000010F /* SearchResultCardView.swift in Sources */,
 				0889E7252F8C299D00FF8B09 /* ChorusUiView.swift in Sources */,
 				0846454525E7913A003AE75A /* RoundedCorner.swift in Sources */,
 				08AB2E7325E944340086DA32 /* EmptyCollectionsView.swift in Sources */,
@@ -7639,6 +7644,7 @@
 				08927EAF24C6A43E0035972C /* ActivityViewController.swift in Sources */,
 				086468EB2FBA3E75003C2B35 /* MarqueeText.swift in Sources */,
 				086468F12FBA51FE003C2B35 /* SearchView.swift in Sources */,
+				08D50000000000000000020F /* SearchResultCardView.swift in Sources */,
 				08F0826330B792050003AA4B /* HymnalColors.swift in Sources */,
 				086C942524BE93BD008AFBE5 /* ChristInSongApp.swift in Sources */,
 				082E002625FDCFE100E163A8 /* AppDelegate.swift in Sources */,

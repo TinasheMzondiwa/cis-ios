@@ -10,11 +10,16 @@ import SwiftUI
 struct SearchView: View {
     @EnvironmentObject var vm: CISAppViewModel
     @Environment(\.dsFontDesign) private var fontDesign
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var filterQuery: String = ""
     @State private var searchTask: Task<Void, Never>? = nil
 
     @State private var allMatches: [StoreBook: [StoreHymn]] = [:]
     @State private var selectedBookKey: String? = nil
+
+    private var horizontalMargin: CGFloat {
+        horizontalSizeClass == .regular ? 44 : DS.Spacing.lg
+    }
 
     private var matchingBooks: [StoreBook] {
         var books = Array(allMatches.keys)
@@ -86,7 +91,7 @@ struct SearchView: View {
                         .id(book.key)
                     }
                 }
-                .padding(.horizontal, DS.Spacing.lg)
+                .padding(.horizontal, horizontalMargin)
                 .padding(.vertical, 10)
             }
             .onChange(of: selectedBookKey) { _, newValue in
@@ -97,9 +102,13 @@ struct SearchView: View {
         }
     }
 
+    private var selectedMatchBook: StoreBook? {
+        guard let selectedKey = selectedBookKey else { return nil }
+        return matchingBooks.first(where: { $0.key == selectedKey })
+    }
+
     private var selectedHymns: [StoreHymn] {
-        guard let selectedKey = selectedBookKey,
-              let book = matchingBooks.first(where: { $0.key == selectedKey }),
+        guard let book = selectedMatchBook,
               let hymns = allMatches[book] else {
             return []
         }
@@ -113,22 +122,24 @@ struct SearchView: View {
                 ContentUnavailableView.search(text: filterQuery)
                 Spacer()
             } else {
-                List {
-                    Section {
+                ScrollView {
+                    LazyVStack(spacing: 10) {
                         ForEach(selectedHymns, id: \.id) { hymn in
                             NavigationLink(value: hymn) {
-                                HymnListRow(hymn: hymn)
+                                SearchResultCardView(
+                                    hymn: hymn,
+                                    query: filterQuery,
+                                    refrainLabel: selectedMatchBook?.refrainLabel
+                                )
                             }
-                            .listRowBackground(DS.Colors.card)
-                            .listRowSeparator(.hidden)
-                            .listRowInsets(EdgeInsets(top: 7, leading: 14, bottom: 7, trailing: 14))
+                            .buttonStyle(DSPressableButtonStyle())
                         }
                     }
+                    .padding(.horizontal, horizontalMargin)
+                    .padding(.top, 4)
+                    .padding(.bottom, DS.Spacing.xl)
                 }
-                #if os(iOS)
-                .listStyle(.insetGrouped)
-                #endif
-                .dsCanvasBackground()
+                .scrollDismissesKeyboard(.interactively)
             }
         }
     }
@@ -156,7 +167,6 @@ struct SearchView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .searchable(text: $filterQuery, prompt: Text(LocalizedStringKey("Home.SearchHymns")))
-        .resignKeyboardOnDragGesture()
         .onChange(of: filterQuery) { _, query in
             searchTask?.cancel()
             searchTask = Task {
@@ -167,7 +177,12 @@ struct SearchView: View {
                 guard !Task.isCancelled else { return }
 
                 allMatches = matches
-                selectedBookKey = vm.selectedBook?.key ?? matchingBooks.first?.key
+                if let currentKey = selectedBookKey,
+                   matchingBooks.contains(where: { $0.key == currentKey }) {
+                    selectedBookKey = currentKey
+                } else {
+                    selectedBookKey = vm.selectedBook?.key ?? matchingBooks.first?.key
+                }
             }
         }
         .onDisappear {
