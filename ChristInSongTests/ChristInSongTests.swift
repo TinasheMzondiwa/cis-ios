@@ -399,6 +399,131 @@ final class ChristInSongTests: XCTestCase {
         ])
         XCTAssertEqual(verseTwoPreview.sectionLabel, "v. 2")
     }
+
+    @MainActor
+    func test_reviewPromptManager_requiresFiveDistinctHymnsAcrossTwoActiveDays() {
+        let suiteName = "ReviewPromptManagerTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        var currentDate = Date(timeIntervalSince1970: 1_800_000_000)
+        let sut = ReviewPromptManager(
+            defaults: defaults,
+            currentVersion: "3.6.0",
+            isUITesting: false,
+            calendar: Calendar(identifier: .gregorian),
+            logAnalytics: false,
+            now: { currentDate }
+        )
+
+        let repeatedID = UUID()
+        sut.recordHymnOpened(hymnID: repeatedID)
+        sut.recordHymnOpened(hymnID: repeatedID) // consecutive duplicate ignored
+        XCTAssertEqual(sut.hymnsReadCount, 1)
+
+        for _ in 0..<4 {
+            sut.recordHymnOpened(hymnID: UUID())
+        }
+        XCTAssertEqual(sut.hymnsReadCount, 5)
+        XCTAssertEqual(sut.activeDays.count, 1)
+        // Still only 1 active day -> must not prompt
+        XCTAssertFalse(sut.evaluateImmediate(trigger: .hymnReadComplete, isAudioPlaying: false))
+        XCTAssertEqual(sut.requestToken, 0)
+
+        // Advance to next calendar day
+        currentDate.addTimeInterval(24 * 60 * 60)
+        sut.recordActiveDay()
+        XCTAssertEqual(sut.activeDays.count, 2)
+
+        XCTAssertTrue(sut.evaluateImmediate(trigger: .hymnReadComplete, isAudioPlaying: false))
+        XCTAssertEqual(sut.requestToken, 1)
+    }
+
+    @MainActor
+    func test_reviewPromptManager_suppressesWhenAudioPlayingOrUITesting() {
+        let suiteName = "ReviewPromptManagerTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        var currentDate = Date(timeIntervalSince1970: 1_800_000_000)
+        let sut = ReviewPromptManager(
+            defaults: defaults,
+            currentVersion: "3.6.0",
+            isUITesting: false,
+            calendar: Calendar(identifier: .gregorian),
+            logAnalytics: false,
+            now: { currentDate }
+        )
+
+        for _ in 0..<5 {
+            sut.recordHymnOpened(hymnID: UUID())
+        }
+        currentDate.addTimeInterval(24 * 60 * 60)
+        sut.recordActiveDay()
+
+        // Audio playing -> suppressed
+        XCTAssertFalse(sut.evaluateImmediate(trigger: .presentationCompleted, isAudioPlaying: true))
+        XCTAssertEqual(sut.requestToken, 0)
+
+        // UI testing flag -> suppressed
+        let uiTestingSUT = ReviewPromptManager(
+            defaults: defaults,
+            currentVersion: "3.6.0",
+            isUITesting: true,
+            calendar: Calendar(identifier: .gregorian),
+            logAnalytics: false,
+            now: { currentDate }
+        )
+        XCTAssertFalse(uiTestingSUT.evaluateImmediate(trigger: .addedToCollection, isAudioPlaying: false))
+        XCTAssertEqual(uiTestingSUT.requestToken, 0)
+    }
+
+    @MainActor
+    func test_reviewPromptManager_enforcesOncePerVersionAndNinetyDayCooldown() {
+        let suiteName = "ReviewPromptManagerTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        var currentDate = Date(timeIntervalSince1970: 1_800_000_000)
+        let sutV360 = ReviewPromptManager(
+            defaults: defaults,
+            currentVersion: "3.6.0",
+            isUITesting: false,
+            calendar: Calendar(identifier: .gregorian),
+            logAnalytics: false,
+            now: { currentDate }
+        )
+
+        for _ in 0..<5 {
+            sutV360.recordHymnOpened(hymnID: UUID())
+        }
+        currentDate.addTimeInterval(24 * 60 * 60)
+        sutV360.recordActiveDay()
+
+        XCTAssertTrue(sutV360.evaluateImmediate(trigger: .addedToCollection, isAudioPlaying: false))
+        // Second attempt on same version (even 100 days later) -> suppressed
+        currentDate.addTimeInterval(100 * 24 * 60 * 60)
+        XCTAssertFalse(sutV360.evaluateImmediate(trigger: .hymnReadComplete, isAudioPlaying: false))
+
+        // Reset timestamp to 30 days ago and upgrade to 3.7.0 -> suppressed by 90-day cooldown
+        let promptTime = currentDate
+        defaults.set(promptTime.timeIntervalSince1970, forKey: ReviewPromptManager.Keys.lastPromptedTimestamp)
+        currentDate = promptTime.addingTimeInterval(30 * 24 * 60 * 60)
+
+        let sutV370 = ReviewPromptManager(
+            defaults: defaults,
+            currentVersion: "3.7.0",
+            isUITesting: false,
+            calendar: Calendar(identifier: .gregorian),
+            logAnalytics: false,
+            now: { currentDate }
+        )
+        XCTAssertFalse(sutV370.evaluateImmediate(trigger: .presentationCompleted, isAudioPlaying: false))
+
+        // After 91 days on 3.7.0 -> allowed again
+        currentDate = promptTime.addingTimeInterval(91 * 24 * 60 * 60)
+        XCTAssertTrue(sutV370.evaluateImmediate(trigger: .presentationCompleted, isAudioPlaying: false))
+    }
     
     // MARK: - Private
     

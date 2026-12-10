@@ -6,10 +6,13 @@
 //
 
 import SwiftUI
+import StoreKit
 
 struct ContentView: View {
     @EnvironmentObject var viewModel: CISAppViewModel
     @EnvironmentObject var tunePlayer: TunePlayer
+    @Environment(\.requestReview) private var requestReview
+    @ObservedObject private var reviewPromptManager = ReviewPromptManager.shared
     
     private var idiom : UIUserInterfaceIdiom { UIDevice.current.userInterfaceIdiom }
     
@@ -26,6 +29,8 @@ struct ContentView: View {
         } else {
             mainView
                 .onAppear {
+                    reviewPromptManager.recordActiveDay()
+
                     if lastSeenWhatsNewVersion != currentVersion {
                         let items = ChangelogParser.getWhatsNewItems(for: currentVersion)
                         
@@ -35,6 +40,10 @@ struct ContentView: View {
                             lastSeenWhatsNewVersion = currentVersion
                         }
                     }
+                }
+                .onChange(of: reviewPromptManager.requestToken) { _, newValue in
+                    guard newValue > 0, !showingWhatsNew else { return }
+                    requestReview()
                 }
                 .sheet(isPresented: $showingWhatsNew, onDismiss: {
                     lastSeenWhatsNewVersion = currentVersion

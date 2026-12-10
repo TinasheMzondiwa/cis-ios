@@ -22,6 +22,8 @@ struct HymnView: View {
     @State private var showingNumberPicker = false
     @State private var showingShareSheet = false
     @State private var showingPresentation = false
+    @State private var readingStartedAt: Date? = nil
+    @State private var didAddHymnInCollectionSheet = false
     
     private var activeBook: StoreBook? {
         vm.allBooks.first(where: { $0.key == displayedHymn.book }) ?? displayedBook ?? vm.selectedBook
@@ -225,18 +227,61 @@ struct HymnView: View {
                 )
             }
         }
-        .sheet(isPresented: $vm.collectionsSheetShown) {
-            AddToCollectionView(hymn: displayedHymn)
+        .onAppear {
+            if readingStartedAt == nil {
+                readingStartedAt = Date()
+            }
+            ReviewPromptManager.shared.recordHymnOpened(hymnID: displayedHymn.id)
+        }
+        .onChange(of: displayedHymn.id) { _, newID in
+            ReviewPromptManager.shared.recordHymnOpened(hymnID: newID)
+        }
+        .onDisappear {
+            let isPresentingModalChild = showingPresentation
+                || showingShareSheet
+                || vm.collectionsSheetShown
+                || showingNumberPicker
+                || showingTextSettings
+            guard !isPresentingModalChild, let readingStartedAt else { return }
+            let elapsed = Date().timeIntervalSince(readingStartedAt)
+            if elapsed >= ReviewPromptManager.minimumReadingDuration {
+                ReviewPromptManager.shared.requestReviewIfEligible(
+                    trigger: .hymnReadComplete,
+                    isAudioPlaying: { tunePlayer.isPlaying }
+                )
+            }
+        }
+        .sheet(isPresented: $vm.collectionsSheetShown, onDismiss: {
+            guard didAddHymnInCollectionSheet else { return }
+            didAddHymnInCollectionSheet = false
+            ReviewPromptManager.shared.requestReviewIfEligible(
+                trigger: .addedToCollection,
+                isAudioPlaying: { tunePlayer.isPlaying }
+            )
+        }) {
+            AddToCollectionView(hymn: displayedHymn) {
+                didAddHymnInCollectionSheet = true
+            }
         }
         .sheet(isPresented: $showingShareSheet) {
             ActivityViewController(items: [displayedHymn.shareText(refrainLabel: activeBook?.refrainLabel)])
         }
         #if os(iOS)
-        .fullScreenCover(isPresented: $showingPresentation) {
+        .fullScreenCover(isPresented: $showingPresentation, onDismiss: {
+            ReviewPromptManager.shared.requestReviewIfEligible(
+                trigger: .presentationCompleted,
+                isAudioPlaying: { tunePlayer.isPlaying }
+            )
+        }) {
             HymnPresentationView(hymn: $displayedHymn)
         }
         #else
-        .sheet(isPresented: $showingPresentation) {
+        .sheet(isPresented: $showingPresentation, onDismiss: {
+            ReviewPromptManager.shared.requestReviewIfEligible(
+                trigger: .presentationCompleted,
+                isAudioPlaying: { tunePlayer.isPlaying }
+            )
+        }) {
             HymnPresentationView(hymn: $displayedHymn)
                 .frame(minWidth: 640, minHeight: 520)
         }

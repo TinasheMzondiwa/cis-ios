@@ -12,6 +12,7 @@ struct AddToCollectionView: View {
     @Environment(\.dsFontDesign) private var fontDesign
 
     let hymn: StoreHymn
+    var onHymnAdded: (() -> Void)? = nil
 
     @State private var state: ViewState = .add
 
@@ -109,6 +110,7 @@ struct AddToCollectionView: View {
                                     HapticsManager.instance.trigger(.success)
                                 } else {
                                     HapticsManager.instance.trigger(.light)
+                                    onHymnAdded?()
                                 }
 
                                 withAnimation {
