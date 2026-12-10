@@ -87,17 +87,17 @@ struct InfoView: View {
                             }
                             .buttonStyle(.plain)
 
-                            Button {
-                                HapticsManager.instance.trigger(.light)
-                                openURL(WebLink.github.rawValue)
-                            } label: {
-                                DSRow(
-                                    title: "Info.Github",
-                                    systemImage: "chevron.left.forwardslash.chevron.right",
-                                    accessory: .chevron
-                                )
-                            }
-                            .buttonStyle(.plain)
+//                            Button {
+//                                HapticsManager.instance.trigger(.light)
+//                                openURL(WebLink.github.rawValue)
+//                            } label: {
+//                                DSRow(
+//                                    title: "Info.Github",
+//                                    systemImage: "chevron.left.forwardslash.chevron.right",
+//                                    accessory: .chevron
+//                                )
+//                            }
+//                            .buttonStyle(.plain)
 
                             Button {
                                 HapticsManager.instance.trigger(.light)

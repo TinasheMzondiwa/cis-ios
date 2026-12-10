@@ -1,3 +1,14 @@
+# 3.6.0
+
+### SF:play.rectangle Mode présentation
+Présentez n'importe quel cantique en plein écran immersif avec des arrière-plans d'ambiance, des transitions fluides d'une strophe à l'autre, des commandes masquables d'un geste et l'accompagnement musical.
+
+### SF:paintpalette.fill Design revisité et Apparence
+Profitez d'une interface modernisée et épurée à travers les cartes, les feuilles et les commandes, ainsi que de nouveaux réglages d'Apparence pour choisir votre thème et la police de l'interface.
+
+### SF:magnifyingglass Aperçu des paroles dans la recherche
+Reconnaissez un cantique d'un coup d'œil même sans en connaître le titre. Les résultats de recherche affichent désormais un aperçu intelligent de deux lignes et mettent en évidence les mots recherchés.
+
 # 3.5.0
 
 ### SF:books.vertical Nouveaux recueils

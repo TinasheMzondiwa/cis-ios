@@ -1,3 +1,14 @@
+# 3.6.0
+
+### SF:play.rectangle Modo presentación
+Presenta cualquier himno en una vista inmersiva a pantalla completa con fondos ambientales de adoración, transiciones fluidas entre estrofas, controles que se ocultan con un toque y reproducción de melodías.
+
+### SF:paintpalette.fill Diseño renovado y Apariencia
+Disfruta de una interfaz más limpia y moderna en tarjetas, paneles y controles, además de nuevos ajustes de Apariencia para personalizar el tema y la tipografía de la interfaz.
+
+### SF:magnifyingglass Vista previa de letras en la búsqueda
+Reconoce himnos de un vistazo aunque no recuerdes el título. Los resultados de búsqueda ahora muestran una vista previa inteligente de dos líneas y resaltan las palabras coincidentes.
+
 # 3.5.0
 
 ### SF:books.vertical Nuevos himnarios

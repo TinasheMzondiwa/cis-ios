@@ -285,9 +285,12 @@ final class ChristInSongTests: XCTestCase {
     func test_whatsNewChangelog_parsesCurrentVersionItems() {
         let items = ChangelogParser.getWhatsNewItems(for: Bundle.versionString)
         XCTAssertFalse(items.isEmpty, "Expected changelog.md to contain items for \(Bundle.versionString)")
-        let combined = items.map { "\($0.title) \($0.description)" }.joined(separator: " ")
-        XCTAssertTrue(combined.contains("Luganda") || combined.contains("luganda"))
-        XCTAssertTrue(combined.contains("Silozi") || combined.contains("silozi"))
+        XCTAssertTrue(items.allSatisfy { !$0.title.isEmpty && !$0.description.isEmpty && !$0.iconName.isEmpty })
+
+        let items350 = ChangelogParser.getWhatsNewItems(for: "3.5.0")
+        let combined350 = items350.map { "\($0.title) \($0.description)" }.joined(separator: " ")
+        XCTAssertTrue(combined350.contains("Luganda") || combined350.contains("luganda"))
+        XCTAssertTrue(combined350.contains("Silozi") || combined350.contains("silozi"))
     }
     
     func test_localizations_allLanguagesHaveKeyAndFormatParityWithEnglish() throws {
@@ -347,6 +350,54 @@ final class ChristInSongTests: XCTestCase {
         XCTAssertEqual(LocaleDefaultBookResolver.defaultBookKey(preferredLanguages: ["pt-PT"], isTVOS: true), "pt")
         XCTAssertEqual(LocaleDefaultBookResolver.defaultBookKey(preferredLanguages: ["en-US"], isTVOS: false), "english")
         XCTAssertEqual(LocaleDefaultBookResolver.defaultBookKey(preferredLanguages: ["en-US"], isTVOS: true), "sdah")
+    }
+
+    func test_searchLyricPreview_returnsOpeningLinesOrMatchingDeeperCouplet() {
+        let hymn = StoreHymn(
+            id: UUID(),
+            title: "Sweet By And By",
+            lyrics: [
+                StoreLyric(type: "verse", index: 1, lines: [
+                    "There’s a land that is fairer than day,",
+                    "And by faith we can see it afar;",
+                    "For the Father waits over the way",
+                    "To prepare us a dwelling place there."
+                ]),
+                StoreLyric(type: "refrain", index: nil, lines: [
+                    "In the sweet by and by,",
+                    "We shall meet on that beautiful shore."
+                ]),
+                StoreLyric(type: "verse", index: 2, lines: [
+                    "We shall sing on that beautiful shore",
+                    "The melodious songs of the blest,"
+                ])
+            ],
+            book: "english",
+            number: 428,
+            titleEnglish: nil,
+            hymnalReferences: nil
+        )
+
+        let titleMatchPreview = hymn.searchLyricPreview(matching: "Sweet By")
+        XCTAssertEqual(titleMatchPreview.lines, [
+            "There’s a land that is fairer than day,",
+            "And by faith we can see it afar;"
+        ])
+        XCTAssertNil(titleMatchPreview.sectionLabel)
+
+        let chorusPreview = hymn.searchLyricPreview(matching: "beautiful shore", refrainLabel: "Chorus")
+        XCTAssertEqual(chorusPreview.lines, [
+            "In the sweet by and by,",
+            "We shall meet on that beautiful shore."
+        ])
+        XCTAssertEqual(chorusPreview.sectionLabel, "Chorus")
+
+        let verseTwoPreview = hymn.searchLyricPreview(matching: "melodious songs")
+        XCTAssertEqual(verseTwoPreview.lines, [
+            "We shall sing on that beautiful shore",
+            "The melodious songs of the blest,"
+        ])
+        XCTAssertEqual(verseTwoPreview.sectionLabel, "v. 2")
     }
     
     // MARK: - Private

@@ -1,3 +1,14 @@
+# 3.6.0
+
+### SF:play.rectangle Presentation Mode
+Present any hymn in an immersive full-screen view with ambient worship backgrounds, smooth verse-by-verse swipe transitions, tap-to-hide controls, and melody playback.
+
+### SF:paintpalette.fill Refreshed Design & Appearance
+Enjoy a cleaner, modernized interface across cards, sheets, and controls, plus new Appearance settings to customize your theme and interface font.
+
+### SF:magnifyingglass Lyric Previews in Search
+Recognize hymns at a glance even when you don't know the title. Search results now show a smart two-line lyric preview and highlight matching words.
+
 # 3.5.0
 
 ### SF:books.vertical New Hymnals

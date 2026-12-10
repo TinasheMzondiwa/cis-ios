@@ -1,3 +1,14 @@
+# 3.6.0
+
+### SF:play.rectangle Modo apresentação
+Apresente qualquer hino em tela cheia imersiva com temas suaves de adoração, transições fluidas entre estrofes, controles que se ocultam com um toque e reprodução de melodias.
+
+### SF:paintpalette.fill Novo visual e Aparência
+Aproveite uma interface mais limpa e moderna em cartões, painéis e controles, além de novos ajustes de Aparência para personalizar o tema e a fonte da interface.
+
+### SF:magnifyingglass Prévia da letra na busca
+Reconheça hinos rapidamente mesmo sem lembrar o título. Os resultados da busca agora exibem uma prévia inteligente de duas linhas da letra e destacam as palavras encontradas.
+
 # 3.5.0
 
 ### SF:books.vertical Novos hinários
