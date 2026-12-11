@@ -9,6 +9,7 @@ import SwiftUI
 
 struct AddToCollectionView: View {
     @EnvironmentObject var vm: CISAppViewModel
+    @Environment(\.dismiss) private var dismiss
     @Environment(\.dsFontDesign) private var fontDesign
 
     let hymn: StoreHymn
@@ -22,7 +23,11 @@ struct AddToCollectionView: View {
     private func leadingButtonAction() {
         switch state {
         case .add:
-            vm.toggleCollectionSheetVisibility()
+            if vm.collectionsSheetShown {
+                vm.toggleCollectionSheetVisibility()
+            } else {
+                dismiss()
+            }
         case .create:
             state = .add
         }

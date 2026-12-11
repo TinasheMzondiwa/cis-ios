@@ -16,6 +16,7 @@ struct SearchView: View {
 
     @State private var allMatches: [StoreBook: [StoreHymn]] = [:]
     @State private var selectedBookKey: String? = nil
+    @State private var quickActions = HymnQuickActionState()
 
     private var horizontalMargin: CGFloat {
         horizontalSizeClass == .regular ? 44 : DS.Spacing.lg
@@ -133,6 +134,11 @@ struct SearchView: View {
                                 )
                             }
                             .buttonStyle(DSPressableButtonStyle())
+                            .hymnPreviewContextMenu(
+                                hymn: hymn,
+                                book: selectedMatchBook,
+                                quickActions: $quickActions
+                            )
                         }
                     }
                     .padding(.horizontal, horizontalMargin)
@@ -191,6 +197,7 @@ struct SearchView: View {
         .navigationDestination(for: StoreHymn.self) { hymn in
             HymnView(displayedHymn: hymn)
         }
+        .hymnQuickActionsHost(state: $quickActions)
         .task {
             AnalyticsManager.shared.logScreen(name: "SearchView")
         }
@@ -202,6 +209,7 @@ struct SearchView_Previews: PreviewProvider {
     static var previews: some View {
         SearchView()
             .environmentObject(CISAppViewModel.sample)
+            .environmentObject(TunePlayer())
             .preferredColorScheme(.dark)
     }
 }

@@ -11,6 +11,7 @@ struct CollectionHymnsView: View {
     let collection: StoreCollection
     @EnvironmentObject var vm: CISAppViewModel
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @State private var quickActions = HymnQuickActionState()
 
     var body: some View {
         listContent
@@ -34,11 +35,20 @@ struct CollectionHymnsView: View {
                 List {
                     Section {
                         ForEach(collectionHymns, id: \.id) { hymn in
+                            let hymnBook = vm.allBooks.first(where: { $0.key == hymn.book })
                             NavigationLink {
                                 HymnView(displayedHymn: hymn)
                             } label: {
                                 HymnListRow(hymn: hymn)
                             }
+                            .hymnPreviewContextMenu(
+                                hymn: hymn,
+                                book: hymnBook,
+                                quickActions: $quickActions,
+                                onRemove: {
+                                    vm.removeHymn(with: hymn.id, fromCollectionId: collection.id)
+                                }
+                            )
                             .listRowBackground(DS.Colors.card)
                             .listRowSeparator(.hidden)
                             .listRowInsets(EdgeInsets(top: 7, leading: 14, bottom: 7, trailing: 14))
@@ -60,5 +70,6 @@ struct CollectionHymnsView: View {
                 EmptyCollectionsView(caption: NSLocalizedString("Collection.Empty.Prompt", comment: "Empty prompt"))
             }
         }
+        .hymnQuickActionsHost(state: $quickActions)
     }
 }

@@ -18,6 +18,7 @@ struct HymnsView: View {
 
     @State private var showingNumberPicker = false
     @State private var hymnToOpen: StoreHymn?
+    @State private var quickActions = HymnQuickActionState()
 
     var navigateToSupport: (() -> Void)? = nil
 
@@ -124,6 +125,11 @@ struct HymnsView: View {
                                 : "\(hymn.title) - \(hymn.number)"
                         )
                     }
+                    .hymnPreviewContextMenu(
+                        hymn: hymn,
+                        book: vm.selectedBook,
+                        quickActions: $quickActions
+                    )
                     .listRowBackground(DS.Colors.card)
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets(top: 7, leading: 14, bottom: 7, trailing: 14))
@@ -162,6 +168,7 @@ struct HymnsView: View {
                 }
             )
         )
+        .hymnQuickActionsHost(state: $quickActions)
     }
 
     @ViewBuilder
@@ -205,51 +212,12 @@ struct HymnsView: View {
     #endif
 }
 
-struct HymnListRow: View {
-    @Environment(\.dsFontDesign) private var fontDesign
-
-    let hymn: StoreHymn
-    var sortByNumber: Bool = true
-
-    var body: some View {
-        HStack(spacing: 12) {
-            if sortByNumber {
-                numberBadge
-            }
-
-            Text(hymn.title)
-                .font(DS.Typography.rowTitle(fontDesign, weight: .semibold))
-                .foregroundStyle(DS.Colors.textPrimary)
-                .lineLimit(1)
-
-            Spacer(minLength: 4)
-
-            if !sortByNumber {
-                numberBadge
-            }
-        }
-        .padding(.vertical, 3)
-    }
-
-    private var numberBadge: some View {
-        Text("\(hymn.number)")
-            .font(DS.Typography.footnote(fontDesign, weight: .semibold).monospacedDigit())
-            .foregroundStyle(DS.Colors.textSecondary)
-            .frame(minWidth: 34)
-            .padding(.horizontal, 7)
-            .padding(.vertical, 4)
-            .background(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(DS.Colors.cardElevated)
-            )
-    }
-}
-
 #if DEBUG
 struct HymnsView_Previews: PreviewProvider {
     static var previews: some View {
         HymnsView()
             .environmentObject(CISAppViewModel.sample)
+            .environmentObject(TunePlayer())
             .preferredColorScheme(.dark)
     }
 }

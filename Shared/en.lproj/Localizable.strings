@@ -228,3 +228,4 @@
 /* Presentation Mode */
 "Hymn.Present" = "Present";
 "Presentation.BackgroundTheme" = "Background theme";
+"HymnPreview.MoreVerses" = "+ %lld more";

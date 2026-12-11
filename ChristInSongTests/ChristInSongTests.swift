@@ -524,6 +524,54 @@ final class ChristInSongTests: XCTestCase {
         currentDate = promptTime.addingTimeInterval(91 * 24 * 60 * 60)
         XCTAssertTrue(sutV370.evaluateImmediate(trigger: .presentationCompleted, isAudioPlaying: false))
     }
+
+    func test_hymnCardPreviewContent_buildsChorusAndMultiVersePreviews() {
+        let chorusHymn = StoreHymn(
+            id: UUID(),
+            title: "Sweet By And By",
+            lyrics: [
+                StoreLyric(type: "verse", index: 1, lines: ["Line 1", "Line 2"]),
+                StoreLyric(type: "refrain", index: nil, lines: ["Chorus 1", "Chorus 2"]),
+                StoreLyric(type: "verse", index: 2, lines: ["Verse 2 Line 1"]),
+                StoreLyric(type: "verse", index: 3, lines: ["Verse 3 Line 1"])
+            ],
+            book: "english",
+            number: 428,
+            titleEnglish: "By and by, sweet",
+            hymnalReferences: "CIS 23"
+        )
+
+        let chorusPreview = HymnCardPreviewContent(hymn: chorusHymn)
+        XCTAssertEqual(chorusPreview.primaryVerse?.number, 1)
+        XCTAssertEqual(chorusPreview.refrainLines, ["Chorus 1", "Chorus 2"])
+        XCTAssertNil(chorusPreview.secondaryVerse)
+        XCTAssertEqual(chorusPreview.totalVerseCount, 3)
+        XCTAssertEqual(chorusPreview.remainingVerseCount, 2)
+        XCTAssertEqual(chorusPreview.stanzaRangeLabel, "v. 1–3")
+        XCTAssertEqual(chorusPreview.subtitle, "By and by, sweet · CIS 23")
+
+        let versesOnlyHymn = StoreHymn(
+            id: UUID(),
+            title: "Praise to the Lord",
+            lyrics: [
+                StoreLyric(type: "verse", index: 1, lines: ["V1 L1", "V1 L2"]),
+                StoreLyric(type: "verse", index: 2, lines: ["V2 L1", "V2 L2"]),
+                StoreLyric(type: "verse", index: 3, lines: ["V3 L1", "V3 L2"])
+            ],
+            book: "sdah",
+            number: 1,
+            titleEnglish: nil,
+            hymnalReferences: nil
+        )
+
+        let versesOnlyPreview = HymnCardPreviewContent(hymn: versesOnlyHymn)
+        XCTAssertEqual(versesOnlyPreview.primaryVerse?.number, 1)
+        XCTAssertNil(versesOnlyPreview.refrainLines)
+        XCTAssertEqual(versesOnlyPreview.secondaryVerse?.number, 2)
+        XCTAssertEqual(versesOnlyPreview.remainingVerseCount, 1)
+        XCTAssertEqual(versesOnlyPreview.stanzaRangeLabel, "v. 1–3")
+        XCTAssertNil(versesOnlyPreview.subtitle)
+    }
     
     // MARK: - Private
     

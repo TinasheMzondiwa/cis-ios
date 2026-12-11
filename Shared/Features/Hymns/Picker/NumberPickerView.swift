@@ -170,5 +170,4 @@ struct DialButton: View {
 
 #Preview {
     NumberPickerView(maxNumber: 300) { _ in }
-        .preferredColorScheme(.dark)
 }
