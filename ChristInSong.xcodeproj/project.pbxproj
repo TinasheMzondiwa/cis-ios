@@ -25,7 +25,6 @@
 		081BE6022EF48C0900EDC921 /* v2/twi/twi.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE6002EF48C0900EDC921 /* v2/twi/twi.json */; };
 		082E002525FDCFE100E163A8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 082E002425FDCFE100E163A8 /* AppDelegate.swift */; };
 		082E002625FDCFE100E163A8 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 082E002425FDCFE100E163A8 /* AppDelegate.swift */; };
-		082ED4352FB9D7AA001694FF /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 082ED4342FB9D7AA001694FF /* FirebaseAnalytics */; };
 		082ED4372FB9D7AA001694FF /* FirebaseAnalyticsCore in Frameworks */ = {isa = PBXBuildFile; productRef = 082ED4362FB9D7AA001694FF /* FirebaseAnalyticsCore */; };
 		082ED4392FB9D7AA001694FF /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 082ED4382FB9D7AA001694FF /* FirebaseCrashlytics */; };
 		082ED43B2FB9D7AA001694FF /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = 082ED43A2FB9D7AA001694FF /* FirebaseRemoteConfig */; };
@@ -3524,7 +3523,6 @@
 				084BDAA725FD9CF8002090CD /* StoreKit.framework in Frameworks */,
 				082ED4392FB9D7AA001694FF /* FirebaseCrashlytics in Frameworks */,
 				082ED43B2FB9D7AA001694FF /* FirebaseRemoteConfig in Frameworks */,
-				082ED4352FB9D7AA001694FF /* FirebaseAnalytics in Frameworks */,
 				082ED4372FB9D7AA001694FF /* FirebaseAnalyticsCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -8314,11 +8312,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		082ED4342FB9D7AA001694FF /* FirebaseAnalytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 082ED4332FB9D7AA001694FF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalytics;
-		};
 		082ED4362FB9D7AA001694FF /* FirebaseAnalyticsCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 082ED4332FB9D7AA001694FF /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;

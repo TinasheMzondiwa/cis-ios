@@ -7,7 +7,9 @@
 
 import SwiftUI
 import StoreKit
+#if canImport(FirebaseAnalytics)
 import FirebaseAnalytics
+#endif
 
 struct SupportView: View {
     @EnvironmentObject var manager: StoreManager
@@ -68,7 +70,9 @@ struct SupportView: View {
                                         manager.lastProductID = transaction.productID
                                         manager.showThankYou = true
 
+                                        #if canImport(FirebaseAnalytics)
                                         Analytics.logTransaction(transaction)
+                                        #endif
                                         await transaction.finish()
                                     }
                                 }
