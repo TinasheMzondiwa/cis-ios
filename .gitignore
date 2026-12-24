@@ -96,6 +96,7 @@ iOSInjectionProject/
 Shared/Resources/*
 
 iOS/GoogleService-Info.plist
+/secrets/
 .bundle/
 vendor
 

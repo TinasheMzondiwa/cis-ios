@@ -18,12 +18,27 @@ struct HymnPresentationView: View {
     @Binding var hymn: StoreHymn
 
     @AppStorage("tv_background_theme") private var themeRaw: String = WorshipTheme.pine.rawValue
+    @ObservedObject private var bannerManager = BannerManager.shared
 
     @State private var scrolledSlideID: Int? = 0
     @State private var suppressNextSlideHaptic: Bool = false
     @State private var controlsVisible: Bool = true
     @State private var showingNumberPicker: Bool = false
     @State private var showingThemeSheet: Bool = false
+
+    @State private var videos: [HymnVideo] = []
+    @State private var activeVideoId: String? = nil
+    @State private var showingVideoListSheet: Bool = false
+
+    private let videoService: any HymnVideoFetching
+
+    init(
+        hymn: Binding<StoreHymn>,
+        videoService: any HymnVideoFetching = HymnVideoService.shared
+    ) {
+        self._hymn = hymn
+        self.videoService = videoService
+    }
 
     private var currentTheme: WorshipTheme {
         WorshipTheme(rawValue: themeRaw) ?? .pine
@@ -44,6 +59,15 @@ struct HymnPresentationView: View {
         tunePlayer.hasTrack || TunePlayer.canPlayTune(bookKey: hymn.book, hymnNumber: hymn.number)
     }
 
+    private var hasVideos: Bool {
+        !videos.isEmpty
+    }
+
+    private var isVideoVisible: Bool {
+        guard let activeVideoId else { return false }
+        return !activeVideoId.isEmpty
+    }
+
     private var slideCount: Int {
         max(1, hymn.lyrics.count)
     }
@@ -51,6 +75,10 @@ struct HymnPresentationView: View {
     private var currentSlideIndex: Int {
         guard !hymn.lyrics.isEmpty else { return 0 }
         return min(max(0, scrolledSlideID ?? 0), hymn.lyrics.count - 1)
+    }
+
+    private var hymnVideoIdentity: String {
+        "\(hymn.book):\(hymn.number)"
     }
 
     private func verseOrdinal(at lyricOffset: Int) -> Int {
@@ -71,6 +99,40 @@ struct HymnPresentationView: View {
         )
     }
 
+    private func activateVideo(_ videoId: String) {
+        if tunePlayer.isPlaying {
+            tunePlayer.pause()
+        }
+        withAnimation(.easeInOut(duration: 0.28)) {
+            activeVideoId = videoId
+        }
+        AnalyticsManager.shared.logEvent(
+            "presentation_show_video",
+            parameters: [
+                "book": hymn.book,
+                "number": hymn.number,
+                "video_id": videoId
+            ]
+        )
+    }
+
+    private func toggleVideoPlayer() {
+        if isVideoVisible {
+            withAnimation(.easeInOut(duration: 0.25)) {
+                activeVideoId = nil
+            }
+            return
+        }
+
+        guard !videos.isEmpty else { return }
+
+        if videos.count == 1, let single = videos.first {
+            activateVideo(single.youtubeId)
+        } else {
+            showingVideoListSheet = true
+        }
+    }
+
     private func toggleControls() {
         withAnimation(.easeInOut(duration: 0.25)) {
             controlsVisible.toggle()
@@ -87,55 +149,79 @@ struct HymnPresentationView: View {
     }
 
     var body: some View {
-        ZStack {
-            // 1. Ambient Worship Background (Pine, Slate, or Pure Black)
-            AmbientWorshipBackground()
-                .ignoresSafeArea()
+        GeometryReader { windowProxy in
+            let isLandscape = windowProxy.size.width > windowProxy.size.height
+            let topBarInset: CGFloat = controlsVisible ? (isLandscape ? 58 : 70) : 8
+            let bottomBarInset: CGFloat = controlsVisible ? (isLandscape ? 58 : 68) : 8
 
-            // 2. Full-Screen Horizontal Paged Stanza Slides with Interactive scrollTransition
-            if hymn.lyrics.isEmpty {
-                Color.clear
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        toggleControls()
-                    }
-            } else {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 0) {
-                        ForEach(Array(hymn.lyrics.enumerated()), id: \.offset) { offset, lyric in
-                            PresentationSlideView(
-                                lyric: lyric,
-                                verseNumber: verseOrdinal(at: offset),
-                                refrainLabel: currentBook?.refrainLabel,
-                                theme: currentTheme,
-                                reduceMotion: reduceMotion,
-                                onTap: toggleControls
-                            )
-                            .containerRelativeFrame([.horizontal, .vertical])
-                            .id(offset)
+            ZStack {
+                // 1. Ambient Worship Background (Pine, Slate, or Pure Black)
+                AmbientWorshipBackground()
+                    .ignoresSafeArea()
+
+                // 2. Adaptive Video Pane + Horizontal Paged Stanza Slides
+                AdaptivePresentationMediaLayout(
+                    videoId: activeVideoId,
+                    videoContent: { videoId in
+                        YouTubeVideoPlayerView(
+                            videoId: videoId,
+                            accentTint: currentTheme.accentTint,
+                            onPlaybackStarted: {
+                                if tunePlayer.isPlaying {
+                                    tunePlayer.pause()
+                                }
+                            }
+                        )
+                    },
+                    pagerContent: { pagerSize in
+                        if hymn.lyrics.isEmpty {
+                            Color.clear
+                                .contentShape(Rectangle())
+                                .onTapGesture(perform: toggleControls)
+                        } else {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 0) {
+                                    ForEach(Array(hymn.lyrics.enumerated()), id: \.offset) { offset, lyric in
+                                        PresentationSlideView(
+                                            lyric: lyric,
+                                            verseNumber: verseOrdinal(at: offset),
+                                            refrainLabel: currentBook?.refrainLabel,
+                                            theme: currentTheme,
+                                            containerSize: pagerSize,
+                                            reduceMotion: reduceMotion,
+                                            onTap: toggleControls
+                                        )
+                                        .frame(width: pagerSize.width, height: pagerSize.height)
+                                        .id(offset)
+                                    }
+                                }
+                                .scrollTargetLayout()
+                            }
+                            .scrollTargetBehavior(.paging)
+                            .scrollPosition(id: $scrolledSlideID)
+                            .id(hymn.id)
+                            .transition(.opacity)
                         }
                     }
-                    .scrollTargetLayout()
-                }
-                .scrollTargetBehavior(.paging)
-                .scrollPosition(id: $scrolledSlideID)
-                .id(hymn.id)
-                .transition(.opacity)
-                .ignoresSafeArea()
-            }
+                )
+                .padding(.top, topBarInset)
+                .padding(.bottom, bottomBarInset)
+                .animation(.easeInOut(duration: 0.25), value: controlsVisible)
+                .animation(.easeInOut(duration: 0.28), value: isVideoVisible)
 
-            // 3. Top & Bottom Overlay Controls (Tap to Hide)
-            VStack(spacing: 0) {
-                if controlsVisible {
-                    topBar
-                        .transition(.opacity.combined(with: .move(edge: .top)))
-                }
+                // 3. Top & Bottom Overlay Controls (Tap to Hide)
+                VStack(spacing: 0) {
+                    if controlsVisible {
+                        topBar
+                            .transition(.opacity.combined(with: .move(edge: .top)))
+                    }
 
-                Spacer(minLength: 0)
+                    Spacer(minLength: 0)
 
-                if controlsVisible {
-                    bottomBar
-                        .transition(.opacity.combined(with: .move(edge: .bottom)))
+                    if controlsVisible {
+                        bottomBar
+                            .transition(.opacity.combined(with: .move(edge: .bottom)))
+                    }
                 }
             }
         }
@@ -157,6 +243,28 @@ struct HymnPresentationView: View {
             UIApplication.shared.isIdleTimerDisabled = false
             #endif
         }
+        .task(id: hymnVideoIdentity) {
+            let targetBook = hymn.book
+            let targetNumber = hymn.number
+            activeVideoId = nil
+            videos = []
+
+            let enabled = await bannerManager.resolveVideosEnabled()
+            guard !Task.isCancelled, enabled else { return }
+
+            let fetched = await videoService.fetchVideos(
+                catalog: targetBook,
+                number: targetNumber
+            )
+            guard !Task.isCancelled,
+                  hymn.book == targetBook,
+                  hymn.number == targetNumber else {
+                return
+            }
+            withAnimation(.easeInOut(duration: 0.2)) {
+                videos = fetched
+            }
+        }
         .onChange(of: scrolledSlideID) { oldValue, newValue in
             guard let newValue, oldValue != nil, oldValue != newValue else { return }
             if suppressNextSlideHaptic {
@@ -168,6 +276,8 @@ struct HymnPresentationView: View {
         .onChange(of: hymn.id) { _, _ in
             suppressNextSlideHaptic = true
             scrolledSlideID = 0
+            activeVideoId = nil
+            showingVideoListSheet = false
             loadTuneForCurrentHymn()
         }
         .onKeyPress(.leftArrow) {
@@ -201,11 +311,21 @@ struct HymnPresentationView: View {
         .sheet(isPresented: $showingThemeSheet) {
             PresentationThemeSheetView()
         }
+        .sheet(isPresented: $showingVideoListSheet) {
+            VideoListSheetView(
+                videos: videos,
+                theme: currentTheme,
+                selectedVideoId: activeVideoId,
+                onSelect: { selectedVideo in
+                    activateVideo(selectedVideo.youtubeId)
+                }
+            )
+        }
     }
 
     // MARK: - Top Header Bar
     private var topBar: some View {
-        HStack(alignment: .center, spacing: 14) {
+        HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(hymn.number) · \(hymn.title)")
                     .font(AppTypeface.garamond.font(size: 19, weight: .bold))
@@ -222,6 +342,45 @@ struct HymnPresentationView: View {
             }
 
             Spacer(minLength: 8)
+
+            if hasVideos {
+                Button {
+                    HapticsManager.instance.trigger(.toggleSwitch)
+                    toggleVideoPlayer()
+                } label: {
+                    FeaturedVideoIconView()
+                        .frame(width: 20, height: 20)
+                        .foregroundStyle(Color.white.opacity(0.95))
+                        .frame(width: 38, height: 38)
+                        .background(
+                            Circle()
+                                .fill(
+                                    isVideoVisible
+                                        ? currentTheme.accentTint.opacity(0.28)
+                                        : Color.white.opacity(0.11)
+                                )
+                        )
+                        .overlay(
+                            Circle()
+                                .strokeBorder(
+                                    isVideoVisible
+                                        ? currentTheme.accentTint.opacity(0.35)
+                                        : Color.white.opacity(0.14),
+                                    lineWidth: 1
+                                )
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("presentation_video_button")
+                .accessibilityLabel(
+                    Text(
+                        LocalizedStringKey(
+                            isVideoVisible ? "Presentation.HideVideo" : "Presentation.ShowVideo"
+                        )
+                    )
+                )
+                .transition(.scale.combined(with: .opacity))
+            }
 
             Button {
                 HapticsManager.instance.trigger(.light)
@@ -358,6 +517,48 @@ struct HymnPresentationView: View {
     }
 }
 
+// MARK: - Featured Video Icon (Matches cis-android ic_featured_video.xml)
+private struct FeaturedVideoIconView: View {
+    var body: some View {
+        Canvas { context, size in
+            let sx = size.width / 24.0
+            let sy = size.height / 24.0
+
+            // Outer screen outline (x: 2..22 -> inset stroke at 3..21, y: 4..20 -> inset stroke at 5..19)
+            let outerRect = CGRect(
+                x: 3.0 * sx,
+                y: 5.0 * sy,
+                width: 18.0 * sx,
+                height: 14.0 * sy
+            )
+            let outerPath = Path(
+                roundedRect: outerRect,
+                cornerRadius: 1.5 * min(sx, sy),
+                style: .continuous
+            )
+            context.stroke(
+                outerPath,
+                with: .foreground,
+                lineWidth: 1.9 * min(sx, sy)
+            )
+
+            // Top-left featured video inset (x: 5..14, y: 7..14)
+            let innerRect = CGRect(
+                x: 5.2 * sx,
+                y: 7.2 * sy,
+                width: 8.6 * sx,
+                height: 6.6 * sy
+            )
+            let innerPath = Path(
+                roundedRect: innerRect,
+                cornerRadius: 1.1 * min(sx, sy),
+                style: .continuous
+            )
+            context.fill(innerPath, with: .foreground)
+        }
+    }
+}
+
 // MARK: - Circular Tune Playback Button with Clockwise Progress Ring
 private struct PresentationTuneButton: View {
     @ObservedObject var tunePlayer: TunePlayer
@@ -426,7 +627,7 @@ private struct PresentationTuneButton: View {
     }
 }
 
-// MARK: - Single Stanza / Chorus Slide with Interactive Blur, Scale & Line Cascade
+// MARK: - Single Stanza / Chorus Slide with Adaptive Sizing & Interactive Line Cascade
 private struct PresentationSlideView: View {
     @Environment(\.dsFontDesign) private var fontDesign
 
@@ -434,6 +635,7 @@ private struct PresentationSlideView: View {
     let verseNumber: Int
     let refrainLabel: String?
     let theme: WorshipTheme
+    let containerSize: CGSize
     let reduceMotion: Bool
     let onTap: () -> Void
 
@@ -441,15 +643,57 @@ private struct PresentationSlideView: View {
         lyric.type == "refrain"
     }
 
+    private var isCompactHeight: Bool {
+        containerSize.height > 0 && containerSize.height < 360
+    }
+
+    private var verticalPadding: CGFloat {
+        if containerSize.height <= 0 { return 36 }
+        if containerSize.height < 280 { return 8 }
+        if containerSize.height < 380 { return 14 }
+        if containerSize.height < 520 { return 24 }
+        return 44
+    }
+
+    private var headerSpacing: CGFloat {
+        isCompactHeight ? 10 : 18
+    }
+
     private var dynamicFontSize: Double {
-        let count = lyric.lines.count
-        if count >= 9 { return 24 }
-        if count >= 7 { return 28 }
-        return 32
+        let count = max(1, lyric.lines.count)
+        let baseSize: Double
+        if count >= 9 {
+            baseSize = 24
+        } else if count >= 7 {
+            baseSize = 28
+        } else {
+            baseSize = 32
+        }
+
+        guard containerSize.height > 0 else { return baseSize }
+
+        let usableWidth = max(200, min(containerSize.width - 48, 680))
+        // Estimate wrapped visual lines for narrower panes (e.g. side-by-side or iPhone Duo Closed)
+        let approxCharsPerLine = max(18.0, Double(usableWidth) / (baseSize * 0.46))
+        let estimatedVisualLines = lyric.lines.reduce(0) { sum, line in
+            let wraps = max(1, Int(ceil(Double(max(1, line.count)) / approxCharsPerLine)))
+            return sum + wraps
+        }
+
+        let headerAllowance: CGFloat = isCompactHeight ? 28 : 38
+        let usableHeight = max(100, containerSize.height - (verticalPadding * 2) - headerAllowance)
+        let totalSpacing = CGFloat(max(0, count - 1)) * dynamicLineSpacing
+        let heightPerVisualLine = Double(max(60, usableHeight - totalSpacing)) / Double(max(1, estimatedVisualLines))
+        let heightFittedSize = floor(heightPerVisualLine / 1.32)
+
+        return min(baseSize, max(16.0, heightFittedSize))
     }
 
     private var dynamicLineSpacing: CGFloat {
-        lyric.lines.count >= 8 ? 8 : 11
+        if isCompactHeight {
+            return lyric.lines.count >= 7 ? 4 : 6
+        }
+        return lyric.lines.count >= 8 ? 8 : 11
     }
 
     var body: some View {
@@ -458,15 +702,15 @@ private struct PresentationSlideView: View {
                 .contentShape(Rectangle())
                 .onTapGesture(perform: onTap)
 
-            VStack(spacing: 20) {
+            VStack(spacing: headerSpacing) {
                 if isChorus {
                     Text((refrainLabel ?? NSLocalizedString("Common.Chorus", comment: "")).uppercased())
-                        .font(.system(size: 12.5, weight: .bold, design: fontDesign))
+                        .font(.system(size: isCompactHeight ? 11.5 : 12.5, weight: .bold, design: fontDesign))
                         .tracking(2.0)
                         .foregroundStyle(theme.accentTint)
                 } else {
                     Text("\(verseNumber)")
-                        .font(.system(size: 14, weight: .semibold, design: fontDesign).monospacedDigit())
+                        .font(.system(size: isCompactHeight ? 12.5 : 14, weight: .semibold, design: fontDesign).monospacedDigit())
                         .foregroundStyle(theme.accentTint)
                         .contentTransition(.numericText())
                 }
@@ -483,9 +727,8 @@ private struct PresentationSlideView: View {
                             )
                             .foregroundStyle(isChorus ? theme.chorusTextTint : Color.white)
                             .multilineTextAlignment(.center)
-                            .lineSpacing(4)
-                            .minimumScaleFactor(0.75)
-                            .fixedSize(horizontal: false, vertical: true)
+                            .lineSpacing(isCompactHeight ? 2 : 4)
+                            .minimumScaleFactor(0.65)
                             .scrollTransition(.interactive, axis: .horizontal) { view, phase in
                                 let p = phase.value
                                 let d = abs(p)
@@ -503,8 +746,8 @@ private struct PresentationSlideView: View {
                     }
                 }
             }
-            .padding(.horizontal, 28)
-            .padding(.vertical, 84)
+            .padding(.horizontal, 24)
+            .padding(.vertical, verticalPadding)
             .frame(maxWidth: 680)
             .allowsHitTesting(false)
             .scrollTransition(.interactive, axis: .horizontal) { view, phase in

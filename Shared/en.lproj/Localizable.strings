@@ -228,4 +228,18 @@
 /* Presentation Mode */
 "Hymn.Present" = "Present";
 "Presentation.BackgroundTheme" = "Background theme";
+"Presentation.ShowVideo" = "Show video";
+"Presentation.HideVideo" = "Hide video";
+"Presentation.Videos" = "Videos";
+"Presentation.Videos.Subtitle" = "Select a video to enter sing-along presentation mode";
+"Presentation.Videos.Empty" = "No videos available for this hymn";
+"Presentation.Videos.FallbackTitle" = "Video %lld";
+"Presentation.Video.Error.InvalidRequest" = "Invalid video request";
+"Presentation.Video.Error.NotFound" = "Video unavailable";
+"Presentation.Video.Error.EmbeddingDisabled" = "This video cannot be played here";
+"Presentation.Video.Error.Playback" = "Unable to play this video";
+"Presentation.Video.Error.Timeout" = "Unable to load the video";
+"Presentation.Video.Error.Unknown" = "Something went wrong";
+"Presentation.Video.Retry" = "Retry";
+"Presentation.Video.OpenYouTube" = "Open YouTube";
 "HymnPreview.MoreVerses" = "+ %lld more";

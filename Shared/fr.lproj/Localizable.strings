@@ -223,4 +223,18 @@
 /* Presentation Mode */
 "Hymn.Present" = "Présenter";
 "Presentation.BackgroundTheme" = "Thème d'arrière-plan";
+"Presentation.ShowVideo" = "Afficher la vidéo";
+"Presentation.HideVideo" = "Masquer la vidéo";
+"Presentation.Videos" = "Vidéos";
+"Presentation.Videos.Subtitle" = "Sélectionnez une vidéo pour chanter en mode présentation";
+"Presentation.Videos.Empty" = "Aucune vidéo disponible pour ce cantique";
+"Presentation.Videos.FallbackTitle" = "Vidéo %lld";
+"Presentation.Video.Error.InvalidRequest" = "Requête vidéo non valide";
+"Presentation.Video.Error.NotFound" = "Vidéo indisponible";
+"Presentation.Video.Error.EmbeddingDisabled" = "Cette vidéo ne peut pas être lue ici";
+"Presentation.Video.Error.Playback" = "Impossible de lire cette vidéo";
+"Presentation.Video.Error.Timeout" = "Impossible de charger la vidéo";
+"Presentation.Video.Error.Unknown" = "Une erreur s'est produite";
+"Presentation.Video.Retry" = "Réessayer";
+"Presentation.Video.OpenYouTube" = "Ouvrir YouTube";
 "HymnPreview.MoreVerses" = "+ %lld de plus";
