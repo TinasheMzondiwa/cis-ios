@@ -14,9 +14,11 @@ class BannerManager: ObservableObject {
     static let shared = BannerManager()
     private static let showSupportBannerKey = "cfg_show_support_banner"
     private static let videosEnabledKey = "cfg_videos_enabled"
+    private static let lyricsRefreshEnabledKey = "cfg_lyrics_refresh_enabled"
     
     @Published var shouldShowRemoteBanner: Bool = false
     @Published private(set) var isVideosEnabled: Bool = false
+    private var isLyricsRefreshEnabled: Bool = false
     @AppStorage("hasDismissedSupportBanner") private var hasDismissed: Bool = false
     
     private var hasFetched: Bool = false
@@ -43,7 +45,8 @@ class BannerManager: ObservableObject {
         
         remoteConfig.setDefaults([
             Self.showSupportBannerKey: false as NSObject,
-            Self.videosEnabledKey: false as NSObject
+            Self.videosEnabledKey: false as NSObject,
+            Self.lyricsRefreshEnabledKey: false as NSObject
         ])
         
         applyValues(from: remoteConfig)
@@ -52,6 +55,7 @@ class BannerManager: ObservableObject {
     private func applyValues(from remoteConfig: RemoteConfig) {
         self.shouldShowRemoteBanner = remoteConfig[Self.showSupportBannerKey].boolValue
         self.isVideosEnabled = remoteConfig[Self.videosEnabledKey].boolValue
+        self.isLyricsRefreshEnabled = remoteConfig[Self.lyricsRefreshEnabledKey].boolValue
     }
     
     func fetchBannerStatus() async {
@@ -84,6 +88,13 @@ class BannerManager: ObservableObject {
             await fetchBannerStatus()
         }
         return isVideosEnabled
+    }
+    
+    func resolveLyricsRefreshEnabled() async -> Bool {
+        if !hasFetched {
+            await fetchBannerStatus()
+        }
+        return isLyricsRefreshEnabled
     }
     
     func dismissBanner() {

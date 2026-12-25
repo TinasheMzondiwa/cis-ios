@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct StoreLyric: Equatable, Codable, Identifiable, Hashable {
+public struct StoreLyric: Equatable, Codable, Identifiable, Hashable, Sendable {
     public var id: UUID { UUID() }
     
     public let type: String

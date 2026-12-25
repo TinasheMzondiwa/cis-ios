@@ -12,7 +12,16 @@ final class CISCoreDataStore: Store {
    
     var onStoreLoaded: (() -> Void)?
     private let container: NSPersistentContainer
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
+    
+    /// Shared so that entity lookups stay unambiguous when there is more than one store, as in tests.
+    private static let model: NSManagedObjectModel = {
+        guard let url = Bundle.main.url(forResource: .CISStore, withExtension: "momd"),
+              let model = NSManagedObjectModel(contentsOf: url) else {
+            fatalError("The Core Data model is missing from the app")
+        }
+        return model
+    }()
     
     private static let contentVersionKey = "CISCoreDataStore_ContentVersion_v3"
     
@@ -43,11 +52,18 @@ final class CISCoreDataStore: Store {
         return "\(shortVersion)_(\(bundleVersion))_\(jsonCount)_\(totalBytes)_\(Int64(totalModDate))"
     }
     
-    init() {
-        container = NSPersistentContainer(name: .CISStore)
+    /// - Parameter storeURL: overrides the default database location in tests
+    init(storeURL: URL? = nil, defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        container = NSPersistentContainer(name: .CISStore, managedObjectModel: Self.model)
         if let description = container.persistentStoreDescriptions.first {
             description.shouldAddStoreAsynchronously = true
+            if let storeURL { description.url = storeURL }
         }
+        
+        // Refreshed hymns are saved in the background while collections are edited here.
+        container.viewContext.automaticallyMergesChangesFromParent = true
+        container.viewContext.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
         
         container.loadPersistentStores { [weak self] _, error in
             if let error = error {
@@ -253,7 +269,49 @@ final class CISCoreDataStore: Store {
         }
     }
     
+    func updateHymn(book: String, number: Int, with content: HymnContent) async -> StoreHymn? {
+        await container.performBackgroundTask { context in
+            context.mergePolicy = NSMergePolicy.mergeByPropertyObjectTrump
+            
+            let request = NSFetchRequest<Hymn>(entityName: .Hymn)
+            request.predicate = NSPredicate(format: "book == %@ AND number == %d", book, number)
+            request.fetchLimit = 1
+            guard let hymn = try? context.fetch(request).first else { return nil }
+            
+            let stored = hymn.toStoreHymn()
+            guard Self.shouldApply(content, to: stored, revision: hymn.revision?.intValue) else {
+                return stored
+            }
+            
+            do {
+                hymn.content = try Self.encode(content.lyrics)
+                hymn.title = content.title
+                hymn.titleEnglish = content.titleEnglish
+                hymn.hymnalReferences = content.hymnalReferences
+                hymn.revision = content.revision as NSNumber
+                hymn.isFromAPI = true
+                try context.save()
+                return hymn.toStoreHymn()
+            } catch {
+                print("Error: Updating \(book) #\(number) failed \(error.localizedDescription)")
+                return stored
+            }
+        }
+    }
     
+    /// The content API is authoritative, so any difference counts, even with a lower revision.
+    private static func shouldApply(_ content: HymnContent, to stored: StoreHymn, revision: Int?) -> Bool {
+        guard let revision else { return true }
+        return content.revision > revision
+            || content.lyrics != stored.lyrics
+            || content.title != stored.title
+            || content.titleEnglish != stored.titleEnglish
+            || content.hymnalReferences != stored.hymnalReferences
+    }
+    
+    private static func encode(_ lyrics: [StoreLyric]) throws -> String {
+        String(decoding: try JSONEncoder().encode(lyrics), as: UTF8.self)
+    }
 }
 
 extension CISCoreDataStore {
@@ -329,13 +387,16 @@ extension CISCoreDataStore {
         let existingHymnsDict = Dictionary(grouping: existingHymns, by: { $0.number })
         
         // Upsert
-        let encoder = JSONEncoder()
         for hymnFromFile in hymnsFromfile {
             let number = Int16(hymnFromFile.number)
             let hymn: Hymn
             
             // Re-use an existing matching number to preserve bindings, or create brand new one if appending/missing.
             if let existingList = existingHymnsDict[number], let existing = existingList.first {
+                // Keep the API's copy unless this release bundles a later revision.
+                if existing.isFromAPI, hymnFromFile.revision ?? 0 <= existing.revision?.intValue ?? 0 {
+                    continue
+                }
                 hymn = existing
             } else {
                 hymn = Hymn(context: context)
@@ -348,9 +409,11 @@ extension CISCoreDataStore {
             hymn.titleEnglish = hymnFromFile.title_english
             hymn.hymnalReferences = hymnFromFile.hymnal_references
         
-            if let lyricsData = try? encoder.encode(hymnFromFile.lyrics),
-               let lyricsString = String(data: lyricsData, encoding: .utf8) {
-                hymn.content = lyricsString
+            hymn.revision = hymnFromFile.revision.map { $0 as NSNumber }
+            hymn.isFromAPI = false
+            
+            if let lyrics = try? Self.encode(hymnFromFile.lyrics) {
+                hymn.content = lyrics
             }
         }
         
@@ -393,6 +456,7 @@ extension CISCoreDataStore {
         let title_english: String?
         let hymnal_references: String?
         let lyrics: [StoreLyric]
+        let revision: Int?
     }
 }
 

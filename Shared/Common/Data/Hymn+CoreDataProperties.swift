@@ -19,7 +19,10 @@ extension Hymn {
     @NSManaged public var book: String?
     @NSManaged public var content: String?
     @NSManaged public var id: UUID?
+    /// The stored copy came from the content API, not the app bundle.
+    @NSManaged public var isFromAPI: Bool
     @NSManaged public var number: Int16
+    @NSManaged public var revision: NSNumber?
     @NSManaged public var title: String?
     @NSManaged public var titleEnglish: String?
     @NSManaged public var hymnalReferences: String?

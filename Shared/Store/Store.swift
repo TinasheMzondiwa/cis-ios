@@ -47,6 +47,9 @@ public protocol Store {
     ///   - hymn: hymn
     ///   - collection: collection
     func toggle(hymn: StoreHymn,in collection: StoreCollection)
+    /// Saves the published copy of a hymn when it differs from the stored one
+    /// - Returns: the stored hymn after the update, or `nil` if the hymn isn't stored
+    func updateHymn(book: String, number: Int, with content: HymnContent) async -> StoreHymn?
 }
 
 public extension Store {

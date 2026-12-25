@@ -81,6 +81,24 @@ struct HymnView: View {
         }
     }
     
+    private struct RefreshTrigger: Equatable {
+        let hymnID: UUID
+        let isPresenting: Bool
+    }
+    
+    private func refreshDisplayedHymn() async {
+        // Slides would shift if the lyrics changed mid-presentation. Closing it triggers another refresh.
+        guard !showingPresentation else { return }
+        
+        // Let the reader settle first, so swiping past hymns doesn't fetch each one.
+        try? await Task.sleep(for: .milliseconds(500))
+        guard !Task.isCancelled else { return }
+        
+        guard let latest = await vm.refreshHymn(displayedHymn), !Task.isCancelled,
+              latest.id == displayedHymn.id, latest != displayedHymn else { return }
+        displayedHymn = latest
+    }
+    
     var body: some View {
         ZStack {
             HymnColors(scheme: colorScheme).background
@@ -235,6 +253,9 @@ struct HymnView: View {
         }
         .onChange(of: displayedHymn.id) { _, newID in
             ReviewPromptManager.shared.recordHymnOpened(hymnID: newID)
+        }
+        .task(id: RefreshTrigger(hymnID: displayedHymn.id, isPresenting: showingPresentation)) {
+            await refreshDisplayedHymn()
         }
         .onDisappear {
             let isPresentingModalChild = showingPresentation

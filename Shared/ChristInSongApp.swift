@@ -26,7 +26,10 @@ struct ChristInSongApp: App {
             ReviewPromptManager.resetDefaults()
         }
         let store = CISCoreDataStore()
-        viewModel = CISAppViewModel(store: store)
+        viewModel = CISAppViewModel(
+            store: store,
+            isLyricsRefreshEnabled: { await BannerManager.shared.resolveLyricsRefreshEnabled() }
+        )
     }
 
     var body: some Scene {

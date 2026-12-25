@@ -109,7 +109,7 @@ struct AddToCollectionView: View {
                 List {
                     Section {
                         ForEach(vm.allCollections, id: \.id) { collection in
-                            let added = collection.hymns?.contains(hymn)
+                            let added = collection.hymns?.contains { $0.id == hymn.id }
                             Button {
                                 if added == true {
                                     HapticsManager.instance.trigger(.success)

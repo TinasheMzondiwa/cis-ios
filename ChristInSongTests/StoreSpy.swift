@@ -83,6 +83,14 @@ final class StoreSpy: Store {
     func removeHymn(with id: UUID, from collectionID: UUID) {
         messages.append(.removeHym(id, collectionID))
     }
+    
+    private(set) var updates: [HymnContent] = []
+    var updatedHymn: StoreHymn?
+    
+    func updateHymn(book: String, number: Int, with content: HymnContent) async -> StoreHymn? {
+        updates.append(content)
+        return updatedHymn
+    }
 }
 
 extension StoreSpy {

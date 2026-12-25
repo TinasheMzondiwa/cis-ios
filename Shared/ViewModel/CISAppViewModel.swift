@@ -10,6 +10,8 @@ import Foundation
 final class CISAppViewModel: ObservableObject {
     // MARK: - Properties
     private var store: Store
+    private let contentService: HymnContentFetching
+    private let isLyricsRefreshEnabled: () async -> Bool
     private var hymnsCache: [String: [StoreHymn]] = [:]
     private var hymnCountsCache: [String: Int] = [:]
     
@@ -27,8 +29,14 @@ final class CISAppViewModel: ObservableObject {
     @Published var bookSearchQuery: String = ""
     
     // MARK: - Initialization
-    init(store: Store) {
+    init(
+        store: Store,
+        contentService: HymnContentFetching = HymnContentService(),
+        isLyricsRefreshEnabled: @escaping () async -> Bool = { false }
+    ) {
         self.store = store
+        self.contentService = contentService
+        self.isLyricsRefreshEnabled = isLyricsRefreshEnabled
         self.store.onStoreLoaded = { [weak self] in
             self?.isLoadingStore = false
             self?.refreshAppContent()
@@ -81,6 +89,42 @@ final class CISAppViewModel: ObservableObject {
         hymnsCache[bookKey] = fetched
         hymnCountsCache[bookKey] = fetched.count
         return fetched
+    }
+    
+    /// Fetches the latest published copy of a hymn and saves it if it changed.
+    /// - Returns: the stored hymn, or `nil` if it couldn't be checked.
+    @MainActor
+    func refreshHymn(_ hymn: StoreHymn) async -> StoreHymn? {
+        guard await isLyricsRefreshEnabled(), !Task.isCancelled,
+              let content = await contentService.fetchContent(book: hymn.book, number: hymn.number),
+              let latest = await store.updateHymn(book: hymn.book, number: hymn.number, with: content)
+        else { return nil }
+        
+        replaceLoadedCopies(with: latest)
+        return latest
+    }
+    
+    /// Swaps in one hymn without reloading, which would reset the sort order.
+    private func replaceLoadedCopies(with hymn: StoreHymn) {
+        func isOutdated(_ other: StoreHymn) -> Bool { other.id == hymn.id && other != hymn }
+        
+        if let index = hymnsCache[hymn.book]?.firstIndex(where: isOutdated) {
+            hymnsCache[hymn.book]?[index] = hymn
+        }
+        if let index = hymnsFromSelectedBook.firstIndex(where: isOutdated) {
+            hymnsFromSelectedBook[index] = hymn
+        }
+        if allCollections.contains(where: { $0.hymns?.contains(where: isOutdated) == true }) {
+            allCollections = allCollections.map { collection in
+                StoreCollection(
+                    id: collection.id,
+                    title: collection.title,
+                    dateCreated: collection.dateCreated,
+                    about: collection.about,
+                    hymns: collection.hymns?.map { isOutdated($0) ? hymn : $0 }
+                )
+            }
+        }
     }
     
     func countOfHymns(in bookKey: String) -> Int {
@@ -389,6 +433,7 @@ class PreviewStore: Store {
     func removeCollection(with id: UUID) {}
     func removeHymn(with id: UUID, from collectionID: UUID) {}
     func toggle(hymn: StoreHymn, in collection: StoreCollection) {}
+    func updateHymn(book: String, number: Int, with content: HymnContent) async -> StoreHymn? { nil }
 }
 
 extension CISAppViewModel {
