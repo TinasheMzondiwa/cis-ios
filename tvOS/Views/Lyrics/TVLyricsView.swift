@@ -6,7 +6,7 @@
 import SwiftUI
 
 struct TVLyricsView: View {
-    let hymn: StoreHymn
+    @State var hymn: StoreHymn
     let book: StoreBook?
     @EnvironmentObject private var vm: CISAppViewModel
     @EnvironmentObject private var tunePlayer: TunePlayer
@@ -85,6 +85,18 @@ struct TVLyricsView: View {
             title: hymn.title,
             bookTitle: vm.allBooks.first(where: { $0.key == hymn.book })?.title
         )
+    }
+    
+    private func refreshHymn() async {
+        // Skip hymns that are opened and closed straight away.
+        try? await Task.sleep(for: .milliseconds(500))
+        guard !Task.isCancelled else { return }
+        
+        guard let latest = await vm.refreshHymn(hymn), !Task.isCancelled, latest != hymn else { return }
+        
+        // Don't change the words once singing has started. They're saved for next time.
+        guard currentVerseIndex == 0, !tunePlayer.isPlaying else { return }
+        hymn = latest
     }
     
     // MARK: - HUD Controls Management
@@ -360,6 +372,9 @@ struct TVLyricsView: View {
             loadTune()
             focusedArea = .canvas
             TVRecentsManager.shared.record(hymn: hymn, bookKey: hymn.book)
+        }
+        .task {
+            await refreshHymn()
         }
         .onDisappear {
             cancelAutoDismissTimer()

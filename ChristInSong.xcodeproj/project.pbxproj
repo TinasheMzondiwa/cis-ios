@@ -1701,6 +1701,11 @@
 		08D500000000000000000302 /* DS+Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000002 /* DS+Tokens.swift */; };
 		08D50000000000000000030C /* WorshipTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D50000000000000000000C /* WorshipTheme.swift */; };
 		08D500000000000000000418 /* HymnVideoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D500000000000000000018 /* HymnVideoTests.swift */; };
+		08E600000000000000000011 /* HymnContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E600000000000000000001 /* HymnContent.swift */; };
+		08E600000000000000000012 /* HymnContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E600000000000000000001 /* HymnContent.swift */; };
+		08E600000000000000000013 /* HymnContentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E600000000000000000002 /* HymnContentService.swift */; };
+		08E600000000000000000014 /* HymnContentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E600000000000000000002 /* HymnContentService.swift */; };
+		08E600000000000000000015 /* HymnRefreshTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E600000000000000000003 /* HymnRefreshTests.swift */; };
 		08F081EF30B6C8C60003AA4B /* CISiPhone.icon in Resources */ = {isa = PBXBuildFile; fileRef = 08F081EE30B6C8C60003AA4B /* CISiPhone.icon */; };
 		08F081F130B6C8C60003AA4B /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 08F081F030B6C8C60003AA4B /* LaunchScreen.storyboard */; };
 		08F0826330B792050003AA4B /* HymnalColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08F0826230B792050003AA4B /* HymnalColors.swift */; };
@@ -2574,11 +2579,6 @@
 		C43BB68914E32A28A1D1A952 /* CIS in Resources */ = {isa = PBXBuildFile; fileRef = E59D7964D105636E373815EE /* CIS */; };
 		EDAF0FBEB653D514D4EC1585 /* NumberPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2B261DFFC695D1E81D5B04F /* NumberPickerView.swift */; };
 		F5947F82F4F1C75BA8501F80 /* Pods_macOS.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 18412AEF9D7D003FF64B695B /* Pods_macOS.framework */; };
-		08E600000000000000000011 /* HymnContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E600000000000000000001 /* HymnContent.swift */; };
-		08E600000000000000000012 /* HymnContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E600000000000000000001 /* HymnContent.swift */; };
-		08E600000000000000000013 /* HymnContentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E600000000000000000002 /* HymnContentService.swift */; };
-		08E600000000000000000014 /* HymnContentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E600000000000000000002 /* HymnContentService.swift */; };
-		08E600000000000000000015 /* HymnRefreshTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E600000000000000000003 /* HymnRefreshTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -3479,6 +3479,10 @@
 		08D500000000000000000017 /* VideoListSheetView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VideoListSheetView.swift; sourceTree = "<group>"; };
 		08D500000000000000000018 /* HymnVideoTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HymnVideoTests.swift; sourceTree = "<group>"; };
 		08D500000000000000000019 /* SharedSecrets.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = SharedSecrets.xcconfig; path = Config/SharedSecrets.xcconfig; sourceTree = "<group>"; };
+		08E600000000000000000001 /* HymnContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HymnContent.swift; sourceTree = "<group>"; };
+		08E600000000000000000002 /* HymnContentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HymnContentService.swift; sourceTree = "<group>"; };
+		08E600000000000000000003 /* HymnRefreshTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HymnRefreshTests.swift; sourceTree = "<group>"; };
+		08E600000000000000000004 /* Main 2.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = "Main 2.xcdatamodel"; sourceTree = "<group>"; };
 		08F081EE30B6C8C60003AA4B /* CISiPhone.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = CISiPhone.icon; sourceTree = "<group>"; };
 		08F081F030B6C8C60003AA4B /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		08F0826230B792050003AA4B /* HymnalColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HymnalColors.swift; sourceTree = "<group>"; };
@@ -3548,10 +3552,6 @@
 		E59D7964D105636E373815EE /* CIS */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = CIS; sourceTree = "<group>"; };
 		EC265DBD5F6A10BBD6373C4B /* StoreHymn+Extensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "StoreHymn+Extensions.swift"; sourceTree = "<group>"; };
 		FA5C3956AD3B4BF2F7BF138E /* NumberPickerPresentation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NumberPickerPresentation.swift; sourceTree = "<group>"; };
-		08E600000000000000000001 /* HymnContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HymnContent.swift; sourceTree = "<group>"; };
-		08E600000000000000000002 /* HymnContentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HymnContentService.swift; sourceTree = "<group>"; };
-		08E600000000000000000003 /* HymnRefreshTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HymnRefreshTests.swift; sourceTree = "<group>"; };
-		08E600000000000000000004 /* Main 2.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = "Main 2.xcdatamodel"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -8224,7 +8224,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tinashe.ChristInSong;
 				PRODUCT_NAME = ChristInSong;
 				SDKROOT = appletvos;
@@ -8251,7 +8251,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tinashe.ChristInSong;
 				PRODUCT_NAME = ChristInSong;
 				SDKROOT = appletvos;

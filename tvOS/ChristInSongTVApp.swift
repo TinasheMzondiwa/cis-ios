@@ -12,7 +12,7 @@ struct ChristInSongTVApp: App {
     
     init() {
         let store = CISCoreDataStore()
-        _viewModel = StateObject(wrappedValue: CISAppViewModel(store: store))
+        _viewModel = StateObject(wrappedValue: CISAppViewModel(store: store, isLyricsRefreshEnabled: { true }))
         _tunePlayer = StateObject(wrappedValue: TunePlayer())
         
         let appearance = UITabBarAppearance()
