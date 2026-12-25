@@ -18,7 +18,6 @@
 		080CB0092FD15001008EB3DA /* HymnalBookCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 080CB0072FD15001008EB3DA /* HymnalBookCardView.swift */; };
 		081801D825EA43D10053D295 /* CheckBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081801D725EA43D10053D295 /* CheckBoxView.swift */; };
 		081801D925EA43D10053D295 /* CheckBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081801D725EA43D10053D295 /* CheckBoxView.swift */; };
-		081BE5FC2EF47C5300EDC921 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 081BE5FA2EF47C5300EDC921 /* GoogleService-Info.plist */; };
 		081BE5FE2EF47E4F00EDC921 /* v2/icibemba/icibemba.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE5FD2EF47E4F00EDC921 /* v2/icibemba/icibemba.json */; };
 		081BE5FF2EF47E4F00EDC921 /* v2/icibemba/icibemba.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE5FD2EF47E4F00EDC921 /* v2/icibemba/icibemba.json */; };
 		081BE6012EF48C0900EDC921 /* v2/twi/twi.json in Resources */ = {isa = PBXBuildFile; fileRef = 081BE6002EF48C0900EDC921 /* v2/twi/twi.json */; };
@@ -43,6 +42,15 @@
 		084BDAA925FD9DAA002090CD /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 084BDAA825FD9DAA002090CD /* StoreManager.swift */; };
 		085675462EF49C4800C1DC2A /* v2/français/dg.json in Resources */ = {isa = PBXBuildFile; fileRef = 085675452EF49C4800C1DC2A /* v2/français/dg.json */; };
 		085675472EF49C4800C1DC2A /* v2/français/dg.json in Resources */ = {isa = PBXBuildFile; fileRef = 085675452EF49C4800C1DC2A /* v2/français/dg.json */; };
+		085D29BC30DDFD7000515B2D /* OnboardingUIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 085D29BB30DDFD7000515B2D /* OnboardingUIView.swift */; };
+		085D29C130DDFD7000515B2D /* OnboardingArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 085D29C030DDFD7000515B2D /* OnboardingArtwork.swift */; };
+		085D29C330DDFD7000515B2D /* OnboardingToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 085D29C230DDFD7000515B2D /* OnboardingToolbar.swift */; };
+		085D29C530DDFD7000515B2D /* OnboardingMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 085D29C430DDFD7000515B2D /* OnboardingMotion.swift */; };
+		085D29C730DDFD7000515B2D /* OnboardingPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 085D29C630DDFD7000515B2D /* OnboardingPage.swift */; };
+		085D29C930DDFD7000515B2D /* OnboardingPageIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 085D29C830DDFD7000515B2D /* OnboardingPageIndicator.swift */; };
+		085D29CB30DDFD7000515B2D /* OnboardingPager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 085D29CA30DDFD7000515B2D /* OnboardingPager.swift */; };
+		085D29CD30DDFD7000515B2D /* OnboardingPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 085D29CC30DDFD7000515B2D /* OnboardingPageView.swift */; };
+		085D29CF30DDFD7000515B2D /* OnboardingPrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 085D29CE30DDFD7000515B2D /* OnboardingPrimaryButton.swift */; };
 		08624FA124DBA67E00AF2904 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08624FA024DBA67E00AF2904 /* StringExtensions.swift */; };
 		08624FA224DBA67E00AF2904 /* StringExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08624FA024DBA67E00AF2904 /* StringExtensions.swift */; };
 		086463782FBA103F003C2B35 /* 369.mid in Resources */ = {isa = PBXBuildFile; fileRef = 086462312FBA103F003C2B35 /* 369.mid */; };
@@ -2617,6 +2625,15 @@
 		084BDAA625FD9CF8002090CD /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.4.sdk/System/Library/Frameworks/StoreKit.framework; sourceTree = DEVELOPER_DIR; };
 		084BDAA825FD9DAA002090CD /* StoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
 		085675452EF49C4800C1DC2A /* v2/français/dg.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "v2/français/dg.json"; sourceTree = "<group>"; };
+		085D29BB30DDFD7000515B2D /* OnboardingUIView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingUIView.swift; sourceTree = "<group>"; };
+		085D29C030DDFD7000515B2D /* OnboardingArtwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingArtwork.swift; sourceTree = "<group>"; };
+		085D29C230DDFD7000515B2D /* OnboardingToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingToolbar.swift; sourceTree = "<group>"; };
+		085D29C430DDFD7000515B2D /* OnboardingMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingMotion.swift; sourceTree = "<group>"; };
+		085D29C630DDFD7000515B2D /* OnboardingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPage.swift; sourceTree = "<group>"; };
+		085D29C830DDFD7000515B2D /* OnboardingPageIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPageIndicator.swift; sourceTree = "<group>"; };
+		085D29CA30DDFD7000515B2D /* OnboardingPager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPager.swift; sourceTree = "<group>"; };
+		085D29CC30DDFD7000515B2D /* OnboardingPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPageView.swift; sourceTree = "<group>"; };
+		085D29CE30DDFD7000515B2D /* OnboardingPrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPrimaryButton.swift; sourceTree = "<group>"; };
 		08624FA024DBA67E00AF2904 /* StringExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringExtensions.swift; sourceTree = "<group>"; };
 		086460C12FBA103F003C2B35 /* 001.mid */ = {isa = PBXFileReference; lastKnownFileType = audio.midi; path = 001.mid; sourceTree = "<group>"; };
 		086460C22FBA103F003C2B35 /* 002.mid */ = {isa = PBXFileReference; lastKnownFileType = audio.midi; path = 002.mid; sourceTree = "<group>"; };
@@ -3616,6 +3633,22 @@
 			path = Add;
 			sourceTree = "<group>";
 		};
+		085D29BA30DDFD4E00515B2D /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				085D29BB30DDFD7000515B2D /* OnboardingUIView.swift */,
+				085D29C030DDFD7000515B2D /* OnboardingArtwork.swift */,
+				085D29C230DDFD7000515B2D /* OnboardingToolbar.swift */,
+				085D29C430DDFD7000515B2D /* OnboardingMotion.swift */,
+				085D29C630DDFD7000515B2D /* OnboardingPage.swift */,
+				085D29C830DDFD7000515B2D /* OnboardingPageIndicator.swift */,
+				085D29CA30DDFD7000515B2D /* OnboardingPager.swift */,
+				085D29CC30DDFD7000515B2D /* OnboardingPageView.swift */,
+				085D29CE30DDFD7000515B2D /* OnboardingPrimaryButton.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
 		086460BF2FBA0FEB003C2B35 /* Tunes */ = {
 			isa = PBXGroup;
 			children = (
@@ -4603,6 +4636,7 @@
 		08927DB024BEC0160035972C /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				085D29BA30DDFD4E00515B2D /* Onboarding */,
 				08C0928525F74E7600845BA1 /* Navigation */,
 				08927D9924BEAAE80035972C /* Support */,
 				08927D9124BEA58A0035972C /* Hymns */,
@@ -5920,7 +5954,6 @@
 				087473562986BC3F00167974 /* v2/shona/shona.json in Resources */,
 				086C942924BE93BD008AFBE5 /* Assets.xcassets in Resources */,
 				0874736C2986BC3F00167974 /* v2/tonga/tonga.json in Resources */,
-				081BE5FC2EF47C5300EDC921 /* GoogleService-Info.plist in Resources */,
 				081BE6012EF48C0900EDC921 /* v2/twi/twi.json in Resources */,
 				087689342B4B308F00D630BA /* v2/tumbuka/tumbuka.json in Resources */,
 				1D1A914C29BFCA60003C3260 /* v2/config.json in Resources */,
@@ -7602,6 +7635,15 @@
 				0889FD232F93FDFF00FF8B09 /* SwiftUi+Font.swift in Sources */,
 				0889FDE72F946FE800FF8B09 /* TextSettingsPresentation.swift in Sources */,
 				08927D9F24BEAB1F0035972C /* InfoView.swift in Sources */,
+				085D29BC30DDFD7000515B2D /* OnboardingUIView.swift in Sources */,
+				085D29C130DDFD7000515B2D /* OnboardingArtwork.swift in Sources */,
+				085D29C330DDFD7000515B2D /* OnboardingToolbar.swift in Sources */,
+				085D29C530DDFD7000515B2D /* OnboardingMotion.swift in Sources */,
+				085D29C730DDFD7000515B2D /* OnboardingPage.swift in Sources */,
+				085D29C930DDFD7000515B2D /* OnboardingPageIndicator.swift in Sources */,
+				085D29CB30DDFD7000515B2D /* OnboardingPager.swift in Sources */,
+				085D29CD30DDFD7000515B2D /* OnboardingPageView.swift in Sources */,
+				085D29CF30DDFD7000515B2D /* OnboardingPrimaryButton.swift in Sources */,
 				08D500000000000000000101 /* DS+Appearance.swift in Sources */,
 				08D500000000000000000102 /* DS+Tokens.swift in Sources */,
 				08D500000000000000000103 /* DesignSystemCatalogView.swift in Sources */,

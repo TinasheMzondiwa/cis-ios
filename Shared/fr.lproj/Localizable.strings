@@ -51,6 +51,23 @@
 "WhatsNew.Desc" = "Une meilleure expérience, conçue avec soin.";
 "WhatsNew.Continue" = "Continuer";
 
+/* Onboarding */
+"Common.Skip" = "Passer";
+"Onboarding.GetStarted" = "Commencer";
+"Onboarding.PageIndicator" = "Page %1$d sur %2$d";
+"Onboarding.Page1.Title" = "Christ in Song, dans votre langue";
+"Onboarding.Page1.Description" = "Chantez les mêmes cantiques bien-aimés parmi 27 éditions et langues. Recherchez par numéro, titre ou quelques paroles dont vous vous souvenez.";
+"Onboarding.Page2.Title" = "Conçu pour le culte au sanctuaire";
+"Onboarding.Page2.Description" = "Passez en plein écran, sans distraction, avec les thèmes Pine, Slate et Midnight, adaptés à toute salle.";
+"Onboarding.Page3.Title" = "Chantez partout, à tout moment";
+"Onboarding.Page3.Description" = "Gardez vos cantiques préférés à portée de main pour la méditation matinale ou la communion du sabbat, même hors connexion.";
+"Onboarding.Page4.Title" = "Préservé par des bénévoles";
+"Onboarding.Page4.Description" = "Des bénévoles contribuent des recueils de cantiques, transcrivent les paroles et relisent soigneusement chaque cantique pour faire vivre cette collection auprès des fidèles du monde entier.";
+"Onboarding.Artwork.Hymnals" = "Trois recueils de cantiques assortis de couleurs différentes";
+"Onboarding.Artwork.Sanctuary" = "Un rayon de lumière dans un sanctuaire";
+"Onboarding.Artwork.Anywhere" = "Un recueil de cantiques prêt à emporter";
+"Onboarding.Artwork.Volunteers" = "Des bénévoles réunis autour d’un recueil ouvert pour le relire ensemble";
+
 /* Navigation */
 "Navigation.Home" = "Accueil";
 "Navigation.Search" = "Recherche";

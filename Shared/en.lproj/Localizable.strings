@@ -54,6 +54,23 @@
 "WhatsNew.Desc" = "A better experience, built with care.";
 "WhatsNew.Continue" = "Continue";
 
+/* Onboarding */
+"Common.Skip" = "Skip";
+"Onboarding.GetStarted" = "Get Started";
+"Onboarding.PageIndicator" = "Page %1$d of %2$d";
+"Onboarding.Page1.Title" = "Christ in Song, in your language";
+"Onboarding.Page1.Description" = "Sing the same beloved hymns across 27 editions and languages—search by number, title, or a remembered line.";
+"Onboarding.Page2.Title" = "Made for sanctuary worship";
+"Onboarding.Page2.Description" = "Step into distraction-free full-screen mode with Pine, Slate, and Midnight themes for any room.";
+"Onboarding.Page3.Title" = "Sing anywhere, anytime";
+"Onboarding.Page3.Description" = "Keep your favorite hymns close at hand for morning devotion or Sabbath fellowship—even offline.";
+"Onboarding.Page4.Title" = "Preserved by volunteers";
+"Onboarding.Page4.Description" = "Volunteers contribute hymnals, transcribe lyrics, and carefully proofread each hymn—keeping this collection alive for worshippers everywhere.";
+"Onboarding.Artwork.Hymnals" = "Three matching hymnals in different colors";
+"Onboarding.Artwork.Sanctuary" = "A beam of light in a sanctuary";
+"Onboarding.Artwork.Anywhere" = "A hymnal ready to carry with you";
+"Onboarding.Artwork.Volunteers" = "Volunteers gathered around an open hymnal, proofreading together";
+
 /* Navigation */
 "Navigation.Home" = "Home";
 "Navigation.Search" = "Search";

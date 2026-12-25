@@ -51,6 +51,23 @@
 "WhatsNew.Desc" = "Una mejor experiencia, hecha con dedicación.";
 "WhatsNew.Continue" = "Continuar";
 
+/* Onboarding */
+"Common.Skip" = "Omitir";
+"Onboarding.GetStarted" = "Comenzar";
+"Onboarding.PageIndicator" = "Página %1$d de %2$d";
+"Onboarding.Page1.Title" = "Christ in Song, en tu idioma";
+"Onboarding.Page1.Description" = "Canta los mismos himnos queridos en 27 ediciones e idiomas. Busca por número, título o una frase que recuerdes.";
+"Onboarding.Page2.Title" = "Hecho para el culto en el santuario";
+"Onboarding.Page2.Description" = "Entra en el modo de pantalla completa y sin distracciones, con los temas Pine, Slate y Midnight para cualquier sala.";
+"Onboarding.Page3.Title" = "Canta en cualquier lugar, a cualquier hora";
+"Onboarding.Page3.Description" = "Ten tus himnos favoritos a mano para la devoción matutina o el compañerismo del sábado, incluso sin conexión.";
+"Onboarding.Page4.Title" = "Preservado por voluntarios";
+"Onboarding.Page4.Description" = "Los voluntarios aportan himnarios, transcriben letras y revisan cuidadosamente cada himno para mantener viva esta colección para los fieles de todo el mundo.";
+"Onboarding.Artwork.Hymnals" = "Tres himnarios a juego de distintos colores";
+"Onboarding.Artwork.Sanctuary" = "Un rayo de luz en un santuario";
+"Onboarding.Artwork.Anywhere" = "Un himnario listo para llevar contigo";
+"Onboarding.Artwork.Volunteers" = "Voluntarios reunidos alrededor de un himnario abierto para revisarlo juntos";
+
 /* Navigation */
 "Navigation.Home" = "Inicio";
 "Navigation.Search" = "Buscar";

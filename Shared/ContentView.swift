@@ -22,8 +22,34 @@ struct ContentView: View {
     @State private var showingWhatsNew = false
     private let currentVersion = Bundle.versionString
     
-    @ViewBuilder
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    
+    /// New installs only: anyone updating already has a What's New version saved.
+    private var showsOnboarding: Bool {
+        !hasSeenOnboarding && lastSeenWhatsNewVersion.isEmpty
+    }
+    
     var body: some View {
+        ZStack {
+            if showsOnboarding {
+                OnboardingUIView(onComplete: finishOnboarding)
+                    .transition(.opacity)
+                    .zIndex(1)
+            } else {
+                appContent
+            }
+        }
+        .animation(.easeInOut(duration: 0.35), value: showsOnboarding)
+    }
+    
+    private func finishOnboarding() {
+        hasSeenOnboarding = true
+        // Nothing is "new" to someone who just installed the app.
+        lastSeenWhatsNewVersion = currentVersion
+    }
+    
+    @ViewBuilder
+    private var appContent: some View {
         if viewModel.isLoadingStore {
             ShimmerPlaceholderView()
         } else {
