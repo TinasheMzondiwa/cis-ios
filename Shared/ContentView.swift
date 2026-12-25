@@ -24,27 +24,22 @@ struct ContentView: View {
     
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     
-    /// New installs only: anyone updating already has a What's New version saved.
-    private var showsOnboarding: Bool {
-        !hasSeenOnboarding && lastSeenWhatsNewVersion.isEmpty
-    }
-    
     var body: some View {
         ZStack {
-            if showsOnboarding {
+            if hasSeenOnboarding {
+                appContent
+            } else {
                 OnboardingUIView(onComplete: finishOnboarding)
                     .transition(.opacity)
                     .zIndex(1)
-            } else {
-                appContent
             }
         }
-        .animation(.easeInOut(duration: 0.35), value: showsOnboarding)
+        .animation(.easeInOut(duration: 0.35), value: hasSeenOnboarding)
     }
     
     private func finishOnboarding() {
         hasSeenOnboarding = true
-        // Nothing is "new" to someone who just installed the app.
+        // Don't follow onboarding with the What's New sheet.
         lastSeenWhatsNewVersion = currentVersion
     }
     

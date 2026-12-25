@@ -22,6 +22,7 @@ struct ChristInSongApp: App {
             UserDefaults.standard.removeObject(forKey: "appThemePreference")
             UserDefaults.standard.removeObject(forKey: "appUIFontDesign")
             UserDefaults.standard.set(Bundle.versionString, forKey: "lastSeenWhatsNewVersion")
+            UserDefaults.standard.set(true, forKey: "hasSeenOnboarding")
             UserDefaults.standard.set(true, forKey: "hasDismissedSupportBanner")
             ReviewPromptManager.resetDefaults()
         }

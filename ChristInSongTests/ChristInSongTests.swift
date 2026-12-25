@@ -282,9 +282,17 @@ final class ChristInSongTests: XCTestCase {
         }
     }
     
-    func test_whatsNewChangelog_parsesCurrentVersionItems() {
-        let items = ChangelogParser.getWhatsNewItems(for: Bundle.versionString)
-        XCTAssertFalse(items.isEmpty, "Expected changelog.md to contain items for \(Bundle.versionString)")
+    /// Not every release has What's New notes, so this can be older than the app version.
+    private func latestChangelogVersion(in content: String) throws -> String {
+        let heading = try XCTUnwrap(content.components(separatedBy: .newlines).first { $0.hasPrefix("# ") })
+        return heading.dropFirst(2).trimmingCharacters(in: .whitespaces)
+    }
+    
+    func test_whatsNewChangelog_parsesLatestVersionItems() throws {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "changelog", withExtension: "md"))
+        let version = try latestChangelogVersion(in: String(contentsOf: url, encoding: .utf8))
+        let items = ChangelogParser.getWhatsNewItems(for: version)
+        XCTAssertFalse(items.isEmpty, "Expected changelog.md to contain items for \(version)")
         XCTAssertTrue(items.allSatisfy { !$0.title.isEmpty && !$0.description.isEmpty && !$0.iconName.isEmpty })
 
         let items350 = ChangelogParser.getWhatsNewItems(for: "3.5.0")
@@ -329,16 +337,20 @@ final class ChristInSongTests: XCTestCase {
         }
     }
     
-    func test_localizedChangelogs_parseCurrentVersionItems() throws {
+    func test_localizedChangelogs_parseLatestVersionItems() throws {
+        var versions: Set<String> = []
         for lang in ["en", "fr", "es", "pt"] {
             let url = try XCTUnwrap(
                 Bundle.main.url(forResource: "changelog", withExtension: "md", subdirectory: nil, localization: lang),
                 "Missing changelog.md for localization '\(lang)'"
             )
             let content = try String(contentsOf: url, encoding: .utf8)
-            let items = ChangelogParser.parse(for: Bundle.versionString, from: content)
-            XCTAssertFalse(items.isEmpty, "Expected changelog.md (\(lang)) to contain items for \(Bundle.versionString)")
+            let version = try latestChangelogVersion(in: content)
+            versions.insert(version)
+            let items = ChangelogParser.parse(for: version, from: content)
+            XCTAssertFalse(items.isEmpty, "Expected changelog.md (\(lang)) to contain items for \(version)")
         }
+        XCTAssertEqual(versions.count, 1, "Every language should have notes for the same latest version")
     }
     
     func test_localeDefaultBook_selectsMatchingHymnal() {
