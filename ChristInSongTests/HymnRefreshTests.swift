@@ -94,6 +94,25 @@ final class HymnRefreshTests: XCTestCase {
         XCTAssertEqual(store.countOfHymns(in: "english"), count)
     }
 
+    func test_update_ignoresContentWithoutLyrics() async throws {
+        let store = await makeStore()
+
+        // Tonga's hymns have no revision, which would otherwise always be overwritten.
+        for book in ["english", "tonga"] {
+            let original = try storedHymn(1, in: book, store)
+
+            for lyrics in [[], [StoreLyric(type: "verse", index: 1, lines: [])]] {
+                let returned = await store.updateHymn(book: book, number: 1, with: HymnContent(title: "New", lyrics: lyrics, revision: 9))
+
+                XCTAssertEqual(returned, original.hymn)
+                let stored = try storedHymn(1, in: book, store)
+                XCTAssertEqual(stored.hymn, original.hymn)
+                XCTAssertEqual(stored.revision, original.revision)
+                XCTAssertFalse(stored.isFromAPI)
+            }
+        }
+    }
+
     func test_update_keepsCollections_evenWhenEditedAtTheSameTime() async throws {
         let store = await makeStore()
         store.createCollection(with: "Favourites", and: nil)

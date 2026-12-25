@@ -300,7 +300,9 @@ final class CISCoreDataStore: Store {
     }
     
     /// The content API is authoritative, so any difference counts, even with a lower revision.
+    /// A response without any words is never applied.
     private static func shouldApply(_ content: HymnContent, to stored: StoreHymn, revision: Int?) -> Bool {
+        guard content.lyrics.contains(where: { !$0.lines.isEmpty }) else { return false }
         guard let revision else { return true }
         return content.revision > revision
             || content.lyrics != stored.lyrics

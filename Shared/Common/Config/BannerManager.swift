@@ -91,7 +91,8 @@ class BannerManager: ObservableObject {
     }
     
     func resolveLyricsRefreshEnabled() async -> Bool {
-        if !hasFetched {
+        // Don't wait for a fetch if the last saved value is already on.
+        if !hasFetched, !isLyricsRefreshEnabled {
             await fetchBannerStatus()
         }
         return isLyricsRefreshEnabled
